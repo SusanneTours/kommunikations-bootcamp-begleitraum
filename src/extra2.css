@@ -103,3 +103,5 @@
 .prow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink-soft)}
 .prow label{display:flex;gap:8px;align-items:center;cursor:pointer}.prow input{width:20px;height:20px;accent-color:var(--violet)}
 .hack{border-left:6px solid var(--violet)}
+.ebenen{display:flex;justify-content:center;margin:0 0 16px}
+.ebenen svg{width:100%;max-width:300px;height:auto}

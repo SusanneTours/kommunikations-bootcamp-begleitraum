@@ -409,6 +409,8 @@ details.more .b{padding:0 20px 16px}
 .prow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink-soft)}
 .prow label{display:flex;gap:8px;align-items:center;cursor:pointer}.prow input{width:20px;height:20px;accent-color:var(--violet)}
 .hack{border-left:6px solid var(--violet)}
+.ebenen{display:flex;justify-content:center;margin:0 0 16px}
+.ebenen svg{width:100%;max-width:300px;height:auto}
 
 </style>
 
@@ -516,14 +518,14 @@ details.more .b{padding:0 20px 16px}
     <tr><td>10:00</td><td><b>Ankommen im Gespräch</b><small>Drei kurze Gespräche, drei Fragen</small></td></tr>
     <tr><td>10:20</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
     <tr class="pause"><td>11:15</td><td>Kaffeepause bis 11:30 Uhr</td></tr>
-    <tr><td>11:30</td><td><b>Prioritäten setzen</b><small>Was zählt bis Weihnachten, was nicht?</small></td></tr>
+    <tr><td>11:30</td><td><b>Prioritäten setzen</b><small>Unsere heimlichen Regeln, und was bis Weihnachten zählt</small></td></tr>
     <tr class="pause"><td>12:30</td><td>Mittagspause bis 13:30 Uhr</td></tr>
     <tr><td>13:30</td><td><b>Die Prioritäten-Ansage</b><small>Deine Botschaft an dein Team</small></td></tr>
     <tr><td>14:30</td><td><b>Mails, die ankommen</b><small>Die Mail-Galerie</small></td></tr>
     <tr><td>15:15</td><td><b>Deine Antreiber</b><small>Was dich unter Druck antreibt</small></td></tr>
     <tr class="pause"><td>15:45</td><td>Kaffeepause bis 16:00 Uhr</td></tr>
-    <tr><td>16:00</td><td><b>Grenzen setzen</b><small>Echte Anfragen, ein klares Nein</small></td></tr>
-    <tr><td>16:50</td><td><b>Regeln für Erreichbarkeit</b><small>Das Minimum, das alle tragen</small></td></tr>
+    <tr><td>16:00</td><td><b>Grenzen setzen</b><small>Echte Anfragen, ein klares Nein. Und als wer spreche ich?</small></td></tr>
+    <tr><td>17:00</td><td><b>Regeln für Erreichbarkeit</b><small>Das Minimum, das alle tragen</small></td></tr>
     <tr><td>17:20</td><td><b>Tagesabschluss</b><small>Was hat sich verschoben?</small></td></tr>
     <tr><td>17:45</td><td><b>Ende des ersten Tages</b></td></tr>
   </table>
@@ -565,8 +567,28 @@ details.more .b{padding:0 20px 16px}
 <!-- 2 PRIORITÄTEN -->
 <section class="page" id="p-prioritaeten">
   <div class="hero" style="background-image:url('bilder/korridor.jpg');--img:url('bilder/korridor.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 2</span><h2>Prioritäten setzen</h2><p>Nicht alles, was laut ist, ist wichtig. Und nicht alles, was wichtig ist, muss jetzt sein.</p></div></div>
-  <div class="subnav" id="prnav"><button data-sub="meine" class="on">Meine Prioritäten</button><button data-sub="werkzeuge">Werkzeuge</button></div>
-  <div class="sub show" id="sub-meine">
+  <div class="subnav" id="prnav"><button data-sub="heimlich" class="on">Unsere heimlichen Regeln</button><button data-sub="meine">Meine Prioritäten</button><button data-sub="werkzeuge">Werkzeuge</button></div>
+  <div class="sub show" id="sub-heimlich">
+    <div class="task"><span class="eyebrow">Übung</span><b>Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?</b><p style="margin:.4em 0 0">Niemand hat sie eingeführt. Trotzdem entscheiden sie jeden Tag, was zuerst drankommt.</p></div>
+    <div class="steps5">
+      <div><span>1</span><div><b>Allein · 3 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Schreib die Regeln auf Karten, die bei dir wirklich gelten. Eine Regel pro Karte. „Bei uns kommt zuerst dran, was …“</p></div></div>
+      <div><span>2</span><div><b>In der Gruppe · 12 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Sortiert eure Karten und gebt jeder Regel einen Namen. Nehmt die drei stärksten und fragt: Wem nützt sie? Wem schadet sie? Wessen Anliegen gehen dabei unter?</p></div></div>
+      <div><span>3</span><div><b>Alle · 10 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Jede Gruppe stellt eine Regel vor und sagt: behalten, ändern oder abschaffen?</p></div></div>
+    </div>
+    <details class="more"><summary>Falls ihr einen Anstoß braucht</summary><div class="b"><ul class="clean">
+      <li>Wer zuerst kommt, kommt zuerst dran.</li>
+      <li>Steht „dringend“ im Betreff, springt es nach vorn.</li>
+      <li>Fragt die Hausspitze nach, wird neu sortiert.</li>
+      <li>Wer am häufigsten anruft, bekommt die Antwort.</li>
+      <li>Was schnell geht, wird zuerst erledigt.</li>
+      <li>Was eine Frist hat, schlägt alles andere.</li>
+      <li>Wer mir nahesteht, bekommt mehr Zeit.</li>
+    </ul></div></details>
+    <div class="card dk"><h3>Wer profitiert?</h3><p style="margin:0;color:#EDE5FA">Jede heimliche Regel bevorzugt jemanden. Oft die, die laut, schnell oder weit oben sind. Wer leise ist, an einem anderen Standort arbeitet oder in Teilzeit, fällt leicht hinten runter.</p></div>
+    <div class="card lav"><h3>Diese Regel würde ich ändern</h3><textarea data-bind="heimlich" placeholder="Bei uns gilt: … Ich würde daraus machen: …"></textarea></div>
+    <div class="unsere-fotos" data-ort="heimlich"></div>
+  </div>
+  <div class="sub" id="sub-meine">
     <div class="task"><span class="eyebrow">Übung</span><b>Deine echten Aufgaben bis Jahresende</b><p style="margin:.4em 0 0">Trag ein, was bis Weihnachten auf dich wartet. Sortiere jede Aufgabe: Muss, Soll, Kann, Diesmal nicht. Markiere höchstens drei als „In Arbeit“.</p></div>
     <div class="mosc-sum" id="moscSum"></div>
     <div class="addrow"><input type="text" id="prioIn" placeholder="Neue Aufgabe, z. B. Haushaltsanmeldung" maxlength="120"><button class="btn small" type="button" id="prioAdd">Hinzufügen</button></div>
@@ -666,7 +688,7 @@ details.more .b{padding:0 20px 16px}
 <!-- 6 GRENZEN -->
 <section class="page" id="p-grenzen">
   <div class="hero" style="background-image:url('bilder/schwierig.jpg');--img:url('bilder/schwierig.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 6</span><h2>Grenzen setzen</h2><p>Ein ehrliches Nein ist freundlicher als ein Ja, das du nicht halten kannst.</p></div></div>
-  <div class="subnav" id="gnav"><button data-sub="drei" class="on">Drei Antworten</button><button data-sub="jnj">Ja-Nein-Ja</button><button data-sub="regeln">Regeln fürs Team</button></div>
+  <div class="subnav" id="gnav"><button data-sub="drei" class="on">Drei Antworten</button><button data-sub="wer">Als wer spreche ich?</button><button data-sub="jnj">Ja-Nein-Ja</button><button data-sub="regeln">Regeln fürs Team</button></div>
   <div class="sub show" id="sub-drei">
     <div class="task"><span class="eyebrow">Übung</span><b>Eine echte Anfrage, drei Antworten</b><p style="margin:.4em 0 0">Schreib eine echte Anfrage der letzten Wochen auf eine Karte, bei der du lieber Nein gesagt hättest. Ihr zieht fremde Karten und schreibt drei Antworten: aus dem angepassten Kind, aus dem kritischen Eltern-Ich und aus dem Erwachsenen-Ich.</p></div>
     <div class="grid3">
@@ -676,6 +698,32 @@ details.more .b{padding:0 20px 16px}
     </div>
     <details class="more"><summary>Ersatzkarten, falls ihr mehr braucht</summary><div class="b"><div class="card dk" id="anfrage"></div><button class="btn small" type="button" id="anfrageBtn">Neue Karte ziehen</button></div></details>
     <div class="card lav"><h3>Wer hält dich vom Nein ab?</h3><p style="margin:0">Meist sind es <b>Mach es allen recht</b> („Dann mögen sie mich nicht mehr“) oder <b>Sei stark</b> („Ich schaffe das schon“).</p></div>
+  </div>
+  <div class="sub" id="sub-wer">
+    <div class="ebenen">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Drei Kreise: Rolle außen, Person in der Mitte, Persönlichkeit innen">
+        <circle cx="160" cy="160" r="150" fill="#F3E7FF" stroke="#6F01F5" stroke-width="2"/>
+        <circle cx="160" cy="185" r="105" fill="#D9BCFD"/>
+        <circle cx="160" cy="215" r="62" fill="#6F01F5"/>
+        <text x="160" y="52" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#190333">Rolle</text>
+        <text x="160" y="128" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#190333">Person</text>
+        <text x="160" y="222" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">Persönlichkeit</text>
+      </svg>
+    </div>
+    <div class="steps5">
+      <div><span>1</span><div><b>Rolle</b><q>Als Führungskraft bin ich verantwortlich dafür, dass die Sprechstunde besetzt ist.</q></div></div>
+      <div><span>2</span><div><b>Person</b><q>Als Kollegin würde ich dir gern den Tag frei geben.</q></div></div>
+      <div><span>3</span><div><b>Persönlichkeit</b><q>Als Mensch kann ich gut verstehen, wie wichtig dir das ist.</q></div></div>
+    </div>
+    <div class="card"><h3>Rolle · Verantwortung · Handeln</h3><ul class="clean">
+      <li><b>Rolle:</b> Als wer bin ich gerade hier?</li>
+      <li><b>Verantwortung:</b> Wofür stehe ich in dieser Rolle ein, und wofür nicht?</li>
+      <li><b>Handeln:</b> Was tue ich deshalb, und was lasse ich?</li>
+    </ul></div>
+    <div class="task"><span class="eyebrow">Übung</span><b>Zwei Ebenen, eine Antwort</b><p style="margin:.4em 0 0">Nehmt eure Antwort aus dem Erwachsenen-Ich und schreibt sie noch einmal: „Als Mensch verstehe ich …, als Führungskraft entscheide ich …“. Vergleicht dann: Welche Antwort ist klarer? Wo vermischt es sich?</p></div>
+    <div class="card lav"><h3>Meine Antwort auf zwei Ebenen</h3><textarea data-bind="ebenen" placeholder="Als Mensch verstehe ich … Als Führungskraft entscheide ich …"></textarea></div>
+    <div class="card dk"><h3>Woran du Vermischung erkennst</h3><p style="margin:0;color:#EDE5FA">„Eigentlich würde ich ja gern, aber …“ Hier spricht die Person, und die Rolle versteckt sich. Wer mehrere Rollen hat, zum Beispiel Fachleitung und Mitglied der Interessenvertretung, sagt am besten dazu, in welcher er gerade spricht.</p></div>
+    <div class="card"><h3>Und Ja-Nein-Ja?</h3><p style="margin:0">Das erste Ja kommt oft aus der Persönlichkeit. Das Nein kommt aus der Rolle. Das Angebot verbindet beides.</p></div>
   </div>
   <div class="sub" id="sub-jnj">
     <div class="formula">Ja · <span>Nein</span> · Ja</div>
@@ -934,6 +982,7 @@ details.more .b{padding:0 20px 16px}
     <li>Fünf psychologische Grundbedürfnisse: Klaus Grawe, für Führung aufbereitet von Denis Mourlane. SCARF: David Rock (2008).</li>
     <li>Delegation Poker: Jurgen Appelo, Management 3.0. Lean Coffee: Jim Benson und Jeremy Lightsmith.</li>
     <li>Konsent: Soziokratie. Einzelentscheid mit Rat: Advice Process, beschrieben von Frederic Laloux. Widerstand messen: Systemisches Konsensieren nach Erich Visotschnig und Siegfried Schrotta.</li>
+    <li>Als wer spreche ich? Personale Dimensionen nach Nowak (2015). Die Frage nach den heimlichen Prioritätsregeln geht auf einen Impuls von Dr. Anna Mucha zurück.</li>
     <li>MoSCoW und Kanban mit WIP-Limit: agiles Arbeiten. BLUF: Bottom Line Up Front.</li>
     <li>Hack News: Quellen direkt bei jeder Meldung unter <a href="#hacknews">Hack News</a>.</li>
   </ul></div>
@@ -1012,7 +1061,7 @@ details.more .b{padding:0 20px 16px}
 const ERGEBNISSE = [
   // { titel: "Unsere Stressampel", bild: "fotos/stress.jpg", orte: ["stress"] },
 ];
-const FOLIEN = 72; // Anzahl der Folienbilder in folien/
+const FOLIEN = 76; // Anzahl der Folienbilder in folien/
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
 const KEY = 'kommunikations-bootcamp-begleitraum-v1';
@@ -1222,6 +1271,7 @@ $('#hacks').innerHTML = HACKS.map(([t,x,q,u],i)=>`<div class="card hack"><span c
 const SENT = [
  ['Mails mit Auftrag',['Ich brauche von dir bis … ','Kurz zum Hintergrund: …','Bitte gib mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
  ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es dir zusagen.','Das passt gerade nicht. Was ich dir anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
+ ['Als wer ich spreche',['Als Mensch verstehe ich gut, dass …','Als deine Führungskraft entscheide ich …','Ich sage das jetzt in meiner Rolle als …','Was ich persönlich denke, ist das eine. In meiner Rolle bin ich verantwortlich für …']],
  ['Feedback geben',['Ich habe eine Rückmeldung zu …, magst du sie hören?','Mir ist aufgefallen, dass …','Das hat zur Folge, dass …','Ich wünsche mir, dass …']],
  ['Gefühle auffangen',['Ich sehe, dass dich das gerade sehr beschäftigt.','Du ärgerst dich, weil …','Was brauchst du gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
  ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Kannst du damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit du mitgehen kannst?']],
@@ -1243,7 +1293,7 @@ $('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${e
 /* ---------- Mein Plan ---------- */
 function planText(){ const f=k=>(F[k]||'').trim()||'…';
  const pr = PR.length ? PR.map(p=>`- ${p.t}${p.m?' ('+ML[p.m]+')':''}${p.w?' · in Arbeit':''}`).join('\n') : '…';
- return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nBis Weihnachten lasse ich liegen:\n${f('nt')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nMeine Prioritäten:\n${pr}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
+ return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nBis Weihnachten lasse ich liegen:\n${f('nt')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMeine Prioritäten:\n${pr}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
 $('#planCopy').onclick = () => copy(planText());
 $('#planPrint').onclick = () => { $('#print-area').innerHTML = planText().split('\n\n').map(b=>{ const [h,...r]=b.split('\n'); return `<h3>${esc(h)}</h3>${r.map(x=>`<p>${esc(x)}</p>`).join('')}`; }).join(''); document.body.classList.add('printing'); window.print(); setTimeout(()=>document.body.classList.remove('printing'),500); };
 

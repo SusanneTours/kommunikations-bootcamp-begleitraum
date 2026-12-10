@@ -213,6 +213,7 @@ $('#hacks').innerHTML = HACKS.map(([t,x,q,u],i)=>`<div class="card hack"><span c
 const SENT = [
  ['Mails mit Auftrag',['Ich brauche von dir bis … ','Kurz zum Hintergrund: …','Bitte gib mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
  ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es dir zusagen.','Das passt gerade nicht. Was ich dir anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
+ ['Als wer ich spreche',['Als Mensch verstehe ich gut, dass …','Als deine Führungskraft entscheide ich …','Ich sage das jetzt in meiner Rolle als …','Was ich persönlich denke, ist das eine. In meiner Rolle bin ich verantwortlich für …']],
  ['Feedback geben',['Ich habe eine Rückmeldung zu …, magst du sie hören?','Mir ist aufgefallen, dass …','Das hat zur Folge, dass …','Ich wünsche mir, dass …']],
  ['Gefühle auffangen',['Ich sehe, dass dich das gerade sehr beschäftigt.','Du ärgerst dich, weil …','Was brauchst du gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
  ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Kannst du damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit du mitgehen kannst?']],
@@ -234,7 +235,7 @@ $('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${e
 /* ---------- Mein Plan ---------- */
 function planText(){ const f=k=>(F[k]||'').trim()||'…';
  const pr = PR.length ? PR.map(p=>`- ${p.t}${p.m?' ('+ML[p.m]+')':''}${p.w?' · in Arbeit':''}`).join('\n') : '…';
- return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nBis Weihnachten lasse ich liegen:\n${f('nt')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nMeine Prioritäten:\n${pr}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
+ return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nBis Weihnachten lasse ich liegen:\n${f('nt')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMeine Prioritäten:\n${pr}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
 $('#planCopy').onclick = () => copy(planText());
 $('#planPrint').onclick = () => { $('#print-area').innerHTML = planText().split('\n\n').map(b=>{ const [h,...r]=b.split('\n'); return `<h3>${esc(h)}</h3>${r.map(x=>`<p>${esc(x)}</p>`).join('')}`; }).join(''); document.body.classList.add('printing'); window.print(); setTimeout(()=>document.body.classList.remove('printing'),500); };
 
