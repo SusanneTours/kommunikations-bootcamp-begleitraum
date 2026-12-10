@@ -8,7 +8,7 @@
   <a href="#ablauf"><span class="n">◷</span>Ablauf</a>
   <div class="navgroup">Tag 1 · Informationen, Prioritäten, Grenzen</div>
   <a href="#spannungsfelder"><span class="n">1</span>Unsere Spannungsfelder</a>
-  <a href="#prioritaeten"><span class="n">2</span>Prioritäten setzen</a>
+  <a href="#prioritaeten"><span class="n">2</span>Prioritäten klären</a>
   <a href="#ansage"><span class="n">3</span>Die Prioritäten-Ansage</a>
   <a href="#mails"><span class="n">4</span>Mails, die ankommen</a>
   <a href="#antreiber"><span class="n">5</span>Deine Antreiber</a>
@@ -52,7 +52,7 @@
   <h3 class="tgroup">Tag 1 · Informationen, Prioritäten, Grenzen</h3>
   <nav class="ntiles">
     <a class="ntile" href="#spannungsfelder"><div class="n">01</div><b>Unsere Spannungs&shy;felder</b><span>Was Kommunikation gerade schwer macht</span></a>
-    <a class="ntile" href="#prioritaeten"><div class="n">02</div><b>Prioritäten setzen</b><span>Muss, Soll, Kann, Diesmal nicht</span></a>
+    <a class="ntile" href="#prioritaeten"><div class="n">02</div><b>Prioritäten klären</b><span>Unsere Regeln und das Gespräch darüber</span></a>
     <a class="ntile" href="#ansage"><div class="n">03</div><b>Die Prioritäten-Ansage</b><span>Was zählt, in fünf Sätzen</span></a>
     <a class="ntile" href="#mails"><div class="n">04</div><b>Mails, die ankommen</b><span>Das Wichtigste zuerst</span></a>
     <a class="ntile" href="#antreiber"><div class="n">05</div><b>Deine Antreiber</b><span>Der Test mit Auswertung</span></a>
@@ -101,7 +101,7 @@
     <tr><td>10:00</td><td><b>Ankommen im Gespräch</b><small>Drei kurze Gespräche, drei Fragen</small></td></tr>
     <tr><td>10:20</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
     <tr class="pause"><td>11:15</td><td>Kaffeepause bis 11:30 Uhr</td></tr>
-    <tr><td>11:30</td><td><b>Prioritäten setzen</b><small>Unsere heimlichen Regeln, und was bis Weihnachten zählt</small></td></tr>
+    <tr><td>11:30</td><td><b>Prioritäten klären</b><small>Unsere heimlichen Regeln und das Gespräch über Prioritäten</small></td></tr>
     <tr class="pause"><td>12:30</td><td>Mittagspause bis 13:30 Uhr</td></tr>
     <tr><td>13:30</td><td><b>Die Prioritäten-Ansage</b><small>Deine Botschaft an dein Team</small></td></tr>
     <tr><td>14:30</td><td><b>Mails, die ankommen</b><small>Die Mail-Galerie</small></td></tr>
@@ -149,8 +149,8 @@
 
 <!-- 2 PRIORITÄTEN -->
 <section class="page" id="p-prioritaeten">
-  <div class="hero" style="background-image:url('bilder/korridor.jpg');--img:url('bilder/korridor.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 2</span><h2>Prioritäten setzen</h2><p>Nicht alles, was laut ist, ist wichtig. Und nicht alles, was wichtig ist, muss jetzt sein.</p></div></div>
-  <div class="subnav" id="prnav"><button data-sub="heimlich" class="on">Unsere heimlichen Regeln</button><button data-sub="meine">Meine Prioritäten</button><button data-sub="werkzeuge">Werkzeuge</button></div>
+  <div class="hero" style="background-image:url('bilder/korridor.jpg');--img:url('bilder/korridor.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 2</span><h2>Prioritäten klären</h2><p>Nicht alles, was laut ist, ist wichtig. Wer Prioritäten offen anspricht, nimmt allen Druck raus.</p></div></div>
+  <div class="subnav" id="prnav"><button data-sub="heimlich" class="on">Unsere heimlichen Regeln</button><button data-sub="gespraech">Das Gespräch über Prioritäten</button></div>
   <div class="sub show" id="sub-heimlich">
     <div class="task"><span class="eyebrow">Übung</span><b>Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?</b><p style="margin:.4em 0 0">Niemand hat sie eingeführt. Trotzdem entscheiden sie jeden Tag, was zuerst drankommt.</p></div>
     <div class="steps5">
@@ -171,32 +171,20 @@
     <div class="card lav"><h3>Diese Regel würde ich ändern</h3><textarea data-bind="heimlich" placeholder="Bei uns gilt: … Ich würde daraus machen: …"></textarea></div>
     <div class="unsere-fotos" data-ort="heimlich"></div>
   </div>
-  <div class="sub" id="sub-meine">
-    <div class="task"><span class="eyebrow">Übung</span><b>Deine echten Aufgaben bis Jahresende</b><p style="margin:.4em 0 0">Trag ein, was bis Weihnachten auf dich wartet. Sortiere jede Aufgabe: Muss, Soll, Kann, Diesmal nicht. Markiere höchstens drei als „In Arbeit“.</p></div>
-    <div class="mosc-sum" id="moscSum"></div>
-    <div class="addrow"><input type="text" id="prioIn" placeholder="Neue Aufgabe, z. B. Haushaltsanmeldung" maxlength="120"><button class="btn small" type="button" id="prioAdd">Hinzufügen</button></div>
-    <div id="prioList"></div>
-    <div class="card lav"><h3>Danach zu viert</h3><p style="margin:0">„Was lassen wir bis Weihnachten bewusst liegen, und wer muss das wissen?“</p></div>
-  </div>
-  <div class="sub" id="sub-werkzeuge">
-    <div class="quad">
-      <div class="q3"><b>Muss</b>Ohne das geht heute etwas kaputt. Rechtlich, fachlich oder für Menschen.</div>
-      <div class="q1"><b>Soll</b>Wichtig, aber es geht auch morgen oder mit weniger Aufwand.</div>
-      <div class="q2"><b>Kann</b>Schön, wenn Zeit bleibt. Oder jemand anderes übernimmt.</div>
-      <div class="q4"><b>Diesmal nicht</b>Bewusst gestrichen oder vertagt. Und das auch sagen.</div>
-    </div>
-    <div class="card dk" style="margin-top:16px"><span class="eyebrow">Die eine Frage</span><h3>„Was passiert, wenn das eine Woche liegen bleibt?“</h3><p style="margin:0;color:#EDE5FA">Lautet die Antwort „nichts“, ist es nicht dringend. Auch wenn die Mail laut ist.</p></div>
-    <h3 class="sec">Höchstens drei gleichzeitig</h3>
-    <div class="kanban"><div><b>Zu tun</b><span>alles, was wartet</span></div><div class="on"><b>In Arbeit</b><span>höchstens 3</span></div><div><b>Erledigt</b><span>fertig ist fertig</span></div></div>
+  <div class="sub" id="sub-gespraech">
+    <div class="task"><span class="eyebrow">Übung</span><b>Das Gespräch über Prioritäten</b><p style="margin:.4em 0 0">Prioritäten entstehen im Gespräch. Nach oben, zur Seite und im eigenen Team. Bringt eine echte Situation mit, die gerade bei euch ansteht.</p></div>
     <div class="steps5">
-      <div><span>1</span><div><b>Sammeln</b><p style="margin:2px 0 0;color:var(--ink-soft)">Alles, was ansteht, kommt als Karte in „Zu tun“. Am Whiteboard, mit Haftnotizen oder digital.</p></div></div>
-      <div><span>2</span><div><b>Begrenzen</b><p style="margin:2px 0 0;color:var(--ink-soft)">Eine Karte rückt nach „In Arbeit“, wenn dort weniger als drei liegen.</p></div></div>
-      <div><span>3</span><div><b>Abschließen</b><p style="margin:2px 0 0;color:var(--ink-soft)">Fertig? Karte nach „Erledigt“. Dann darf die nächste nachrücken.</p></div></div>
-      <div><span>4</span><div><b>Im Team</b><p style="margin:2px 0 0;color:var(--ink-soft)">Das Board hängt sichtbar. In der Teamrunde reicht ein kurzer Blick: Was hängt fest, wer braucht Hilfe?</p></div></div>
+      <div><span>1</span><div><b>Allein · 3 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Welches Gespräch über Prioritäten steht bei dir an? Nach oben, zur Seite oder im Team?</p></div></div>
+      <div><span>2</span><div><b>Zu dritt · 15 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Eine Person schildert ihre Situation in zwei Minuten. Zu dritt schreibt ihr die Sätze auf eine Karte: Was frage ich? Was biete ich im Tausch an? Was vereinbaren wir? Dann die nächste Situation.</p></div></div>
+      <div><span>3</span><div><b>Alle · 7 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Die Karten kommen an die Pinnwand, sortiert nach oben, zur Seite, im Team. Welche Sätze nehmt ihr mit?</p></div></div>
     </div>
-    <p>Überlastung entsteht oft nicht durch zu viele Aufgaben, sondern durch zu viele angefangene.</p>
-    <h3 class="sec">Im Team priorisieren</h3>
-    <div class="card"><h3>100 Punkte</h3><p style="margin:0">Alle verteilen 100 Punkte auf die Aufgaben, die im Team anstehen. Die oberen drei bekommen eure Zeit. Weil die Punkte begrenzt sind, geht „alles ist wichtig“ nicht mehr.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="eyebrow">Nach oben</span><p style="margin:.4em 0 .6em">Die Leitung legt etwas obendrauf.</p><q>Gern. Wenn ich das bis Freitag mache, bleibt der Bericht liegen. Was ist dir wichtiger?</q></div>
+      <div class="card"><span class="eyebrow">Zur Seite</span><p style="margin:.4em 0 .6em">Ein anderer Standort oder Fachbereich will etwas sofort.</p><q>Was passiert, wenn es erst nächste Woche kommt?</q></div>
+      <div class="card"><span class="eyebrow">Im Team</span><p style="margin:.4em 0 .6em">Alles ist dringend, und jemand fragt: Was zuerst?</p><q>Zuerst kommt der Haushalt, weil die Frist am Freitag ist. Die Ablage hat Zeit bis Januar.</q></div>
+    </div>
+    <div class="card dk"><span class="eyebrow">Zwei Fragen, die fast immer helfen</span><h3>„Was passiert, wenn das eine Woche liegen bleibt?“</h3><h3 style="margin:0">„Wenn ich das übernehme, bleibt … liegen. Was ist dir wichtiger?“</h3></div>
+    <div class="card lav"><h3>Mein Satz für das nächste Gespräch über Prioritäten</h3><textarea data-bind="prio_satz" placeholder="Wenn ich das übernehme, bleibt … liegen. Was ist dir wichtiger?"></textarea></div>
     <div class="unsere-fotos" data-ort="prioritaeten"></div>
   </div>
 </section>
@@ -529,7 +517,7 @@
 <section class="page" id="p-plan">
   <div class="hero" style="background-image:url('bilder/danach.jpg');--img:url('bilder/danach.jpg')"><div class="in"><span class="eyebrow">Für dich</span><h2>Mein Plan</h2><p>Was du ab Montag anders machst. Ohne Erlaubnis, ohne Budget.</p></div></div>
   <div class="card"><h3>Was ich ab Montag tun kann</h3><p class="hint">Ein kleiner Schritt, den du allein gehen kannst.</p><textarea data-bind="p15"></textarea></div>
-  <div class="card"><h3>Was ich bis Weihnachten liegen lasse</h3><textarea data-bind="nt"></textarea></div>
+  <div class="card"><h3>Mein Satz für das nächste Gespräch über Prioritäten</h3><textarea data-bind="prio_satz"></textarea></div>
   <div class="card"><h3>Mein Vorhaben für Januar</h3>
     <label class="l">Goal: Was will ich erreichen?</label><textarea data-bind="g"></textarea>
     <label class="l">Reality: Wo stehe ich heute?</label><textarea data-bind="r"></textarea>
@@ -572,7 +560,7 @@
     <li>Delegation Poker: Jurgen Appelo, Management 3.0. Lean Coffee: Jim Benson und Jeremy Lightsmith.</li>
     <li>Konsent: Soziokratie. Einzelentscheid mit Rat: Advice Process, beschrieben von Frederic Laloux. Widerstand messen: Systemisches Konsensieren nach Erich Visotschnig und Siegfried Schrotta.</li>
     <li>Als wer spreche ich? Personale Dimensionen nach Nowak (2015). Die Frage nach den heimlichen Prioritätsregeln geht auf einen Impuls von Dr. Anna Mucha zurück.</li>
-    <li>MoSCoW und Kanban mit WIP-Limit: agiles Arbeiten. BLUF: Bottom Line Up Front.</li>
+    <li>BLUF: Bottom Line Up Front.</li>
     <li>Hack News: Quellen direkt bei jeder Meldung unter <a href="#hacknews">Hack News</a>.</li>
   </ul></div>
 </section>

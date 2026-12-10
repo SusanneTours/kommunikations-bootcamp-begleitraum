@@ -85,22 +85,6 @@ const akarte = (a, eb) => `<div class="card akarte"><span class="eyebrow">${eb}<
 $('#aFive').innerHTML = ANT.map(a=>akarte({...a,s:null},'Antreiber')).join('');
 renderATest();
 
-/* ---------- Meine Prioritäten ---------- */
-const PR = S.prio || (S.prio = []);
-const ML = {m:'Muss',s:'Soll',k:'Kann',d:'Diesmal nicht'};
-function renderPrio(){
-  const c={m:0,s:0,k:0,d:0}; PR.forEach(p=>{ if(p.m) c[p.m]++; }); const wip=PR.filter(p=>p.w).length;
-  $('#moscSum').innerHTML = `<div class="mm"><b>${c.m}</b>Muss</div><div class="ms"><b>${c.s}</b>Soll</div><div class="mk"><b>${c.k}</b>Kann</div><div class="md"><b>${c.d}</b>Diesmal nicht</div>`;
-  $('#prioList').innerHTML = PR.length ? PR.map((p,i)=>`<div class="inb" data-i="${i}"><p><b>${i+1}</b>${esc(p.t)}</p><div class="mb">${Object.entries(ML).map(([k,l])=>`<button type="button" data-m="${k}" class="${k} ${p.m===k?'on':''}">${l}</button>`).join('')}</div><div class="prow"><label><input type="checkbox" data-w ${p.w?'checked':''}> In Arbeit</label><button type="button" class="x" data-del aria-label="Löschen">×</button></div></div>`).join('') + (wip>3?`<div class="card" style="border-color:#CB0101"><b style="color:#CB0101">${wip} Aufgaben in Arbeit.</b> Höchstens drei. Was kann warten?</div>`:'') : `<div class="empty">Noch keine Aufgaben. Trag oben ein, was bis Weihnachten auf dich wartet.</div>`;
-}
-function addPrio(){ const v=$('#prioIn').value.trim(); if(!v) return; PR.push({t:v}); save(); $('#prioIn').value=''; renderPrio(); }
-$('#prioAdd').onclick = addPrio; $('#prioIn').addEventListener('keydown', e=>{ if(e.key==='Enter') addPrio(); });
-$('#prioList').addEventListener('click', e => { const it=e.target.closest('.inb'); if(!it) return; const i=+it.dataset.i;
-  const b=e.target.closest('button[data-m]'); if(b){ PR[i].m = PR[i].m===b.dataset.m ? undefined : b.dataset.m; save(); renderPrio(); return; }
-  if(e.target.closest('[data-del]')){ PR.splice(i,1); save(); renderPrio(); } });
-$('#prioList').addEventListener('change', e => { const c=e.target.closest('[data-w]'); if(!c) return; const i=+c.closest('.inb').dataset.i; PR[i].w=c.checked; save(); renderPrio(); });
-renderPrio();
-
 /* ---------- Ansage ---------- */
 function ansageText(){ return ['a_g','a_r','a_o','a_w','a_t'].map(k=>(F[k]||'').trim()).filter(Boolean).join('\n\n'); }
 $('#ansageCopy').onclick = () => { const t=ansageText(); if(!t){ toast('Noch leer'); return; } copy(t); };
@@ -213,6 +197,7 @@ $('#hacks').innerHTML = HACKS.map(([t,x,q,u],i)=>`<div class="card hack"><span c
 const SENT = [
  ['Mails mit Auftrag',['Ich brauche von dir bis … ','Kurz zum Hintergrund: …','Bitte gib mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
  ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es dir zusagen.','Das passt gerade nicht. Was ich dir anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
+ ['Prioritäten klären',['Was passiert, wenn das eine Woche liegen bleibt?','Wenn ich das übernehme, bleibt … liegen. Was ist dir wichtiger?','Bis wann brauchst du es wirklich?','Zuerst kommt …, weil … Das andere hat Zeit bis …']],
  ['Als wer ich spreche',['Als Mensch verstehe ich gut, dass …','Als deine Führungskraft entscheide ich …','Ich sage das jetzt in meiner Rolle als …','Was ich persönlich denke, ist das eine. In meiner Rolle bin ich verantwortlich für …']],
  ['Feedback geben',['Ich habe eine Rückmeldung zu …, magst du sie hören?','Mir ist aufgefallen, dass …','Das hat zur Folge, dass …','Ich wünsche mir, dass …']],
  ['Gefühle auffangen',['Ich sehe, dass dich das gerade sehr beschäftigt.','Du ärgerst dich, weil …','Was brauchst du gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
@@ -234,8 +219,7 @@ $('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${e
 
 /* ---------- Mein Plan ---------- */
 function planText(){ const f=k=>(F[k]||'').trim()||'…';
- const pr = PR.length ? PR.map(p=>`- ${p.t}${p.m?' ('+ML[p.m]+')':''}${p.w?' · in Arbeit':''}`).join('\n') : '…';
- return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nBis Weihnachten lasse ich liegen:\n${f('nt')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMeine Prioritäten:\n${pr}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
+ return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nMein Satz für das nächste Gespräch über Prioritäten:\n${f('prio_satz')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
 $('#planCopy').onclick = () => copy(planText());
 $('#planPrint').onclick = () => { $('#print-area').innerHTML = planText().split('\n\n').map(b=>{ const [h,...r]=b.split('\n'); return `<h3>${esc(h)}</h3>${r.map(x=>`<p>${esc(x)}</p>`).join('')}`; }).join(''); document.body.classList.add('printing'); window.print(); setTimeout(()=>document.body.classList.remove('printing'),500); };
 
