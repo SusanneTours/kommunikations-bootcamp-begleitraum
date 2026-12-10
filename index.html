@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#190333">
+<meta name="robots" content="noindex">
+<title>Begleitraum · Kommunikations-Bootcamp für Führungskräfte</title>
+<style>
+:root{
+  --violet:#6F01F5;--violet-2:#9746FA;--violet-3:#BA81FF;--violet-4:#D6B4FF;--lav:#F3E7FF;
+  --dark:#190333;--dark-2:#2A0F55;
+  --paper:#FFFFFF;--bg:#F7F4FC;--ink:#190333;--ink-soft:#5B4F72;--line:#E3DCEF;
+  --ok:#14A51A;--warn:#CB0101;--amber:#c48a00;
+  --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,h3{color:var(--dark);line-height:1.2;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px)}
+h2{font-size:clamp(23px,3.4vw,30px)}
+h3{font-size:19px}
+p{margin:0 0 1em}
+a{color:var(--violet)}
+button{font-family:inherit}
+img{max-width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;background:var(--violet);color:#fff;min-height:44px}
+.btn.light{background:#fff;color:var(--violet)}
+.btn.ghost{background:transparent;color:var(--violet);border:1.5px solid var(--violet)}
+.btn.ghostw{background:transparent;color:#fff;border:1.5px solid #fff}
+.btn.small{padding:8px 14px;font-size:14px;min-height:38px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--violet-3);outline-offset:2px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violet)}
+.hero .eyebrow{color:var(--violet-4)}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+nav.side{background:var(--dark);color:#fff;padding:24px 16px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-size:19px;font-weight:700;margin:0 10px 2px}
+.brand-sub{font-size:12px;color:#BFAEDD;margin:0 10px 20px}
+nav.side a{display:flex;gap:10px;align-items:baseline;color:#E6DDF5;text-decoration:none;padding:9px 10px;border-radius:9px;font-size:14.5px}
+nav.side a .n{font-size:11px;color:var(--violet-3);font-weight:700;min-width:18px}
+nav.side a:hover{background:#ffffff14}
+nav.side a.active{background:var(--violet);color:#fff;font-weight:700}
+nav.side a.active .n{color:#fff}
+.navgroup{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9C8BBE;margin:18px 10px 6px}
+main{padding:0 0 60px;min-width:0}
+.topbar{display:none}
+section.page{display:none;max-width:900px;margin:0 auto;padding:0 28px}
+section.page.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.hero{position:relative;border-radius:0 0 22px 22px;overflow:hidden;margin:0 -28px 28px;aspect-ratio:16/9;min-height:300px;display:flex;align-items:flex-end;background:var(--dark) center top/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#19033300 0%,#19033300 40%,#190333E6 88%)}
+.hero .in{position:relative;z-index:1;padding:28px;color:#fff;width:100%}
+.hero h1,.hero h2{color:#fff;margin:6px 0 6px}
+.hero p{color:#EDE5FA;margin:0;max-width:640px}
+.hero .acts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.lead{font-size:17px;color:var(--ink-soft)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:0 0 16px}
+.card h3{margin-bottom:.35em}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.card.lav{background:var(--lav);border-color:var(--violet-4)}
+.card.dk{background:var(--dark);border-color:var(--dark);color:#fff}
+.card.dk h3{color:#fff}
+.card.dk .eyebrow{color:var(--violet-4)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.grid2 .card,.grid3 .card{margin:0}
+h3.sec{margin:30px 0 12px;font-size:21px}
+ul.clean{padding-left:1.2em;margin:.4em 0 .8em}ul.clean li{margin:.3em 0}
+ol.clean{padding-left:1.3em;margin:.4em 0 .8em}ol.clean li{margin:.35em 0}
+.formula{font-size:clamp(24px,5vw,34px);font-weight:700;color:var(--dark);text-align:center;margin:6px 0 10px}
+.formula span{color:var(--violet)}
+.study{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start}
+.study .num{width:46px;height:46px;border-radius:50%;background:var(--violet);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center}
+.quote{font-size:19px;font-weight:700;color:var(--violet);margin:.2em 0 .4em}
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--lav);color:var(--violet);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.task{border-left:5px solid var(--violet);background:var(--paper);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:0 0 16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.task .eyebrow{display:block;margin-bottom:4px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.quad div{border-radius:12px;padding:12px 14px;font-size:14.5px}
+.quad b{display:block;font-size:16px;margin-bottom:2px}
+.q1{background:#FEF0CD}.q1 b{color:#86640C}.q2{background:#E3F4E4}.q2 b{color:#035407}.q3{background:#FAE6E6}.q3 b{color:#CB0101}.q4{background:var(--lav)}.q4 b{color:var(--violet)}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.need{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.need .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);font-weight:700}
+.need .hear{font-size:17px;font-weight:700}
+.need p{margin:0;font-size:15px}
+.need .help{margin-top:auto;background:var(--lav);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.need .help b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:2px}
+.styles{display:grid;gap:10px;margin-bottom:16px}
+.style{border-radius:12px;padding:14px 16px;border-left:6px solid}
+.style b{font-size:17px}
+.style p{margin:4px 0 0;font-size:15px}
+.s-D{background:#FAE6E6;border-color:#CB0101}.s-K{background:#E3F4E4;border-color:#14A51A}.s-C{background:var(--lav);border-color:var(--violet)}.s-A{background:#F0F0F0;border-color:#777}.s-N{background:#FEF0CD;border-color:#c48a00}
+.stairs{display:flex;flex-direction:column-reverse;gap:8px;margin:8px 0 6px}
+.stairs div{border-radius:10px;padding:10px 14px;font-size:15px;width:72%}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.subnav button{border:1.5px solid var(--violet);background:#fff;color:var(--violet);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer;min-height:42px}
+.subnav button.on{background:var(--violet);color:#fff}
+.sub{display:none}.sub.show{display:block}
+
+/* Tiles */
+.tgroup{margin:28px 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);font-weight:700}
+.ntiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 6px}
+.ntile{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.ntile:hover{transform:translateY(-2px);border-color:var(--violet-3);box-shadow:0 8px 22px #6F01F518}
+.ntile .n{font-weight:700;color:var(--violet);font-size:22px;line-height:1}
+.ntile b{display:block;color:var(--dark);font-size:16px;margin:6px 0 2px;line-height:1.25}
+.ntile span{color:var(--ink-soft);font-size:13.5px;line-height:1.4;display:block}
+.ntile.dk{background:var(--dark);border-color:var(--dark)}.ntile.dk b{color:#fff}.ntile.dk span{color:#CFC2E8}.ntile.dk .n{color:var(--violet-3)}
+
+/* Flipcharts */
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:0 0 16px}
+.fcs button{padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in;overflow:hidden;text-align:left}
+.fcs img{display:block;width:100%;aspect-ratio:1040/1500;object-fit:cover}
+.fcs span{display:block;padding:8px 10px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.fcbox{background:var(--lav);border-radius:var(--r);padding:16px 16px 4px;margin:24px 0 16px}
+.fcbox .eyebrow{display:block;margin-bottom:10px}
+
+/* Forms */
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+label.l{display:block;font-weight:700;color:var(--dark);margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--ink-soft);margin:-2px 0 8px}
+.steps{display:flex;gap:5px;margin:0 0 8px}
+.steps i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--violet)}
+.stepname{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
+.wizard-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale button{flex:1;min-width:40px;max-width:58px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.scale button.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.scale.wide{display:grid;grid-template-columns:repeat(6,1fr)}.scale.wide button{max-width:none;min-width:0;font-size:14px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{margin-top:3px;width:20px;height:20px;accent-color:var(--violet);flex:none}
+.player{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#fff}
+.player .top{display:flex;gap:8px;align-items:center}
+.player .top input{flex:1}
+.player .lbl{font-size:13px;font-weight:700;color:var(--ink-soft);margin:10px 0 4px}
+.x{border:0;background:var(--lav);color:var(--violet);width:40px;height:40px;border-radius:10px;font-size:20px;cursor:pointer;flex:none}
+.board{max-width:420px;margin:6px auto 0}
+.kq{border-top:1px solid var(--line);padding:14px 0}.kq p{margin:0 0 8px}
+.kbar{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;margin:8px 0}
+.kbar .t{height:12px;border-radius:6px;background:var(--lav);overflow:hidden}.kbar .t i{display:block;height:100%;background:var(--violet-3)}
+.kbar.top .t i{background:var(--violet)}
+.kbar b{font-size:14.5px}.kbar span{text-align:right;font-weight:700;font-size:14px}
+.reco{background:var(--lav);border-radius:12px;padding:14px 16px;margin-top:14px}
+.sent{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}
+.sent q{quotes:"„" "“";font-size:15.5px}
+.sent button{flex:none}
+.agenda{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.agenda td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.agenda td:first-child{font-weight:700;color:var(--violet);width:64px;white-space:nowrap}
+.agenda tr.pause td{color:var(--ink-soft);font-style:italic;background:#FAF8FD}
+.agenda small{display:block;color:var(--ink-soft);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery img{width:100%;display:block;cursor:zoom-in}
+.gallery figcaption{padding:8px 10px;font-size:13.5px;font-weight:700}
+.empty{text-align:center;color:var(--ink-soft);padding:30px 20px;border:2px dashed var(--line);border-radius:var(--r);background:#fff}
+.foot{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:40px}
+.foot a{color:var(--ink-soft)}
+.trainer{display:flex;gap:16px;align-items:center}
+.trainer img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:80}
+.toast.on{opacity:1;transform:translateX(-50%)}
+#lightbox{position:fixed;inset:0;background:#0b0118ee;display:none;place-items:center;z-index:70;cursor:zoom-out;padding:12px}
+#lightbox.on{display:grid}
+#lightbox img{max-width:100%;max-height:92vh;border-radius:8px}
+/* Folien */
+.fol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.fol-grid button{padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;overflow:hidden;text-align:left;font:700 12.5px var(--sans);color:var(--ink-soft)}
+.fol-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--lav)}
+.fol-grid span{display:block;padding:6px 10px}
+#folView{position:fixed;inset:0;z-index:90;background:#120126;display:none;flex-direction:column;align-items:center;justify-content:center}
+#folView.on{display:flex}
+#folView img{display:block;width:min(100vw, calc((100vh - 64px) * 16 / 9));width:min(100vw, calc((100dvh - 64px) * 16 / 9));height:auto;aspect-ratio:16/9;max-width:none;max-height:none;object-fit:contain;user-select:none;flex:none}
+#folView:fullscreen img,#folView:-webkit-full-screen img{width:min(100vw, calc((100vh - 64px) * 16 / 9))}
+#folBar{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+#folBar button{background:transparent;border:1px solid var(--violet-2);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:18px;cursor:pointer;min-width:48px;min-height:44px}
+#folClose{position:absolute;top:10px;right:12px;background:transparent;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1;width:48px;height:48px}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed;inset:0 auto 0 0;width:286px;z-index:60;transform:translateX(-100%);transition:transform .25s;padding-top:calc(20px + env(safe-area-inset-top))}
+  nav.side.open{transform:none;box-shadow:0 0 0 100vmax #0007}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:var(--dark);color:#fff;padding:10px 12px;position:sticky;top:0;z-index:50;padding-top:calc(10px + env(safe-area-inset-top))}
+  .topbar button{background:none;border:0;color:#fff;font-size:16px;font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;padding:0 6px}
+  .topbar span{font-size:14px;color:#CFC2E8}
+  section.page{padding:0 16px}
+  .hero{margin:0 -16px 22px;border-radius:0;aspect-ratio:auto;min-height:0;flex-direction:column;align-items:stretch;background:var(--dark)!important}
+  .hero::before{content:"";display:block;aspect-ratio:16/9;background:inherit;background-image:var(--img);background-size:cover;background-position:center top}
+  .hero::after{display:none}
+  .hero .in{background:var(--dark)}
+  .hero .in{padding:22px 18px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .ntiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:18px}
+  .stairs div{width:84%}
+}
+@media (max-width:380px){.ntile{padding:12px}.ntile b{font-size:15px}}
+@media print{
+  nav.side,.topbar,.noprint,.subnav,.wizard-nav,.steps,.stepname,#folView,#lightbox,.toast{display:none!important}
+  .layout{display:block}
+  section.page{display:none!important}
+  body.printing #print-area{display:block!important}
+  body{background:#fff}
+}
+#print-area{display:none;font-size:13px;padding:10px}
+#print-area h2{font-size:22px}#print-area h3{font-size:15px;margin:14px 0 4px;color:var(--violet)}
+#print-area p{margin:0 0 4px}
+/* Ergänzungen: Das erste Mal führen */
+.daytag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--violet-4);color:var(--dark);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.curve{width:100%;height:auto;display:block;margin:4px 0 6px}
+.phase{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.phase:first-of-type{border-top:0}
+.phase .num{width:34px;height:34px;border-radius:50%;background:var(--lav);color:var(--violet);font-weight:700;display:grid;place-items:center;font-size:15px}
+.phase h3{font-size:17px;margin:4px 0 2px}
+.phase p{margin:0;font-size:15px}
+.bridge{background:var(--dark);color:#fff;border-radius:12px;padding:12px 16px;margin:6px 0;font-size:15px}
+.bridge b{color:var(--violet-4)}
+.sw{display:grid;grid-template-columns:28px 1fr;grid-template-rows:1fr 28px;gap:6px;margin:6px 0 4px}
+.sw .ax-y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.sw .ax-x{grid-column:2;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.sw .q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw .q>div{border-radius:12px;padding:12px 14px;min-height:92px;font-size:14.5px}
+.sw .q b{display:block;font-size:15px;margin-bottom:4px}
+.sw .qa{background:#FEF0CD}.sw .qa b{color:#86640C}
+.sw .qb{background:#E3F4E4}.sw .qb b{color:#035407}
+.sw .qc{background:#FAE6E6}.sw .qc b{color:#CB0101}
+.sw .qd{background:var(--lav)}.sw .qd b{color:var(--violet)}
+.sw .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sw .chips span{background:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:13px;color:var(--dark)}
+details.more{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px}
+details.more summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--violet);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";}
+details.more[open] summary::before{content:"－ ";}
+details.more .b{padding:0 20px 16px}
+.ego{display:grid;gap:10px;margin:0 0 16px}
+.ego>div{border-radius:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
+.ego .k{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:22px}
+.ego h3{font-size:17px;margin:2px 0 4px}
+.ego p{margin:0 0 4px;font-size:15px}
+.ego .say{font-size:14.5px;color:var(--ink-soft)}
+.ok4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.ok4 div{border-radius:12px;padding:12px 14px;font-size:14.5px;background:#F4F1F8}
+.ok4 b{display:block;font-size:15px;margin-bottom:2px}
+.ok4 .yes{background:var(--violet);color:#fff}
+.ok4 .yes b{color:#fff}
+.trans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.trans div{border-radius:12px;padding:12px 14px;font-size:15px}
+.trans .from{background:#FAE6E6}
+.trans .to{background:#E3F4E4}
+.trans small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:4px;color:var(--ink-soft)}
+.grow{display:grid;gap:10px;margin:0 0 16px}
+.grow>div{display:grid;grid-template-columns:64px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;align-items:start}
+.grow .L{width:64px;height:64px;border-radius:14px;background:var(--violet);color:#fff;font-size:30px;font-weight:700;display:grid;place-items:center}
+.grow h3{font-size:17px;margin:2px 0 4px}
+.grow ul{margin:4px 0 0;padding-left:1.1em;font-size:15px}
+.drei{display:grid;gap:10px;margin:0 0 16px}
+.drei>div{background:var(--dark);color:#fff;border-radius:14px;padding:16px 18px}
+.drei b{display:block;color:var(--violet-4);font-size:20px;margin-bottom:4px}
+.drei p{margin:0;font-size:15px;color:#EDE5FA}
+.drei q{display:block;margin-top:8px;font-weight:700;color:#fff;quotes:"„" "“"}
+.korr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.korr .card{margin:0;border-top:5px solid var(--violet)}
+@media (max-width:860px){.korr{grid-template-columns:1fr}.trans{grid-template-columns:1fr}}
+[id]{scroll-margin-top:76px}
+/* ---------- Konflikte ---------- */
+.ko-list .card .say{font-size:14.5px;color:var(--ink-soft);margin-bottom:0}
+.ko-list .card .say b{color:var(--violet)}
+.ko-grid{display:grid;grid-template-columns:28px 1fr;grid-template-rows:1fr 28px;gap:6px}
+.ko-grid .ax-y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.ko-grid .ax-x{grid-column:2;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.ko-field{position:relative;min-height:240px;border-radius:12px;background:linear-gradient(135deg,#FAE6E6 0%,var(--lav) 50%,#E3F4E4 100%)}
+.ko-field span{position:absolute;background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--dark);box-shadow:0 1px 3px rgba(25,3,51,.12)}
+.esk{display:grid;gap:10px;margin:0 0 16px}
+.esk>div{border-radius:14px;padding:16px 18px}
+.esk b{display:block;font-size:18px;margin-bottom:4px}
+.esk p{margin:0;font-size:15px}
+.esk .e1{background:var(--lav)}.esk .e1 b{color:var(--violet)}
+.esk .e2{background:var(--violet);color:#fff}
+.esk .e3{background:var(--dark);color:#fff}.esk .e3 b{color:var(--violet-4)}
+.steps5{display:grid;gap:10px;margin:0 0 16px}
+.steps5>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps5 span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps5 b{display:block;font-size:17px}
+.steps5 q{display:block;quotes:"„" "“";color:var(--ink-soft);margin-top:2px}
+.stq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.stq p{margin:0 0 10px;font-weight:700;font-size:15.5px}
+.stq .sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.stq .sc button{min-height:42px;border:1.5px solid var(--violet-4);background:#fff;border-radius:10px;font-weight:700;color:var(--violet);cursor:pointer;font-size:15px}
+.stq .sc button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.stq .lg{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-top:4px}
+.bar{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;margin:8px 0;font-size:14.5px;font-weight:700}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--lav);overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--violet);border-radius:99px}
+.bar.top{color:var(--violet)}
+.fall summary{cursor:pointer;font-weight:700;color:var(--violet);margin-top:8px}
+.fall .loes{background:var(--lav);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+
+/* ---------- Kommunikations-Bootcamp ---------- */
+.navhaufe{margin:26px 10px 0;padding-top:16px;border-top:1px solid #ffffff22;font-size:11.5px;color:#BFAEDD;line-height:1.45}
+.navhaufe img{display:block;height:16px;margin-top:8px;opacity:.9}
+.creator{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 10px}
+.creator img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center top;flex:none}
+.creator b{display:block;font-size:22px;color:var(--dark);margin:2px 0}
+.creator span:last-child{color:var(--ink-soft);font-size:14.5px}
+.haufeline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);padding:4px 4px 0}
+.haufeline img{height:15px}
+.ampel{display:grid;gap:10px;margin:0 0 16px}
+.ampel>div{border-radius:14px;padding:14px 16px 14px 56px;position:relative;background:#fff;border:1px solid var(--line)}
+.ampel>div::before{content:"";position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%}
+.ampel .a-g::before{background:#14A51A}.ampel .a-y::before{background:#F2B400}.ampel .a-r::before{background:#CB0101}
+.ampel b{font-size:17px;display:block}.ampel p{margin:4px 0;font-size:15px}
+.ampel q{display:block;quotes:"„" "“";color:var(--violet);font-weight:700;font-size:14.5px}
+.aprog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.aprog i{display:block;height:100%;width:0;background:var(--violet);transition:width .2s}
+.aitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.aitem p{margin:0 0 8px;font-size:15.5px}
+.aitem p span{color:var(--violet);font-weight:700;margin-right:6px}
+.aitem .sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.aitem .sc button{min-height:40px;border:1.5px solid var(--violet-4);background:#fff;border-radius:10px;font-weight:700;color:var(--violet);cursor:pointer;font-size:15px}
+.aitem .sc button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.aitem.done{border-color:var(--violet-4)}
+.alegend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin:0 0 10px}
+.abar{display:grid;grid-template-columns:150px 1fr 38px;gap:10px;align-items:center;margin:10px 0;font-size:15px;font-weight:700}
+.abar i{display:block;height:14px;border-radius:99px;background:var(--lav);overflow:hidden;position:relative}
+.abar i em{display:block;height:100%;background:var(--violet-3);border-radius:99px}
+.abar.top{color:var(--violet)}.abar.top i em{background:var(--violet)}
+.abar i::after{content:"";position:absolute;left:60%;top:0;bottom:0;width:2px;background:#19033355}
+.akarte{border-left:6px solid var(--violet)}
+.akarte .row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.akarte .row b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);padding-top:2px}
+.akarte .erl{background:var(--lav);border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:700;color:var(--dark)}
+.mosc-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.mosc-sum div{border-radius:10px;padding:8px;text-align:center;font-size:12.5px;font-weight:700}
+.mosc-sum b{display:block;font-size:22px}
+.mm{background:#FAE6E6;color:#CB0101}.ms{background:#FEF0CD;color:#86640C}.mk{background:#E3F4E4;color:#035407}.md{background:var(--lav);color:var(--violet)}
+.inb{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.inb p{margin:0 0 8px;font-size:15px}.inb p b{color:var(--violet);margin-right:6px}
+.inb .mb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.inb .mb button{min-height:38px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+.inb .mb button.on.m{background:#CB0101;border-color:#CB0101;color:#fff}
+.inb .mb button.on.s{background:#c48a00;border-color:#c48a00;color:#fff}
+.inb .mb button.on.k{background:#14A51A;border-color:#14A51A;color:#fff}
+.inb .mb button.on.d{background:var(--violet);border-color:var(--violet);color:#fff}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
+.kanban div{border-radius:12px;padding:14px 12px;background:#fff;border:1px solid var(--line);text-align:center}
+.kanban div.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.kanban b{display:block;font-size:16px}.kanban span{font-size:13px;opacity:.85}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chips2 span{background:var(--dark);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px;font-family:Consolas,monospace}
+.mail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 0 4px;margin:0 0 12px;overflow:hidden}
+.mail .mh{background:#F4F1F8;padding:10px 14px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--line);line-height:1.5}
+.mail .mh b{color:var(--dark)}
+.mail p{padding:0 14px;font-size:15px;margin:10px 0}
+.mail .tag{display:inline-block;margin:0 14px 10px;font-size:12px;font-weight:700;color:var(--violet);background:var(--lav);border-radius:99px;padding:2px 10px}
+.mail details{margin:0 14px 10px}.mail summary{cursor:pointer;font-weight:700;color:var(--violet)}
+.mail .loes{background:var(--lav);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+.station{background:#fff;border:1px solid var(--line);border-top:5px solid var(--violet);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+.stairs2{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.stairs2 div{border-radius:12px;padding:12px 16px;color:#fff}
+.stairs2 div:nth-child(1){background:var(--dark);width:100%}
+.stairs2 div:nth-child(2){background:var(--dark-2);width:90%}
+.stairs2 div:nth-child(3){background:var(--violet);width:80%}
+.stairs2 div:nth-child(4){background:var(--violet-2);width:70%}
+.stairs2 b{display:block;font-size:16px}.stairs2 span{font-size:13.5px;opacity:.9}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.dcards button{border:0;border-radius:14px;background:var(--violet);color:#fff;padding:14px 12px;text-align:left;cursor:pointer;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.dcards button b{font-size:34px;line-height:1}
+.dcards button strong{font-size:16px}
+.dcards button span{font-size:12.5px;opacity:.9;line-height:1.35}
+.dcards button:nth-child(odd){background:var(--dark-2)}
+.dbig{position:fixed;inset:0;z-index:95;background:var(--violet);display:none;place-items:center;color:#fff;text-align:center;padding:20px;cursor:pointer}
+.dbig.on{display:grid}
+.dbig b{display:block;font-size:min(48vw,40vh);line-height:1}
+.dbig span{display:block;font-size:min(9vw,7vh);font-weight:700;margin-top:6px}
+.dbig small{display:block;margin-top:18px;opacity:.7}
+.dreieck{display:block;max-width:380px;margin:0 auto 14px}
+.szene{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 16px}
+.szene p{font-size:15.5px}.szene p:last-child{margin:0}
+.zit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.zit q{display:block;quotes:"„" "“";font-size:19px;font-weight:700;color:var(--dark);margin:0 0 6px}
+.zit details summary{cursor:pointer;font-weight:700;color:var(--violet);font-size:14.5px}
+.zit .loes{background:var(--lav);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+.zit .loes b{color:var(--violet)}
+.emo{background:var(--dark);color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.emo q{display:block;quotes:"„" "“";font-size:19px;font-weight:700}
+.emo details summary{cursor:pointer;color:var(--violet-4);font-weight:700;font-size:14px;margin-top:8px}
+.emo .loes{color:#EDE5FA;font-size:14.5px;margin-top:6px}
+.prompt pre{white-space:pre-wrap;background:#F4F1F8;border-radius:10px;padding:12px 14px;font:14px/1.5 Consolas,monospace;margin:8px 0 10px}
+.scarf td:first-child{font-size:20px}
+.kbfall{border-left:6px solid var(--violet)}
+@media (max-width:860px){
+  .mosc-sum{top:58px}
+  .abar{grid-template-columns:110px 1fr 34px;font-size:14px}
+  .akarte .row{grid-template-columns:1fr;gap:2px}
+  .kanban div{padding:10px 6px}.kanban b{font-size:14px}
+}
+@media print{ body.printing footer{display:none} }
+
+.addrow{display:flex;gap:8px;margin:0 0 12px}.addrow input{flex:1}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink-soft)}
+.prow label{display:flex;gap:8px;align-items:center;cursor:pointer}.prow input{width:20px;height:20px;accent-color:var(--violet)}
+.hack{border-left:6px solid var(--violet)}
+
+</style>
+
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side" aria-label="Bereiche">
+  <div class="brand">Kommunikations-Bootcamp</div>
+  <div class="brand-sub">Erstellt von Susanne Tours</div>
+  <a href="#start"><span class="n">●</span>Start</a>
+  <a href="#folien"><span class="n">▶</span>Folien</a>
+  <a href="#ablauf"><span class="n">◷</span>Ablauf</a>
+  <div class="navgroup">Tag 1 · Informationen, Prioritäten, Grenzen</div>
+  <a href="#spannungsfelder"><span class="n">1</span>Unsere Spannungsfelder</a>
+  <a href="#prioritaeten"><span class="n">2</span>Prioritäten setzen</a>
+  <a href="#ansage"><span class="n">3</span>Die Prioritäten-Ansage</a>
+  <a href="#mails"><span class="n">4</span>Mails, die ankommen</a>
+  <a href="#antreiber"><span class="n">5</span>Deine Antreiber</a>
+  <a href="#grenzen"><span class="n">6</span>Grenzen setzen</a>
+  <div class="navgroup">Tag 2 · Meetings und Gespräche</div>
+  <a href="#meetings"><span class="n">7</span>Meetings, die tragen</a>
+  <a href="#entscheiden"><span class="n">8</span>Gemeinsam entscheiden</a>
+  <a href="#delegation"><span class="n">9</span>Wer entscheidet was?</a>
+  <a href="#fragen"><span class="n">10</span>Fragen, die weiterbringen</a>
+  <a href="#feedback"><span class="n">11</span>Feedback und Überzeugen</a>
+  <a href="#gefuehle"><span class="n">12</span>Befindlichkeiten und Gefühle</a>
+  <a href="#troika"><span class="n">13</span>Troika-Beratung</a>
+  <div class="navgroup">Für dich</div>
+  <a href="#hacknews"><span class="n">!</span>Hack News</a>
+  <a href="#plan"><span class="n">✎</span>Mein Plan</a>
+  <a href="#saetze"><span class="n">❝</span>Satzstarter</a>
+  <a href="#ki"><span class="n">✦</span>Üben mit KI</a>
+  <a href="#ergebnisse"><span class="n">◫</span>Unsere Ergebnisse</a>
+  <a href="#quellen"><span class="n">i</span>Quellen</a>
+  <div class="navhaufe"><span>Susanne Tours · Externe Vertragspartnerin der Haufe Akademie</span><img src="bilder/haufe-logo-weiss.png" alt="Haufe Akademie"></div>
+</nav>
+
+<main>
+<div class="topbar"><button onclick="toggleNav()" aria-label="Menü öffnen">☰ Menü</button><span>Kommunikations-Bootcamp</span></div>
+
+<!-- START -->
+<section class="page" id="p-start">
+  <div class="hero" style="background-image:url('bilder/start.jpg');--img:url('bilder/start.jpg')"><div class="in">
+    <span class="eyebrow">Erstellt von Susanne Tours</span>
+    <h1>Kommunikations-Bootcamp für Führungskräfte</h1>
+    <p>Effizient und präzise kommunizieren, auch wenn es eng wird. Hier findest du die Folien, die Übungen und die Werkzeuge aus unseren zwei Tagen.</p>
+    <div class="acts"><a class="btn light" href="#folien">▶ Folien öffnen</a><a class="btn ghostw" href="#ablauf">◷ Unser Ablauf</a></div>
+  </div></div>
+
+  <div class="creator">
+    <img src="bilder/susanne.jpg" alt="Susanne Tours">
+    <div><span class="eyebrow">Erstellt von</span><b>Susanne Tours</b><span>Selbstständige Trainerin und Coach · Mit Führung Zukunft gestalten.</span></div>
+  </div>
+  <div class="haufeline"><span>Susanne Tours · Externe Vertragspartnerin der Haufe Akademie</span><img src="bilder/haufe-logo.png" alt="Haufe Akademie"></div>
+
+  <h3 class="tgroup">Tag 1 · Informationen, Prioritäten, Grenzen</h3>
+  <nav class="ntiles">
+    <a class="ntile" href="#spannungsfelder"><div class="n">01</div><b>Unsere Spannungs&shy;felder</b><span>Was Kommunikation gerade schwer macht</span></a>
+    <a class="ntile" href="#prioritaeten"><div class="n">02</div><b>Prioritäten setzen</b><span>Muss, Soll, Kann, Diesmal nicht</span></a>
+    <a class="ntile" href="#ansage"><div class="n">03</div><b>Die Prioritäten-Ansage</b><span>Was zählt, in fünf Sätzen</span></a>
+    <a class="ntile" href="#mails"><div class="n">04</div><b>Mails, die ankommen</b><span>Das Wichtigste zuerst</span></a>
+    <a class="ntile" href="#antreiber"><div class="n">05</div><b>Deine Antreiber</b><span>Der Test mit Auswertung</span></a>
+    <a class="ntile" href="#grenzen"><div class="n">06</div><b>Grenzen setzen</b><span>Ja-Nein-Ja und Regeln fürs Team</span></a>
+  </nav>
+
+  <h3 class="tgroup">Tag 2 · Meetings und Gespräche</h3>
+  <nav class="ntiles">
+    <a class="ntile" href="#meetings"><div class="n">07</div><b>Meetings, die tragen</b><span>Eure Fragen, eure Agenda</span></a>
+    <a class="ntile" href="#entscheiden"><div class="n">08</div><b>Gemeinsam entscheiden</b><span>Drei Wege statt endloser Debatte</span></a>
+    <a class="ntile" href="#delegation"><div class="n">09</div><b>Wer entscheidet was?</b><span>Die Karten von 1 bis 7</span></a>
+    <a class="ntile" href="#fragen"><div class="n">10</div><b>Fragen, die weiterbringen</b><span>Nachfragen und Killerphrasen</span></a>
+    <a class="ntile" href="#feedback"><div class="n">11</div><b>Feedback und Überzeugen</b><span>Klar und ohne zu verprellen</span></a>
+    <a class="ntile" href="#gefuehle"><div class="n">12</div><b>Befindlich&shy;keiten und Gefühle</b><span>Bedürfnisse erkennen, Gefühle auffangen</span></a>
+    <a class="ntile" href="#troika"><div class="n">13</div><b>Troika-Beratung</b><span>Echte Fälle, drei Köpfe</span></a>
+  </nav>
+
+  <h3 class="tgroup">Für dich</h3>
+  <nav class="ntiles">
+    <a class="ntile dk" href="#hacknews"><div class="n">!</div><b>Hack News</b><span>Neue Forschung zu Kommunikation</span></a>
+    <a class="ntile dk" href="#plan"><div class="n">✎</div><b>Mein Plan</b><span>Prioritäten, Ansage, nächster Schritt</span></a>
+    <a class="ntile" href="#saetze"><div class="n">❝</div><b>Satzstarter</b><span>Zum Kopieren</span></a>
+    <a class="ntile" href="#ki"><div class="n">✦</div><b>Üben mit KI</b><span>Fertige Prompts</span></a>
+  </nav>
+
+  <div class="card lav" style="margin-top:22px"><h3>Deine Eingaben bleiben bei dir</h3><p>Was du hier einträgst, wird nur auf deinem Handy oder Rechner gespeichert. Nichts wird übertragen, auch ich sehe es nicht. Nutze für Mitarbeitende Kürzel statt Namen.</p></div>
+  <p class="foot">Erstellt von Susanne Tours, selbstständige Trainerin · <a href="https://susannetours.com" target="_blank" rel="noopener">susannetours.com</a> · <a href="#quellen">Quellen</a></p>
+</section>
+
+<!-- FOLIEN -->
+<section class="page" id="p-folien">
+  <div style="height:26px"></div>
+  <span class="eyebrow">Alle Folien der zwei Tage</span>
+  <h2>Folien</h2>
+  <p class="lead">Tippe auf eine Folie, um sie groß anzusehen. Weiterblättern mit Wischen oder den Pfeilen.</p>
+  <button class="btn" id="folStart" type="button">▶ Ab Anfang zeigen</button>
+  <div class="fol-grid" id="folGrid"></div>
+</section>
+
+<!-- ABLAUF -->
+<section class="page" id="p-ablauf">
+  <div class="hero" style="background-image:url('bilder/ablauf.jpg');--img:url('bilder/ablauf.jpg')"><div class="in"><span class="eyebrow">Zwei Tage · eure Themen, keine Rollenspiele</span><h2>Unser Ablauf</h2><p>Wir arbeiten an dem, was euch gerade beschäftigt. Die Modelle kommen dazu, wenn sie helfen.</p></div></div>
+  <div class="subnav" id="abnav"><button data-sub="t1" class="on">Tag 1</button><button data-sub="t2">Tag 2</button></div>
+  <div class="sub show" id="sub-t1">
+  <table class="agenda">
+    <tr><td>10:00</td><td><b>Ankommen im Gespräch</b><small>Drei kurze Gespräche, drei Fragen</small></td></tr>
+    <tr><td>10:20</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
+    <tr class="pause"><td>11:15</td><td>Kaffeepause bis 11:30 Uhr</td></tr>
+    <tr><td>11:30</td><td><b>Prioritäten setzen</b><small>Was zählt bis Weihnachten, was nicht?</small></td></tr>
+    <tr class="pause"><td>12:30</td><td>Mittagspause bis 13:30 Uhr</td></tr>
+    <tr><td>13:30</td><td><b>Die Prioritäten-Ansage</b><small>Deine Botschaft an dein Team</small></td></tr>
+    <tr><td>14:30</td><td><b>Mails, die ankommen</b><small>Die Mail-Galerie</small></td></tr>
+    <tr><td>15:15</td><td><b>Deine Antreiber</b><small>Was dich unter Druck antreibt</small></td></tr>
+    <tr class="pause"><td>15:45</td><td>Kaffeepause bis 16:00 Uhr</td></tr>
+    <tr><td>16:00</td><td><b>Grenzen setzen</b><small>Echte Anfragen, ein klares Nein</small></td></tr>
+    <tr><td>16:50</td><td><b>Regeln für Erreichbarkeit</b><small>Das Minimum, das alle tragen</small></td></tr>
+    <tr><td>17:20</td><td><b>Tagesabschluss</b><small>Was hat sich verschoben?</small></td></tr>
+    <tr><td>17:45</td><td><b>Ende des ersten Tages</b></td></tr>
+  </table>
+  </div>
+  <div class="sub" id="sub-t2">
+  <table class="agenda">
+    <tr><td>09:00</td><td><b>Rückblick</b><small>Was ist hängen geblieben?</small></td></tr>
+    <tr><td>09:20</td><td><b>Meetings, die tragen</b><small>Eure Fragen, eure Agenda</small></td></tr>
+    <tr class="pause"><td>10:15</td><td>Kaffeepause bis 10:30 Uhr</td></tr>
+    <tr><td>10:30</td><td><b>Gemeinsam entscheiden</b><small>Eine echte Frage, drei Wege</small></td></tr>
+    <tr><td>11:20</td><td><b>Wer entscheidet was?</b><small>Delegation Poker mit euren Themen</small></td></tr>
+    <tr><td>11:45</td><td><b>Fragen, die weiterbringen</b><small>Nachfragen und Killerphrasen</small></td></tr>
+    <tr class="pause"><td>12:30</td><td>Mittagspause bis 13:30 Uhr</td></tr>
+    <tr><td>13:30</td><td><b>Feedback und Überzeugen</b><small>Das Feedback, das du vor dir herschiebst</small></td></tr>
+    <tr><td>14:20</td><td><b>Befindlichkeiten und Gefühle</b><small>Bedürfnisse erkennen, Gefühle auffangen</small></td></tr>
+    <tr class="pause"><td>15:05</td><td>Kaffeepause bis 15:15 Uhr</td></tr>
+    <tr><td>15:15</td><td><b>Troika-Beratung</b><small>Eure Fälle, drei Köpfe</small></td></tr>
+    <tr><td>15:45</td><td><b>Mein Plan</b><small>Was ich ab Montag anders mache</small></td></tr>
+    <tr><td>16:00</td><td><b>Ende</b></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- 1 SPANNUNGSFELDER -->
+<section class="page" id="p-spannungsfelder">
+  <div class="hero" style="background-image:url('bilder/perspektive.jpg');--img:url('bilder/perspektive.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 1</span><h2>Unsere Spannungsfelder</h2><p>Was Kommunikation schwer macht, ist selten eine Person. Meist ist es ein Zielkonflikt, in dem alle stecken.</p></div></div>
+  <div class="task"><span class="eyebrow">Übung</span><b>Drei Gespräche</b><p style="margin:.4em 0 0">Drei Runden mit wechselnden Partnern, je 4 Minuten. Schreib die Antworten aus Runde 3 auf Karten, eine pro Karte.</p></div>
+  <div class="steps5">
+    <div><span>1</span><div><b>Wer bist du, wofür bist du zuständig?</b></div></div>
+    <div><span>2</span><div><b>Wann klappt Kommunikation in deinem Bereich richtig gut?</b></div></div>
+    <div><span>3</span><div><b>Was macht sie gerade schwer?</b></div></div>
+  </div>
+  <div class="task"><span class="eyebrow">Übung</span><b>Aus Karten werden Fragen</b><p style="margin:.4em 0 0">Sortiert die Karten. Formuliert für jede Gruppe von Karten die Spannung dahinter als Frage: <b>„Wie können wir … und gleichzeitig …?“</b></p></div>
+  <div class="card"><h3>So kann das klingen</h3><ul class="clean"><li>Wie können wir für alle ansprechbar sein und gleichzeitig in Ruhe arbeiten?</li><li>Wie beziehen wir alle ein und entscheiden trotzdem schnell?</li><li>Wie gehen wir auf Befindlichkeiten ein und bleiben trotzdem klar?</li><li>Wie halten wir alle Standorte auf dem gleichen Stand, ohne alle mit Mails zu fluten?</li></ul></div>
+  <div class="card dk"><h3>Warum als Frage?</h3><p style="margin:0;color:#EDE5FA">Beide Seiten sind richtig. Wer nur eine Seite stärkt, bekommt auf der anderen ein Problem. Es geht nicht um entweder oder, sondern darum, beides gut auszubalancieren.</p></div>
+  <div class="unsere-fotos" data-ort="spannungsfelder"></div>
+</section>
+
+<!-- 2 PRIORITÄTEN -->
+<section class="page" id="p-prioritaeten">
+  <div class="hero" style="background-image:url('bilder/korridor.jpg');--img:url('bilder/korridor.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 2</span><h2>Prioritäten setzen</h2><p>Nicht alles, was laut ist, ist wichtig. Und nicht alles, was wichtig ist, muss jetzt sein.</p></div></div>
+  <div class="subnav" id="prnav"><button data-sub="meine" class="on">Meine Prioritäten</button><button data-sub="werkzeuge">Werkzeuge</button></div>
+  <div class="sub show" id="sub-meine">
+    <div class="task"><span class="eyebrow">Übung</span><b>Deine echten Aufgaben bis Jahresende</b><p style="margin:.4em 0 0">Trag ein, was bis Weihnachten auf dich wartet. Sortiere jede Aufgabe: Muss, Soll, Kann, Diesmal nicht. Markiere höchstens drei als „In Arbeit“.</p></div>
+    <div class="mosc-sum" id="moscSum"></div>
+    <div class="addrow"><input type="text" id="prioIn" placeholder="Neue Aufgabe, z. B. Haushaltsanmeldung" maxlength="120"><button class="btn small" type="button" id="prioAdd">Hinzufügen</button></div>
+    <div id="prioList"></div>
+    <div class="card lav"><h3>Danach zu viert</h3><p style="margin:0">„Was lassen wir bis Weihnachten bewusst liegen, und wer muss das wissen?“</p></div>
+  </div>
+  <div class="sub" id="sub-werkzeuge">
+    <div class="quad">
+      <div class="q3"><b>Muss</b>Ohne das geht heute etwas kaputt. Rechtlich, fachlich oder für Menschen.</div>
+      <div class="q1"><b>Soll</b>Wichtig, aber es geht auch morgen oder mit weniger Aufwand.</div>
+      <div class="q2"><b>Kann</b>Schön, wenn Zeit bleibt. Oder jemand anderes übernimmt.</div>
+      <div class="q4"><b>Diesmal nicht</b>Bewusst gestrichen oder vertagt. Und das auch sagen.</div>
+    </div>
+    <div class="card dk" style="margin-top:16px"><span class="eyebrow">Die eine Frage</span><h3>„Was passiert, wenn das eine Woche liegen bleibt?“</h3><p style="margin:0;color:#EDE5FA">Lautet die Antwort „nichts“, ist es nicht dringend. Auch wenn die Mail laut ist.</p></div>
+    <h3 class="sec">Höchstens drei gleichzeitig</h3>
+    <div class="kanban"><div><b>Zu tun</b><span>alles, was wartet</span></div><div class="on"><b>In Arbeit</b><span>höchstens 3</span></div><div><b>Erledigt</b><span>fertig ist fertig</span></div></div>
+    <p>Überlastung entsteht oft nicht durch zu viele Aufgaben, sondern durch zu viele angefangene. Deshalb: <b>Hör auf anzufangen, fang an fertig zu machen.</b></p>
+    <h3 class="sec">Im Team priorisieren</h3>
+    <div class="card"><h3>100 Punkte</h3><p style="margin:0">Alle verteilen 100 Punkte auf die Aufgaben, die im Team anstehen. Die oberen drei bekommen eure Zeit. Weil die Punkte begrenzt sind, geht „alles ist wichtig“ nicht mehr.</p></div>
+    <div class="unsere-fotos" data-ort="prioritaeten"></div>
+  </div>
+</section>
+
+<!-- 3 ANSAGE -->
+<section class="page" id="p-ansage">
+  <div class="hero" style="background-image:url('bilder/grow.jpg');--img:url('bilder/grow.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 3</span><h2>Die Prioritäten-Ansage</h2><p>Dein Team kann nur nach deinen Prioritäten arbeiten, wenn es sie kennt.</p></div></div>
+  <div class="task"><span class="eyebrow">Übung</span><b>Fünf Sätze an dein Team</b><p style="margin:.4em 0 0">Schreib die Ansage so, dass sie am Montag rausgehen kann. Danach liest eine andere Person sie mit den Augen deines Teams.</p></div>
+  <div class="card">
+    <label class="l">Goal: Was zählt bis Weihnachten?</label><textarea data-bind="a_g" placeholder="Bis Weihnachten zählen für uns zwei Dinge: …"></textarea>
+    <label class="l">Reality: Was ist gerade los?</label><textarea data-bind="a_r" placeholder="Wir sind gerade dünn besetzt, und …"></textarea>
+    <label class="l">Options: Was lassen wir bewusst liegen?</label><textarea data-bind="a_o" placeholder="Bis zum 6. Januar lassen wir liegen: …"></textarea>
+    <label class="l">Way forward: Wer macht was?</label><textarea data-bind="a_w" placeholder="… übernimmt …, ich kümmere mich um …"></textarea>
+    <label class="l">Antwortzeit bei Mails</label><textarea data-bind="a_t" placeholder="Mails, die nicht mit [Dringend] beginnen, haben Zeit bis zum nächsten Arbeitstag."></textarea>
+    <div class="wizard-nav"><span></span><button class="btn" type="button" id="ansageCopy">Ansage kopieren</button></div>
+  </div>
+  <div class="card lav"><h3>Der Check zu dritt</h3><p style="margin:0">Eine Person liest die Ansage mit den Augen deines Teams und sagt nur: <b>„Das weiß ich jetzt.“</b> und <b>„Das weiß ich noch nicht.“</b></p></div>
+  <div class="unsere-fotos" data-ort="ansage"></div>
+</section>
+
+<!-- 4 MAILS -->
+<section class="page" id="p-mails">
+  <div class="hero" style="background-image:url('bilder/skillwill.jpg');--img:url('bilder/skillwill.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 4</span><h2>Mails, die ankommen</h2><p>Die meisten Mails werden überflogen. Was oben steht, kommt an. Der Rest oft nicht.</p></div></div>
+  <div class="subnav" id="mnav"><button data-sub="galerie" class="on">Mail-Galerie</button><button data-sub="bauplan">Der Bauplan</button><button data-sub="ich">Die TA-Brille</button></div>
+  <div class="sub show" id="sub-galerie">
+    <div class="task"><span class="eyebrow">Übung</span><b>Lies als Empfänger</b><p style="margin:.4em 0 0">Was kostet mich diese Mail? Was soll ich tun, bis wann? Aus welchem Ich-Zustand ist sie geschrieben?</p></div>
+    <div id="galerie"></div>
+  </div>
+  <div class="sub" id="sub-bauplan">
+    <div class="formula">Das Wichtigste <span>zuerst</span></div>
+    <p class="lead" style="text-align:center">Der erste Satz sagt, was du brauchst. Alles andere kommt danach.</p>
+    <h3 class="sec">GROW für Mails</h3>
+    <div class="grow">
+      <div><div class="L">G</div><div><h3>Goal: Was soll passieren?</h3><p style="margin:0">Der erste Satz. „Ich brauche von dir … bis …“</p></div></div>
+      <div><div class="L">R</div><div><h3>Reality: Was muss die Person wissen?</h3><p style="margin:0">Nur das Nötigste. Zwei, drei Sätze oder Stichpunkte.</p></div></div>
+      <div><div class="L">O</div><div><h3>Options: Gibt es eine Wahl?</h3><p style="margin:0">„Entweder … oder …“ Wenn nicht, weglassen.</p></div></div>
+      <div><div class="L">W</div><div><h3>Way forward: Wer macht was bis wann?</h3><p style="margin:0">Klar am Ende, mit der erwarteten Antwortzeit.</p></div></div>
+    </div>
+    <h3 class="sec">Vorher und nachher</h3>
+    <div class="trans"><div class="from"><small>Vorher</small>Hallo zusammen, wie ihr wisst, hatten wir ja letzte Woche schon kurz darüber gesprochen, dass zum Jahresende einiges ansteht. Ich habe mir dazu Gedanken gemacht und wollte euch fragen, ob ihr eventuell mal schauen könntet, wer zwischen den Jahren da ist, weil die Bereichsleitung das gerne wissen möchte …</div><div class="to"><small>Nachher</small><b>Betreff: [Bitte bis Mi] Eure Anwesenheit zwischen den Jahren</b><br><br>Hallo zusammen,<br>bitte tragt bis Mittwoch, 12 Uhr, in die Liste ein, an welchen Tagen vom 27. bis 30.12. ihr da seid.<br><br>Hintergrund: Die Bereichsleitung braucht die Übersicht für die Notbesetzung.<br><br>Danke! Am Donnerstag schicke ich euch den fertigen Plan.</div></div>
+    <h3 class="sec">Betreff mit Auftrag</h3>
+    <div class="chips2"><span>[Bitte bis Fr]</span><span>[Entscheidung]</span><span>[Nur zur Info]</span><span>[Aufgabe]</span><span>[Dringend heute]</span></div>
+    <h3 class="sec">Fünf Regeln für überfliegbare Mails</h3>
+    <ol class="clean"><li>Die Bitte steht im ersten Satz, nicht im letzten.</li><li>Ein Thema pro Mail.</li><li>Wichtige Wörter an den Zeilenanfang, Fristen fett.</li><li>Sag, bis wann du eine Antwort brauchst. Und wann nicht.</li><li>CC nur für Menschen, die etwas tun oder wissen müssen.</li></ol>
+    <div class="unsere-fotos" data-ort="mails"></div>
+  </div>
+  <div class="sub" id="sub-ich">
+    <p class="lead">Jede Mail kommt aus einem Ich-Zustand. Und sie lädt das Gegenüber ein, aus einem passenden Zustand zu antworten.</p>
+    <div class="ego">
+      <div><div class="k" style="background:#CB0101">EL</div><div><h3>Kritisches Eltern-Ich</h3><p>Belehrt, bewertet, schreibt in Großbuchstaben.</p><p class="say">„Wie bereits MEHRFACH erwähnt …“</p></div></div>
+      <div><div class="k" style="background:#14A51A">FE</div><div><h3>Fürsorgliches Eltern-Ich</h3><p>Nimmt ab, schont, übernimmt.</p><p class="say">„Mach dir keinen Kopf, ich kümmere mich drum.“</p></div></div>
+      <div><div class="k" style="background:var(--violet)">ER</div><div><h3>Erwachsenen-Ich</h3><p>Sachlich, klar, auf Augenhöhe.</p><p class="say">„Ich brauche bis Freitag die Zahlen. Passt das für dich?“</p></div></div>
+      <div><div class="k" style="background:#c48a00">AK</div><div><h3>Angepasstes Kind</h3><p>Entschuldigt sich, macht sich klein, sagt Ja und leidet.</p><p class="say">„Sorry für die Störung, nur wenn es dir passt …“</p></div></div>
+      <div><div class="k" style="background:#777">FK</div><div><h3>Freies Kind</h3><p>Spontan, emotional, ungefiltert.</p><p class="say">„Ernsthaft?!?! Das kann doch nicht wahr sein.“</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ANTREIBER -->
+<section class="page" id="p-antreiber">
+  <div class="hero" style="background-image:url('bilder/kurve.jpg');--img:url('bilder/kurve.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 5</span><h2>Deine Antreiber</h2><p>Innere Sätze, die uns erfolgreich gemacht haben. Unter Druck werden sie zur Falle. Und sie entscheiden oft, ob wir Nein sagen können.</p></div></div>
+  <div class="subnav" id="antnav"><button data-sub="test" class="on">Der Test</button><button data-sub="ergebnis">Dein Ergebnis</button><button data-sub="amails">Antreiber-Mails</button><button data-sub="fuenf">Die fünf Antreiber</button></div>
+  <div class="sub show" id="sub-test">
+    <div class="card lav"><p><b>So geht's:</b> Wie sehr trifft jede Aussage im Moment in deinem Berufsalltag auf dich zu? 1 = gar nicht, 5 = voll und ganz. Antworte spontan, es gibt kein Richtig oder Falsch.</p><p style="margin:0">Deine Antworten bleiben auf deinem Gerät.</p></div>
+    <div class="aprog"><i id="aBar"></i></div><p class="hint" id="aCount"></p>
+    <div id="aTest"></div>
+    <div class="wizard-nav"><button class="btn ghost small" id="aReset" type="button">Antworten löschen</button><button class="btn" id="aShow" type="button">Zur Auswertung ›</button></div>
+  </div>
+  <div class="sub" id="sub-ergebnis"><div id="aResult"></div></div>
+  <div class="sub" id="sub-amails">
+    <div class="task"><span class="eyebrow">Übung</span><b>Welcher Antreiber schreibt hier?</b><p style="margin:.4em 0 0">Ordne jede Mail einem Antreiber zu. Welche könnte von dir sein?</p></div>
+    <div id="amails"></div>
+  </div>
+  <div class="sub" id="sub-fuenf"><div id="aFive"></div></div>
+  <div class="unsere-fotos" data-ort="antreiber"></div>
+</section>
+
+<!-- 6 GRENZEN -->
+<section class="page" id="p-grenzen">
+  <div class="hero" style="background-image:url('bilder/schwierig.jpg');--img:url('bilder/schwierig.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 6</span><h2>Grenzen setzen</h2><p>Ein ehrliches Nein ist freundlicher als ein Ja, das du nicht halten kannst.</p></div></div>
+  <div class="subnav" id="gnav"><button data-sub="drei" class="on">Drei Antworten</button><button data-sub="jnj">Ja-Nein-Ja</button><button data-sub="regeln">Regeln fürs Team</button></div>
+  <div class="sub show" id="sub-drei">
+    <div class="task"><span class="eyebrow">Übung</span><b>Eine echte Anfrage, drei Antworten</b><p style="margin:.4em 0 0">Schreib eine echte Anfrage der letzten Wochen auf eine Karte, bei der du lieber Nein gesagt hättest. Ihr zieht fremde Karten und schreibt drei Antworten: aus dem angepassten Kind, aus dem kritischen Eltern-Ich und aus dem Erwachsenen-Ich.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="eyebrow" style="color:#c48a00">Angepasstes Kind</span><p style="margin:.4em 0 0">Sagt Ja, entschuldigt sich, ärgert sich später.</p></div>
+      <div class="card"><span class="eyebrow" style="color:#CB0101">Kritisches Eltern-Ich</span><p style="margin:.4em 0 0">Blafft, belehrt, macht dicht.</p></div>
+      <div class="card"><span class="eyebrow">Erwachsenen-Ich</span><p style="margin:.4em 0 0">Klar in der Sache, freundlich im Ton.</p></div>
+    </div>
+    <details class="more"><summary>Ersatzkarten, falls ihr mehr braucht</summary><div class="b"><div class="card dk" id="anfrage"></div><button class="btn small" type="button" id="anfrageBtn">Neue Karte ziehen</button></div></details>
+    <div class="card lav"><h3>Wer hält dich vom Nein ab?</h3><p style="margin:0">Meist sind es <b>Mach es allen recht</b> („Dann mögen sie mich nicht mehr“) oder <b>Sei stark</b> („Ich schaffe das schon“).</p></div>
+  </div>
+  <div class="sub" id="sub-jnj">
+    <div class="formula">Ja · <span>Nein</span> · Ja</div>
+    <p class="lead" style="text-align:center">Ein Nein, das die Beziehung hält</p>
+    <div class="steps5">
+      <div><span>1</span><div><b>Ja zu dem, was dir wichtig ist</b><q>Mir ist wichtig, dass die Anfragen der Bürgerinnen und Bürger heute beantwortet werden.</q></div></div>
+      <div><span>2</span><div><b>Ein klares Nein</b><q>Deshalb übernehme ich den Bericht nicht bis morgen.</q></div></div>
+      <div><span>3</span><div><b>Ja zu einem Angebot</b><q>Ich kann ihn dir bis Freitag schicken. Oder ich gebe dir heute die drei wichtigsten Zahlen.</q></div></div>
+    </div>
+    <div class="card"><h3>Ohne Entschuldigung, ohne Rechtfertigung</h3><p style="margin:0">Ein Grund reicht. Drei Gründe klingen nach schlechtem Gewissen und laden zum Verhandeln ein.</p></div>
+    <div class="card lav"><h3>Mein Nein-Satz</h3><textarea data-bind="nein" placeholder="Mir ist wichtig, dass … Deshalb … Ich kann dir anbieten …"></textarea></div>
+    <div class="unsere-fotos" data-ort="grenzen"></div>
+  </div>
+  <div class="sub" id="sub-regeln">
+    <div class="task"><span class="eyebrow">Übung</span><b>Das Minimum, das alle tragen</b><p style="margin:.4em 0 0">Sammelt alle denkbaren Regeln. Streicht dann, bis nur das Minimum bleibt: höchstens drei „Das tun wir immer“ und drei „Das tun wir nie“.</p></div>
+    <div class="card"><h3>Worum es gehen kann</h3><ul class="clean">
+      <li><b>Kanal:</b> Was geht per Mail, was per Telefon, was im Gespräch?</li>
+      <li><b>Antwortzeit:</b> Bis wann antworten wir in der Regel? Was gilt bei „dringend“?</li>
+      <li><b>Feierabend:</b> Was gilt nach Dienstschluss, im Urlaub, in der Teilzeit?</li>
+      <li><b>CC:</b> Wer kommt in Kopie, und was erwartet man dann von ihr?</li>
+      <li><b>Betreff:</b> Welche Kürzel nutzen wir?</li>
+      <li><b>Konflikte:</b> Was klären wir nie per Mail?</li>
+    </ul></div>
+    <div class="grid2"><div class="card"><span class="eyebrow">Das tun wir immer</span><textarea data-bind="r_immer" placeholder="1.&#10;2.&#10;3."></textarea></div><div class="card"><span class="eyebrow">Das tun wir nie</span><textarea data-bind="r_nie" placeholder="1.&#10;2.&#10;3."></textarea></div></div>
+  </div>
+</section>
+
+<!-- 7 MEETINGS -->
+<section class="page" id="p-meetings">
+  <div class="hero" style="background-image:url('bilder/ablauf.jpg');--img:url('bilder/ablauf.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 7</span><h2>Meetings, die tragen</h2><p>Alle reden mit, alles wird kürzer. Das geht.</p></div></div>
+  <h3 class="sec" style="margin-top:0">Lean Coffee: Die Agenda bauen alle</h3>
+  <div class="steps5">
+    <div><span>1</span><div><b>Themen sammeln</b><q>Jede Person schreibt ihre Themen auf Karten. Ein Thema pro Karte.</q></div></div>
+    <div><span>2</span><div><b>Abstimmen</b><q>Alle haben drei Punkte. Das Thema mit den meisten Punkten kommt zuerst.</q></div></div>
+    <div><span>3</span><div><b>Besprechen mit Zeitlimit</b><q>Pro Thema 7 Minuten. Dann Daumen hoch: weiter? Daumen runter: nächstes Thema.</q></div></div>
+    <div><span>4</span><div><b>Festhalten</b><q>Was ist das Ergebnis, wer macht was? Die Karte wandert zu „erledigt“.</q></div></div>
+  </div>
+  <div class="kanban"><div><b>Zu besprechen</b><span>gesammelt und bepunktet</span></div><div class="on"><b>Läuft</b><span>ein Thema</span></div><div><b>Erledigt</b><span>mit Ergebnis</span></div></div>
+  <h3 class="sec">Vier Hebel für jedes Meeting</h3>
+  <div class="grid2">
+    <div class="card"><h3>Ziel vorher</h3><p>„Am Ende des Meetings wissen wir …“ steht in der Einladung.</p></div>
+    <div class="card"><h3>Kurzer Check-in</h3><p>Ein Satz pro Person zu Beginn. Wer einmal gesprochen hat, spricht leichter wieder.</p></div>
+    <div class="card"><h3>Entscheidungsform ansagen</h3><p>Vorher sagen, wie entschieden wird: Ich entscheide, wir beraten, oder wir entscheiden gemeinsam.</p></div>
+    <div class="card"><h3>Ergebnis sichtbar</h3><p>Wer macht was bis wann? Live mitschreiben, nicht hinterher.</p></div>
+  </div>
+  <div class="unsere-fotos" data-ort="meetings"></div>
+</section>
+
+<!-- 8 ENTSCHEIDEN -->
+<section class="page" id="p-entscheiden">
+  <div class="hero" style="background-image:url('bilder/fragen.jpg');--img:url('bilder/fragen.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 8</span><h2>Gemeinsam entscheiden</h2><p>Zwischen „Ich entscheide“ und „Alle müssen zustimmen“ gibt es schnellere Wege.</p></div></div>
+  <div class="subnav" id="enav"><button data-sub="stationen" class="on">Die Stationen</button><button data-sub="treppe">Welcher Weg wann?</button><button data-sub="einwand">Einwand oder Vorliebe?</button></div>
+  <div class="sub show" id="sub-stationen">
+    <div class="task"><span class="eyebrow">Übung</span><b>Eine echte Frage, drei Wege</b><p style="margin:.4em 0 0">Nehmt eine offene Frage von unserer Spannungsfelder-Pinnwand. Jede Gruppe entscheidet sie mit dem Verfahren ihrer Station. Danach vergleicht ihr: Wie schnell? Wie gut getragen?</p></div>
+    <div class="station"><span class="eyebrow">Station A</span><h3>Einzelentscheid mit Rat</h3><ol class="clean"><li>Eine Person übernimmt die Entscheidung.</li><li>Sie stellt einen Vorschlag vor.</li><li>Sie holt Rat ein: bei denen, die sich auskennen, und bei denen, die betroffen sind.</li><li>Sie entscheidet allein und erklärt, welchen Rat sie wie genutzt hat.</li></ol></div>
+    <div class="station"><span class="eyebrow">Station B</span><h3>Konsent</h3><ol class="clean"><li>Eine Person macht einen Vorschlag.</li><li>Runde mit Verständnisfragen.</li><li>Runde mit Meinungen, jede Person einmal.</li><li>Frage: „Hat jemand einen schwerwiegenden Einwand?“</li><li>Einwände werden in den Vorschlag eingebaut. Gibt es keinen mehr, gilt die Entscheidung.</li></ol><p class="hint">Leitfrage: „Ist das gut genug, um es auszuprobieren?“</p></div>
+    <div class="station"><span class="eyebrow">Station C</span><h3>Widerstand messen</h3><ol class="clean"><li>Sammelt mindestens drei Lösungen. Nehmt „alles bleibt, wie es ist“ dazu.</li><li>Jede Person gibt jeder Lösung einen Widerstandswert von 0 (kein Widerstand) bis 10 (großer Widerstand).</li><li>Zählt die Werte pro Lösung zusammen.</li><li>Die Lösung mit dem geringsten Widerstand gewinnt.</li></ol><p class="hint">Gefragt wird nicht „Wofür bist du?“, sondern „Wie sehr stört es dich?“</p></div>
+  </div>
+  <div class="sub" id="sub-treppe">
+    <div class="stairs2">
+      <div><b>Ich entscheide</b><span>Krise, Recht, keine Zeit, klare Zuständigkeit</span></div>
+      <div><b>Einzelentscheid mit Rat</b><span>Eine Person ist zuständig, andere sind betroffen oder wissen mehr</span></div>
+      <div><b>Konsent</b><span>Das Team muss es mittragen und umsetzen</span></div>
+      <div><b>Widerstand messen</b><span>Mehrere Optionen, viele Meinungen, Spannungen im Team</span></div>
+    </div>
+    <div class="card lav"><h3>Wichtig</h3><p style="margin:0">Sag vorher, wie entschieden wird. Nichts frustriert mehr, als lange mitzureden und dann zu merken, dass längst entschieden war.</p></div>
+  </div>
+  <div class="sub" id="sub-einwand">
+    <div class="grid2">
+      <div class="card"><span class="eyebrow">Ein Einwand</span><h3>Schadet der Sache</h3><p style="margin:0">„Wenn wir das so machen, ist die Sprechstunde am 28. nicht besetzt.“</p></div>
+      <div class="card"><span class="eyebrow">Eine Vorliebe</span><h3>Wäre mir lieber</h3><p style="margin:0">„Ich hätte lieber den 29. frei.“</p></div>
+    </div>
+    <div class="card dk"><h3>Die Fragen für die Teamrunde</h3><p style="color:#EDE5FA">„Ist das ein schwerwiegender Einwand oder eine Vorliebe?“</p><p style="margin:0;color:#EDE5FA">„Kannst du damit leben, dass wir es so ausprobieren? Was müsste sich ändern, damit du kannst?“</p></div>
+    <p>So nimmst du Einzelinteressen ernst, ohne dass sie jede Entscheidung blockieren.</p>
+    <div class="unsere-fotos" data-ort="entscheiden"></div>
+  </div>
+</section>
+
+<!-- 9 DELEGATION -->
+<section class="page" id="p-delegation">
+  <div class="hero" style="background-image:url('bilder/augenhoehe.jpg');--img:url('bilder/augenhoehe.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 9</span><h2>Wer entscheidet was?</h2><p>Delegieren ist kein Entweder-oder. Dazwischen liegen sieben Stufen.</p></div></div>
+  <div class="task"><span class="eyebrow">Übung</span><b>Eure Entscheidungsfelder</b><p style="margin:.4em 0 0">Jede Person bringt zwei echte Entscheidungsfelder aus ihrem Team mit. Für jedes Feld wählen alle verdeckt eine Karte, tippen sie an und halten das Handy auf Zeichen gleichzeitig hoch. Sprecht über die Unterschiede.</p></div>
+  <div class="grid2"><div class="card"><span class="eyebrow">Mein Feld 1</span><input type="text" data-bind="d1" placeholder="z. B. Urlaubsplanung"></div><div class="card"><span class="eyebrow">Mein Feld 2</span><input type="text" data-bind="d2" placeholder="z. B. Ablageregeln"></div></div>
+  <div class="dcards" id="dCards"></div>
+  <details class="more"><summary>Beispiele, falls euch nichts einfällt</summary><div class="b" id="dBsp"></div></details>
+  <div id="dBig" class="dbig" role="dialog" aria-label="Deine Karte"><div><b id="dBigN"></b><span id="dBigT"></span><small>Tippen zum Schließen</small></div></div>
+  <div class="unsere-fotos" data-ort="delegation"></div>
+</section>
+
+<!-- 10 FRAGEN -->
+<section class="page" id="p-fragen">
+  <div class="hero" style="background-image:url('bilder/erwartungen.jpg');--img:url('bilder/erwartungen.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 10</span><h2>Fragen, die weiterbringen</h2><p>Wer fragt, führt. Und wird dabei auch noch sympathischer gefunden.</p></div></div>
+  <div class="subnav" id="frnav"><button data-sub="nachfragen" class="on">Nachfragen</button><button data-sub="killer">Killerphrasen</button><button data-sub="ende">Gespräche steuern</button></div>
+  <div class="sub show" id="sub-nachfragen">
+    <div class="task"><span class="eyebrow">Übung</span><b>Nur nachfragen</b><p style="margin:.4em 0 0">A erzählt 2 Minuten, was sie gerade im Team beschäftigt. B darf 4 Minuten nur nachfragen: ohne Ratschlag, ohne eigene Geschichte. Dann tauschen.</p></div>
+    <div class="card"><h3>Nachfragen, die öffnen</h3><ul class="clean"><li>Was genau meinst du mit …?</li><li>Wie ist es dazu gekommen?</li><li>Was hast du schon versucht?</li><li>Was wäre für dich ein gutes Ergebnis?</li><li>Was beschäftigt dich daran am meisten?</li><li>Und was noch?</li></ul></div>
+    <div class="card lav"><h3>Die Falle</h3><p style="margin:0">„Das kenne ich, bei mir war das so …“ Damit ist das Gespräch bei dir, nicht mehr beim anderen.</p></div>
+  </div>
+  <div class="sub" id="sub-killer">
+    <div class="task"><span class="eyebrow">Übung</span><b>Killerphrasen kontern</b><p style="margin:.4em 0 0">Sammelt Sätze, die ihr wirklich hört. Zieht zu zweit eine Karte und findet in einer Minute eine Rückfrage als Konter.</p></div>
+    <div class="card dk"><h3>Die Grundregel</h3><p style="margin:0;color:#EDE5FA">Nicht widersprechen, nicht rechtfertigen. Eine Frage stellen, die zurück zur Sache führt.</p></div>
+    <div id="killer"></div>
+    <div class="unsere-fotos" data-ort="fragen"></div>
+  </div>
+  <div class="sub" id="sub-ende">
+    <div class="card"><h3>Rahmen am Anfang</h3><p style="margin:0">„Wir haben 20 Minuten. Am Ende möchte ich wissen, wer was bis wann macht.“</p></div>
+    <div class="card"><h3>Zwischendurch zusammenfassen</h3><p style="margin:0">„Habe ich dich richtig verstanden, dass …?“</p></div>
+    <div class="card"><h3>Sauber beenden</h3><p style="margin:0">„Was brauchst du noch, bevor wir abschließen?“ Und dann wirklich abschließen.</p></div>
+  </div>
+</section>
+
+<!-- 11 FEEDBACK -->
+<section class="page" id="p-feedback">
+  <div class="hero" style="background-image:url('bilder/schweigen.jpg');--img:url('bilder/schweigen.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 11</span><h2>Feedback und Überzeugen</h2><p>Kein Blatt vor den Mund nehmen und trotzdem niemanden verprellen.</p></div></div>
+  <div class="subnav" id="fbnav"><button data-sub="fb" class="on">Feedback</button><button data-sub="botschaft">Die 60-Sekunden-Botschaft</button></div>
+  <div class="sub show" id="sub-fb">
+    <div class="task"><span class="eyebrow">Übung</span><b>Das Feedback, das du vor dir herschiebst</b><p style="margin:.4em 0 0">Schreib es auf, ohne Namen. Lest es zu zweit gegen: Kommt es aus dem Erwachsenen-Ich?</p></div>
+    <div class="steps5">
+      <div><span>1</span><div><b>Beobachtung</b><q>In den letzten drei Teamrunden bist du jeweils nach 20 Minuten gegangen.</q></div></div>
+      <div><span>2</span><div><b>Wirkung</b><q>Dadurch fehlen uns deine Infos bei den Entscheidungen, und andere fragen sich, ob das jetzt okay ist.</q></div></div>
+      <div><span>3</span><div><b>Wunsch</b><q>Ich wünsche mir, dass du bis zum Ende bleibst. Wenn das nicht geht, sag mir vorher Bescheid.</q></div></div>
+    </div>
+    <div class="card"><label class="l" style="margin-top:0">Beobachtung</label><textarea data-bind="fb_b"></textarea><label class="l">Wirkung</label><textarea data-bind="fb_w"></textarea><label class="l">Wunsch</label><textarea data-bind="fb_u"></textarea></div>
+    <div class="card lav"><h3>Ein Einstieg, der Türen öffnet</h3><p style="margin:0">„Ich habe eine Rückmeldung zu …, magst du sie hören?“</p></div>
+  </div>
+  <div class="sub" id="sub-botschaft">
+    <div class="task"><span class="eyebrow">Übung</span><b>Ein echtes Anliegen an deine Leitung</b><p style="margin:.4em 0 0">Bereite es in drei Teilen vor und sag es zu dritt einmal. Die anderen sagen je einen Satz: Was ist angekommen?</p></div>
+    <div class="steps5">
+      <div><span>1</span><div><b>Die Botschaft zuerst</b><q>Ich möchte, dass wir den Bericht auf Januar schieben.</q></div></div>
+      <div><span>2</span><div><b>Zwei Gründe</b><q>Zwei Kolleginnen fallen aus. Und die Frist für die Bescheide hat Vorrang.</q></div></div>
+      <div><span>3</span><div><b>Der nächste Schritt</b><q>Kannst du mir bis Freitag sagen, ob das geht?</q></div></div>
+    </div>
+    <div class="card"><textarea data-bind="botschaft" placeholder="Meine Botschaft, zwei Gründe, nächster Schritt …"></textarea></div>
+    <div class="unsere-fotos" data-ort="feedback"></div>
+  </div>
+</section>
+
+<!-- 12 GEFÜHLE -->
+<section class="page" id="p-gefuehle">
+  <div class="hero" style="background-image:url('bilder/saetze.jpg');--img:url('bilder/saetze.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 12</span><h2>Befindlichkeiten und Gefühle</h2><p>Hinter einer Befindlichkeit steckt fast immer ein Bedürfnis. Wer das Bedürfnis anspricht, kommt weiter.</p></div></div>
+  <div class="subnav" id="gfnav"><button data-sub="uebersetzen" class="on">Übersetzen</button><button data-sub="beduerfnisse">Die Bedürfnisse</button><button data-sub="vier">Vier Schritte</button><button data-sub="drama">Drama-Dreieck</button><button data-sub="nacht">Eine Nacht drüber</button></div>
+  <div class="sub show" id="sub-uebersetzen">
+    <div class="task"><span class="eyebrow">Übung</span><b>Was steckt dahinter?</b><p style="margin:.4em 0 0">Sammelt Sätze, die ihr im Team wirklich hört. Welches Bedürfnis ist verletzt? Welcher Antreiber spricht vielleicht mit? Formuliert eine Antwort aus dem Erwachsenen-Ich. Diese Beispiele helfen, falls ihr mehr braucht.</p></div>
+    <div id="zitate"></div>
+  </div>
+  <div class="sub" id="sub-beduerfnisse">
+    <h3 class="sec" style="margin-top:0">Fünf psychologische Grundbedürfnisse</h3>
+    <div class="needs">
+      <div class="need"><span class="k">Bindung</span><span class="hear">Ich gehöre dazu.</span><p>Wird verletzt, wenn jemand übergangen oder ausgeschlossen wird.</p></div>
+      <div class="need"><span class="k">Orientierung und Kontrolle</span><span class="hear">Ich verstehe, was passiert.</span><p>Wird verletzt durch Überraschungen, unklare Zuständigkeiten, Entscheidungen ohne Erklärung.</p></div>
+      <div class="need"><span class="k">Selbstwert</span><span class="hear">Ich werde gesehen.</span><p>Wird verletzt durch Kritik vor anderen, fehlende Anerkennung, übergangene Erfahrung.</p></div>
+      <div class="need"><span class="k">Lust und Unlust</span><span class="hear">Die Arbeit tut mir gut.</span><p>Wird verletzt durch Dauerbelastung, Dinge, die nur nerven, keine Erfolge.</p></div>
+      <div class="need"><span class="k">Kohärenz</span><span class="hear">Es passt zusammen.</span><p>Wird verletzt, wenn Entscheidungen den eigenen Werten widersprechen oder keinen Sinn ergeben.</p></div>
+    </div>
+    <h3 class="sec">Ergänzend: SCARF</h3>
+    <table class="agenda scarf">
+      <tr><td>S</td><td><b>Status</b><small>Wie stehe ich im Vergleich zu anderen da?</small></td></tr>
+      <tr><td>C</td><td><b>Certainty, Gewissheit</b><small>Weiß ich, was kommt?</small></td></tr>
+      <tr><td>A</td><td><b>Autonomie</b><small>Kann ich mitentscheiden?</small></td></tr>
+      <tr><td>R</td><td><b>Relatedness, Zugehörigkeit</b><small>Gehöre ich dazu?</small></td></tr>
+      <tr><td>F</td><td><b>Fairness</b><small>Geht es gerecht zu?</small></td></tr>
+    </table>
+  </div>
+  <div class="sub" id="sub-vier">
+    <div class="steps5">
+      <div><span>1</span><div><b>Wahrnehmen</b><q>Ich sehe, dass dich das gerade aufregt.</q></div></div>
+      <div><span>2</span><div><b>Benennen</b><q>Du ärgerst dich, weil du das erst heute erfahren hast.</q></div></div>
+      <div><span>3</span><div><b>Bedürfnis klären</b><q>Was brauchst du gerade, damit es weitergehen kann?</q></div></div>
+      <div><span>4</span><div><b>Weg vereinbaren</b><q>Wollen wir das jetzt klären oder morgen früh in Ruhe?</q></div></div>
+    </div>
+    <p class="hint">Ein Gefühl in Worte zu fassen, beruhigt oft schon. Wenn du unsicher bist, frag nach: „Ärgert dich das, oder macht es dir eher Sorgen?“</p>
+    <h3 class="sec">Schnellrunde</h3>
+    <div id="emosaetze"></div>
+    <div class="unsere-fotos" data-ort="gefuehle"></div>
+  </div>
+  <div class="sub" id="sub-drama">
+    <svg class="dreieck" viewBox="0 0 400 300" role="img" aria-label="Drama-Dreieck"><polygon points="200,40 360,270 40,270" fill="#F3E7FF" stroke="#6F01F5" stroke-width="3"/><circle cx="200" cy="40" r="34" fill="#6F01F5"/><text x="200" y="45" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Arial">Retter</text><circle cx="360" cy="270" r="34" fill="#CB0101"/><text x="360" y="275" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Arial">Verfolger</text><circle cx="40" cy="270" r="34" fill="#190333"/><text x="40" y="275" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Arial">Opfer</text></svg>
+    <div class="trans"><div class="from"><small>Statt Retter</small>„Lass mal, ich mach das.“</div><div class="to"><small>Erwachsenen-Ich</small>„Was brauchst du, um das selbst zu lösen?“</div></div>
+    <div class="trans"><div class="from"><small>Statt Verfolger</small>„Wer hat das verbockt?“</div><div class="to"><small>Erwachsenen-Ich</small>„Was ist passiert, und was machen wir jetzt?“</div></div>
+    <div class="trans"><div class="from"><small>Statt Opfer</small>„Immer bleibt alles an mir hängen.“</div><div class="to"><small>Erwachsenen-Ich</small>„Was davon ist wirklich meins? Wo sage ich Nein?“</div></div>
+    <p class="hint">Führungskräfte landen am häufigsten in der Retterrolle. Wer heute rettet, ist morgen enttäuscht.</p>
+  </div>
+  <div class="sub" id="sub-nacht">
+    <div class="steps5">
+      <div><span>1</span><div><b>Nicht sofort antworten</b><q>Durchatmen. Den Entwurf schreiben, aber nicht senden.</q></div></div>
+      <div><span>2</span><div><b>Kurz bestätigen</b><q>Danke für deine Nachricht. Ich melde mich morgen bis 10 Uhr bei dir.</q></div></div>
+      <div><span>3</span><div><b>Am Morgen prüfen</b><q>Was ist die Sache? Was ist das Gefühl dahinter? Was ist mein Anteil?</q></div></div>
+      <div><span>4</span><div><b>Persönlich klären</b><q>Lass uns das kurz am Telefon besprechen. Passt dir 10:30 Uhr?</q></div></div>
+    </div>
+    <div class="card dk"><h3>Konflikte klären wir nie per Mail</h3><p style="margin:0;color:#EDE5FA">Per Mail gehen nur der Termin und danach die Vereinbarung. Wer andere in CC setzt, erhöht den Druck.</p></div>
+  </div>
+</section>
+
+<!-- 13 TROIKA -->
+<section class="page" id="p-troika">
+  <div class="hero" style="background-image:url('bilder/startplan.jpg');--img:url('bilder/startplan.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 13</span><h2>Troika-Beratung</h2><p>Drei Köpfe, zehn Minuten, ein echter Fall.</p></div></div>
+  <div class="steps5">
+    <div><span>1</span><div><b>Erklären · 2 Min.</b><q>Die Fallgeberin schildert ihren Fall und ihre Frage.</q></div></div>
+    <div><span>2</span><div><b>Umdrehen · 5 Min.</b><q>Sie dreht sich mit dem Rücken zur Gruppe. Die beiden anderen beraten sich laut, als wäre sie nicht da.</q></div></div>
+    <div><span>3</span><div><b>Zurückdrehen · 2 Min.</b><q>Sie sagt, was sie mitnimmt.</q></div></div>
+  </div>
+  <p class="hint">Drei Runden, jede Person kommt einmal mit ihrem Fall dran.</p>
+  <details class="more"><summary>Ersatzfälle, falls jemand keinen eigenen Fall hat</summary><div class="b" id="kbfaelle"></div></details>
+  <div class="unsere-fotos" data-ort="troika"></div>
+</section>
+
+<!-- HACK NEWS -->
+<section class="page" id="p-hacknews">
+  <div class="hero" style="background-image:url('bilder/ergebnisse.jpg');--img:url('bilder/ergebnisse.jpg')"><div class="in"><span class="eyebrow">Für dich</span><h2>Hack News</h2><p>Neue Forschung zu Kommunikation im Arbeitsalltag. Mit Quellen zum Nachlesen.</p></div></div>
+  <div id="hacks"></div>
+</section>
+
+<!-- MEIN PLAN -->
+<section class="page" id="p-plan">
+  <div class="hero" style="background-image:url('bilder/danach.jpg');--img:url('bilder/danach.jpg')"><div class="in"><span class="eyebrow">Für dich</span><h2>Mein Plan</h2><p>Was du ab Montag anders machst. Ohne Erlaubnis, ohne Budget.</p></div></div>
+  <div class="card"><h3>Was ich ab Montag tun kann</h3><p class="hint">Ein kleiner Schritt, den du allein gehen kannst.</p><textarea data-bind="p15"></textarea></div>
+  <div class="card"><h3>Was ich bis Weihnachten liegen lasse</h3><textarea data-bind="nt"></textarea></div>
+  <div class="card"><h3>Mein Vorhaben für Januar</h3>
+    <label class="l">Goal: Was will ich erreichen?</label><textarea data-bind="g"></textarea>
+    <label class="l">Reality: Wo stehe ich heute?</label><textarea data-bind="r"></textarea>
+    <label class="l">Options: Was könnte ich tun?</label><textarea data-bind="o"></textarea>
+    <label class="l">Way forward: Was mache ich als Erstes, bis wann?</label><textarea data-bind="w"></textarea></div>
+  <div class="card lav"><h3>Was ich sonst schon festgehalten habe</h3><p style="margin:0">Deine Prioritäten, deine Ansage, dein Nein-Satz, deine Teamregeln und dein Feedback kommen beim Kopieren und im PDF automatisch mit.</p></div>
+  <div class="wizard-nav"><button class="btn ghost" id="planCopy" type="button">Alles kopieren</button><button class="btn" id="planPrint" type="button">Als PDF sichern</button></div>
+</section>
+
+<!-- SÄTZE -->
+<section class="page" id="p-saetze">
+  <div class="hero" style="background-image:url('bilder/beduerfnisse.jpg');--img:url('bilder/beduerfnisse.jpg')"><div class="in"><span class="eyebrow">Für dich</span><h2>Satzstarter</h2><p>Für Mails, Grenzen, Feedback, Gefühle und Teamrunden. Tippe auf „Kopieren“.</p></div></div>
+  <div id="sentences"></div>
+</section>
+
+<!-- KI -->
+<section class="page" id="p-ki">
+  <div class="hero" style="background-image:url('bilder/wandel.jpg');--img:url('bilder/wandel.jpg')"><div class="in"><span class="eyebrow">Für dich</span><h2>Üben mit KI</h2><p>Ein KI-Assistent kann dein Übungspartner sein. Für Mails und für schwierige Gespräche.</p></div></div>
+  <div class="card lav"><h3>Bevor du startest</h3><p style="margin:0">Nutze nur das KI-Werkzeug, das deine Verwaltung freigegeben hat. Trag keine Namen, Fallnummern oder persönlichen Daten ein. Beschreibe die Situation allgemein.</p></div>
+  <div id="prompts"></div>
+</section>
+
+<!-- ERGEBNISSE -->
+<section class="page" id="p-ergebnisse">
+  <div class="hero" style="background-image:url('bilder/druck.jpg');--img:url('bilder/druck.jpg')"><div class="in"><span class="eyebrow">Für dich</span><h2>Unsere Ergebnisse</h2><p>Die Fotos unserer Flipcharts und Pinnwände.</p></div></div>
+  <div id="gallery"></div>
+</section>
+
+<!-- QUELLEN -->
+<section class="page" id="p-quellen">
+  <div style="height:26px"></div>
+  <span class="eyebrow">Zum Weiterlesen</span>
+  <h2>Quellen</h2>
+  <div class="card"><ul class="clean">
+    <li>Impromptu Networking, Wicked Questions, 1-2-4-alle, Min Specs, Heard Seen Respected, Troika Consulting und 15%-Lösungen: Liberating Structures, Henri Lipmanowicz und Keith McCandless.</li>
+    <li>Antreibertest nach Karl Kälin und Peter Müri: Sich und andere führen. Fassung aus dem Praxishandbuch „Methoden für TrainerInnen“ von abif im Auftrag des AMS Österreich.</li>
+    <li>Innere Antreiber: Taibi Kahler. Ich-Zustände: Eric Berne. Drama-Dreieck: Stephen Karpman.</li>
+    <li>Ja-Nein-Ja: William Ury: Die Kunst, Nein zu sagen.</li>
+    <li>Fünf psychologische Grundbedürfnisse: Klaus Grawe, für Führung aufbereitet von Denis Mourlane. SCARF: David Rock (2008).</li>
+    <li>Delegation Poker: Jurgen Appelo, Management 3.0. Lean Coffee: Jim Benson und Jeremy Lightsmith.</li>
+    <li>Konsent: Soziokratie. Einzelentscheid mit Rat: Advice Process, beschrieben von Frederic Laloux. Widerstand messen: Systemisches Konsensieren nach Erich Visotschnig und Siegfried Schrotta.</li>
+    <li>MoSCoW und Kanban mit WIP-Limit: agiles Arbeiten. BLUF: Bottom Line Up Front.</li>
+    <li>Hack News: Quellen direkt bei jeder Meldung unter <a href="#hacknews">Hack News</a>.</li>
+  </ul></div>
+</section>
+
+<!-- IMPRESSUM -->
+<section class="page" id="p-impressum">
+  <div style="height:26px"></div>
+  <span class="eyebrow">Rechtliches</span>
+  <h2>Impressum</h2>
+  <div class="card lav"><b>Dieser Begleitraum ist ein Angebot von Susanne Tours.</b><br>Susanne Tours ist selbstständige Trainerin und Coach mit eigenem Unternehmen. Sie ist keine Mitarbeiterin der Haufe Akademie. Das Training „Kommunikations-Bootcamp für Führungskräfte“ ist ein Seminar der Haufe Akademie GmbH &amp; Co. KG, das Susanne Tours als externe Vertragspartnerin durchführt. Konzeption, Gestaltung, Inhalte und Betrieb dieses Begleitraums liegen allein bei Susanne Tours. Die Haufe Akademie hat diese Seite weder erstellt noch betreibt sie sie.</div>
+  <div class="card">
+    <h3>Angaben gemäß § 5 DDG</h3>
+    <p>Susanne Tours<br>Schultheißgässchen 4b<br>53501 Grafschaft</p>
+    <h3>Kontakt</h3>
+    <p>Telefon: +49 173 54 27 888<br>E-Mail: <a href="mailto:susanne@susannetours.com">susanne@susannetours.com</a><br>Web: <a href="https://susannetours.com" target="_blank" rel="noopener">susannetours.com</a></p>
+    <h3>Umsatzsteuer-ID</h3>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE410052997</p>
+    <h3>Berufsbezeichnung</h3>
+    <p>Trainerin und Coach (freiberuflich)</p>
+    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+    <p>Susanne Tours, Anschrift wie oben</p>
+  </div>
+  <div class="card">
+    <h3>Bildnachweis</h3>
+    <p>Fotos: Haufe Akademie (Quellen: OHa | AKA, OHa | Adobe Stock, OHa | Getty Images). Die Fotos sind ausschließlich für Veranstaltungen der Haufe Akademie lizenziert. Logo der Haufe Akademie als Hinweis auf die Vertragspartnerschaft. Porträt Susanne Tours: privat.</p>
+  </div>
+  <p><a href="#datenschutz">Zur Datenschutzerklärung ›</a></p>
+</section>
+
+<!-- DATENSCHUTZ -->
+<section class="page" id="p-datenschutz">
+  <div style="height:26px"></div>
+  <span class="eyebrow">Rechtliches</span>
+  <h2>Datenschutzerklärung</h2>
+  <div class="card lav"><b>Kurz gesagt:</b> Du brauchst kein Konto. Es gibt keine Cookies, kein Tracking und keine Analyse. Was du in den Begleitraum einträgst, bleibt auf deinem Gerät und wird nicht übertragen. Weder ich noch die Haufe Akademie können es sehen.</div>
+  <div class="card"><h3>1. Verantwortliche</h3>
+    <p>Susanne Tours, Schultheißgässchen 4b, 53501 Grafschaft<br>E-Mail: <a href="mailto:susanne@susannetours.com">susanne@susannetours.com</a>, Telefon: +49 173 54 27 888</p>
+    <p>Ich habe den Begleitraum als selbstständige Trainerin selbst erstellt und betreibe ihn eigenverantwortlich. Er begleitet ein Seminar der Haufe Akademie GmbH &amp; Co. KG, das ich als externe Vertragspartnerin durchführe. Ich bin keine Mitarbeiterin der Haufe Akademie. Die Haufe Akademie betreibt diese Seite nicht und erhält über den Begleitraum keine personenbezogenen Daten.</p></div>
+  <div class="card"><h3>2. Hosting bei Netlify</h3>
+    <p>Der Begleitraum liegt bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. Wenn du die Seite aufrufst, verarbeitet Netlify technisch notwendige Daten, um sie dir anzuzeigen und den Betrieb abzusichern. Das sind insbesondere: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite oder Datei, verweisende Seite sowie Browser und Betriebssystem (Server-Logdaten).</p>
+    <p><b>Zweck und Rechtsgrundlage:</b> Bereitstellung der Website, Stabilität und Sicherheit. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und funktionierenden Angebot nach Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p><b>Auftragsverarbeitung:</b> Netlify verarbeitet diese Daten in meinem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+    <p><b>Übermittlung in die USA:</b> Netlify ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Für die Übermittlung gilt damit der Angemessenheitsbeschluss der EU-Kommission nach Art. 45 DSGVO. Zusätzlich nutzt Netlify die Standardvertragsklauseln der EU-Kommission.</p>
+    <p><b>Speicherdauer:</b> Ich werte die Server-Logdaten nicht aus und führe sie nicht mit anderen Daten zusammen. Netlify speichert sie nur so lange, wie es für die genannten Zwecke erforderlich ist.</p>
+    <p>Mehr dazu: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Datenschutzhinweise von Netlify</a></p></div>
+  <div class="card"><h3>3. Deine Eingaben im Begleitraum</h3>
+    <p>Im Begleitraum kannst du Inhalte eintragen, zum Beispiel deine Antworten im Antreibertest, deine Sortierung im Posteingang und deinen Plan.</p>
+    <ul class="clean">
+      <li>Diese Eingaben werden <b>ausschließlich im lokalen Speicher deines Browsers</b> (localStorage) auf deinem eigenen Gerät gespeichert.</li>
+      <li>Sie werden <b>nicht an einen Server übertragen</b>. Es gibt keine Datenbank. Ich und die Haufe Akademie haben keinen Zugriff darauf.</li>
+      <li>Auch das PDF deines Plans und die Funktion „Kopieren“ arbeiten nur lokal in deinem Browser.</li>
+      <li>Die Speicherung dient allein dazu, dass du an deinen Eingaben weiterarbeiten kannst. Sie ist für diese von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligung ist dafür nicht nötig.</li>
+      <li><b>Löschen:</b> Im Antreibertest und im Posteingang gibt es einen Knopf zum Löschen. Alle Eingaben löschst du, indem du in deinem Browser die Website-Daten für diese Seite löschst. Im privaten Modus deines Browsers wird nichts dauerhaft gespeichert.</li>
+    </ul>
+    <p>Bitte trag keine sensiblen Daten über andere Personen ein. Kürzel oder Rollen reichen.</p></div>
+  <div class="card"><h3>4. Keine Cookies, kein Tracking, keine externen Dienste</h3>
+    <p>Der Begleitraum setzt keine Cookies und nutzt keine Analyse- oder Trackingwerkzeuge. Schriften, Bilder und Folien werden direkt von Netlify geladen, nicht von Drittanbietern wie Google. Ein Cookie-Banner ist deshalb nicht erforderlich.</p>
+    <p>Links zu anderen Websites öffnen sich erst, wenn du sie anklickst. Dort gelten die Datenschutzhinweise der jeweiligen Anbieter.</p></div>
+  <div class="card"><h3>5. Deine Rechte</h3>
+    <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21). Schreib mir dazu einfach eine E-Mail.</p>
+    <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.</p></div>
+  <p class="hint">Stand: Dezember 2026</p>
+</section>
+
+</main>
+</div>
+<div id="lightbox" onclick="this.classList.remove('on')"><img alt=""></div>
+<div id="folView" role="dialog" aria-label="Folien"><button id="folClose" aria-label="Schließen">×</button><img id="folImg" alt=""><div id="folBar"><button id="folPrev" aria-label="Zurück">‹</button><span id="folCount"></span><button id="folNext" aria-label="Weiter">›</button><button id="folFs" aria-label="Vollbild">⛶</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print-area"></div>
+
+<script>
+/* ---------- Fotos für "Unsere Ergebnisse": Dateien in den Ordner fotos/ legen und hier eintragen ----------
+   orte: stress, antreiber, prioritaeten, mails, grenzen, meetings, entscheiden, delegation, befindlichkeiten, drama, gefuehle, nacht, beratung */
+const ERGEBNISSE = [
+  // { titel: "Unsere Stressampel", bild: "fotos/stress.jpg", orte: ["stress"] },
+];
+const FOLIEN = 72; // Anzahl der Folienbilder in folien/
+
+/* ---------- Speicher (nur auf diesem Gerät) ---------- */
+const KEY = 'kommunikations-bootcamp-begleitraum-v1';
+let S = (()=>{ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1600); }
+async function copy(text){ try{ await navigator.clipboard.writeText(text); toast('Kopiert'); }catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast('Kopiert'); }catch(_){ toast('Bitte markieren und kopieren'); } ta.remove(); } }
+
+/* ---------- Router ---------- */
+function route(){
+  const raw = (location.hash || '#start').slice(1);
+  const [id, query] = raw.split('?');
+  const page = document.getElementById('p-' + id) ? id : 'start';
+  $$('section.page').forEach(s => s.classList.toggle('show', s.id === 'p-' + page));
+  $$('nav.side a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + page));
+  const qp = new URLSearchParams(query || '');
+  const sub = qp.get('sub'); if (sub) { const nav = document.querySelector('#p-' + page + ' .subnav[id]'); if (nav) showSub(nav, sub); }
+  $('#side').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+function toggleNav(){ $('#side').classList.toggle('open'); }
+document.addEventListener('click', e => { const side = $('#side'); if (side.classList.contains('open') && !side.contains(e.target) && !e.target.closest('.topbar')) side.classList.remove('open'); });
+window.addEventListener('hashchange', route);
+function showSub(nav, sub){
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sub === sub));
+  nav.closest('section').querySelectorAll('.sub').forEach(s => s.classList.toggle('show', s.id === 'sub-' + sub));
+  if (sub === 'ergebnis') renderAResult();
+}
+$$('.subnav[id]').forEach(nav => nav.addEventListener('click', e => { const b = e.target.closest('button[data-sub]'); if (b) showSub(nav, b.dataset.sub); }));
+
+/* ---------- Lightbox und Fotos ---------- */
+function zoom(src){ const lb=$('#lightbox'); lb.querySelector('img').src=src; lb.classList.add('on'); }
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) zoom(z.dataset.zoom); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { $('#lightbox').classList.remove('on'); $('#dBig').classList.remove('on'); } });
+(function(){
+  const fig = f => `<figure><img loading="lazy" src="${f.bild}" alt="${esc(f.titel)}" data-zoom="${f.bild}"><figcaption>${esc(f.titel)}</figcaption></figure>`;
+  $('#gallery').innerHTML = ERGEBNISSE.length ? `<div class="gallery">${ERGEBNISSE.map(fig).join('')}</div>` : `<div class="empty">Nach dem Training findest du hier die Fotos unserer Flipcharts und Pinnwände.</div>`;
+  $$('.unsere-fotos[data-ort]').forEach(el => {
+    const fs = ERGEBNISSE.filter(f => (f.orte||[]).includes(el.dataset.ort));
+    if (fs.length) el.innerHTML = `<div class="fcbox"><span class="eyebrow">Unsere Ergebnisse</span><div class="gallery">${fs.map(fig).join('')}</div></div>`;
+  });
+})();
+
+/* ---------- Freie Felder ---------- */
+const F = S.f || (S.f = {});
+$$('[data-bind]').forEach(el => { el.value = F[el.dataset.bind] || ''; el.addEventListener('input', () => { F[el.dataset.bind] = el.value; save(); }); });
+
+/* ---------- Antreibertest (nach Kälin & Müri) ---------- */
+const ITEMS = ["Wenn ich eine Arbeit mache, dann mache ich sie gründlich.","Ich fühle mich verantwortlich, dass diejenigen, die mit mir zu tun haben, sich wohlfühlen.","Ich bin ständig auf Trab.","Wenn ich raste, roste ich.","Anderen gegenüber zeige ich meine Schwächen nicht gerne.","Häufig gebrauche ich den Satz: „Es ist schwierig, etwas so genau zu sagen.“","Ich sage oft mehr, als eigentlich nötig wäre.","Ich habe Mühe, Leute zu akzeptieren, die nicht genau sind.","Es fällt mir schwer, Gefühle zu zeigen.","„Nur nicht lockerlassen“, ist meine Devise.","Wenn ich eine Meinung äußere, begründe ich sie.","Wenn ich einen Wunsch habe, erfülle ich ihn mir schnell.","Ich liefere einen Bericht erst ab, wenn ich ihn mehrere Male überarbeitet habe.","Leute, die „herumtrödeln“, regen mich auf.","Es ist für mich wichtig, von anderen akzeptiert zu werden.","Ich habe eher eine harte Schale, aber einen weichen Kern.","Ich versuche oft herauszufinden, was andere von mir erwarten, um mich danach zu richten.","Leute, die unbekümmert in den Tag hineinleben, kann ich nur schwer verstehen.","Bei Diskussionen unterbreche ich die anderen oft.","Ich löse meine Probleme selbst.","Aufgaben erledige ich möglichst rasch.","Im Umgang mit anderen bin ich auf Distanz bedacht.","Ich sollte viele Aufgaben noch besser erledigen.","Ich kümmere mich persönlich auch um nebensächliche Dinge.","Erfolge fallen nicht vom Himmel, ich muss sie hart erarbeiten.","Für dumme Fehler habe ich wenig Verständnis.","Ich schätze es, wenn andere meine Fragen rasch und bündig beantworten.","Es ist mir wichtig, von anderen zu erfahren, ob ich meine Sache gut gemacht habe.","Wenn ich eine Aufgabe einmal begonnen habe, führe ich sie auch zu Ende.","Ich stelle meine Wünsche und Bedürfnisse zugunsten der Bedürfnisse anderer Personen zurück.","Ich bin anderen gegenüber oft hart, um von ihnen nicht verletzt zu werden.","Ich trommle oft ungeduldig mit den Fingern auf den Tisch (ich bin ungeduldig).","Beim Erklären von Sachverhalten verwende ich gerne die klare Aufzählung: Erstens …, zweitens …, drittens …","Ich glaube, dass die meisten Dinge nicht so einfach sind, wie viele meinen.","Es ist mir unangenehm, andere Leute zu kritisieren.","Bei Diskussionen nicke ich häufig mit dem Kopf.","Ich strenge mich an, um meine Ziele zu erreichen.","Mein Gesichtsausdruck ist eher ernst.","Ich bin nervös.","So schnell kann mich nichts erschüttern.","Meine Probleme gehen die anderen nichts an.","Ich sage oft: „Tempo, Tempo, das muss rascher gehen!“","Ich sage oft: „genau“, „exakt“, „logisch“, „klar“ u. Ä.","Ich sage oft: „Das verstehe ich nicht …“","Ich sage gerne: „Könnten Sie es nicht einmal versuchen?“, und sage nicht gerne: „Versuchen Sie es einmal.“","Ich bin diplomatisch.","Ich versuche, die an mich gestellten Erwartungen zu übertreffen.","Ich mache manchmal zwei Tätigkeiten gleichzeitig.","„Die Zähne zusammenbeißen“, heißt meine Devise.","Trotz enormer Anstrengungen will mir vieles einfach nicht gelingen."];
+const ANT = [
+ {k:'perfekt', t:'Sei perfekt', q:[1,8,11,13,23,24,33,38,43,47], staerke:'Gründlich, zuverlässig, genau. Auf deine Arbeit ist Verlass.', falle:'Nichts ist gut genug. Du gibst ungern ab, überarbeitest endlos und wirst ungeduldig mit Fehlern anderer.', mail:'Lang, mit Anhängen, die Bitte steht ganz unten.', erl:'Gut genug ist gut genug. Fehler gehören dazu.'},
+ {k:'schnell', t:'Beeil dich', q:[3,12,14,19,21,27,32,39,42,48], staerke:'Schnell, effizient, viel geschafft. Du kommst zur Sache.', falle:'Hektik, Unterbrechen, Flüchtigkeitsfehler. Du machst das Lauteste zuerst und hast keine Pausen.', mail:'Zwei Zeilen, kein Kontext, „asap“.', erl:'Ich darf mir Zeit nehmen. Manches darf länger dauern.'},
+ {k:'anstrengen', t:'Streng dich an', q:[4,6,10,18,25,29,34,37,44,50], staerke:'Ausdauernd, beharrlich, gibst nicht auf.', falle:'Alles muss mühsam sein. Du suchst den schweren Weg und kommst schwer zum Ende.', mail:'„Ich habe wirklich alles versucht, aber …“', erl:'Ich darf es mir leicht machen. Fertig ist auch gut.'},
+ {k:'recht', t:'Mach es allen recht', q:[2,7,15,17,28,30,35,36,45,46], staerke:'Verbindend, rücksichtsvoll, gut im Team.', falle:'Du sagst Ja, obwohl der Tisch voll ist. Kritik fällt dir schwer, eigene Bedürfnisse kommen zuletzt.', mail:'„Nur wenn es dir passt, kein Stress, sorry für die Störung …“', erl:'Ich darf Nein sagen und bleibe trotzdem okay.'},
+ {k:'stark', t:'Sei stark', q:[5,9,16,20,22,26,31,40,41,49], staerke:'Belastbar, ruhig in der Krise, löst Probleme selbst.', falle:'Du fragst nicht um Hilfe, zeigst keine Gefühle und gehst über deine Grenzen.', mail:'Knapp, sachlich, keine Bitte um Hilfe, obwohl es brennt.', erl:'Ich darf um Hilfe bitten. Gefühle zeigen ist Stärke.'}
+];
+const AN = S.ant || (S.ant = {});
+function renderATest(){
+  $('#aTest').innerHTML = ITEMS.map((t,i)=>`<div class="aitem ${AN[i+1]?'done':''}" data-i="${i+1}"><p><span>${i+1}</span>${esc(t)}</p><div class="sc">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" class="${AN[i+1]===v?'on':''}">${v}</button>`).join('')}</div></div>`).join('') + `<div class="alegend"><span>1 = gar nicht</span><span>5 = voll und ganz</span></div>`;
+  aCount();
+}
+function aCount(){ const n=Object.keys(AN).length; $('#aBar').style.width=(n/50*100)+'%'; $('#aCount').textContent=`${n} von 50 beantwortet`; }
+$('#aTest').addEventListener('click', e => { const b=e.target.closest('button[data-v]'); if(!b) return; const it=b.closest('.aitem'); const i=+it.dataset.i; AN[i]=+b.dataset.v; save(); it.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); it.classList.add('done'); aCount(); const nx=it.nextElementSibling; if(nx && nx.classList.contains('aitem') && !AN[i+1]) setTimeout(()=>nx.scrollIntoView({block:'center',behavior:'smooth'}),120); });
+$('#aReset').onclick = () => { if(!confirm('Alle Antworten im Test löschen?')) return; Object.keys(AN).forEach(k=>delete AN[k]); save(); renderATest(); toast('Gelöscht'); };
+$('#aShow').onclick = () => { showSub($('#antnav'),'ergebnis'); window.scrollTo(0,0); };
+function renderAResult(){
+  const n=Object.keys(AN).length;
+  if(n<50){ $('#aResult').innerHTML = `<div class="empty">Noch ${50-n} Aussagen offen. Beantworte alle 50, dann siehst du hier dein Ergebnis.<br><br><button class="btn small" type="button" onclick="showSub($('#antnav'),'test')">Zum Test</button></div>`; return; }
+  const sc = ANT.map(a=>({...a, s:a.q.reduce((x,i)=>x+(AN[i]||0),0)})); const max=Math.max(...sc.map(a=>a.s));
+  const sorted=[...sc].sort((a,b)=>b.s-a.s);
+  $('#aResult').innerHTML = `<div class="card"><h3>Deine Antreiber</h3>${sc.map(a=>`<div class="abar ${a.s===max?'top':''}"><span>${a.t}</span><i><em style="width:${(a.s-10)/40*100}%"></em></i><span>${a.s}</span></div>`).join('')}<p class="hint" style="margin-top:10px">Pro Antreiber sind 10 bis 50 Punkte möglich. Der Strich zeigt 30 Punkte. Bis 30 Punkte: eher förderlich. Ab 30: kann unter Druck bremsen. Ab 40: ein Warnsignal, gut auf dich zu achten.</p></div>`
+   + sorted.slice(0,2).map(a=>akarte(a, a===sorted[0]?'Dein stärkster Antreiber':'Dein zweiter Antreiber')).join('')
+   + `<div class="card lav"><p style="margin:0">Ein Test ist ein Spiegel, kein Urteil. Antreiber haben dich weit gebracht. Es geht darum, sie zu kennen, damit sie dich unter Druck nicht steuern.</p></div>`;
+}
+const akarte = (a, eb) => `<div class="card akarte"><span class="eyebrow">${eb}</span><h3>${a.t}${a.s!=null?` · ${a.s} Punkte`:''}</h3><div class="row"><b>Stärke</b><span>${a.staerke}</span></div><div class="row"><b>Stressfalle</b><span>${a.falle}</span></div><div class="row"><b>Typische Mail</b><span>${a.mail}</span></div><div class="erl">Erlauber: „${a.erl}“</div></div>`;
+$('#aFive').innerHTML = ANT.map(a=>akarte({...a,s:null},'Antreiber')).join('');
+renderATest();
+
+/* ---------- Meine Prioritäten ---------- */
+const PR = S.prio || (S.prio = []);
+const ML = {m:'Muss',s:'Soll',k:'Kann',d:'Diesmal nicht'};
+function renderPrio(){
+  const c={m:0,s:0,k:0,d:0}; PR.forEach(p=>{ if(p.m) c[p.m]++; }); const wip=PR.filter(p=>p.w).length;
+  $('#moscSum').innerHTML = `<div class="mm"><b>${c.m}</b>Muss</div><div class="ms"><b>${c.s}</b>Soll</div><div class="mk"><b>${c.k}</b>Kann</div><div class="md"><b>${c.d}</b>Diesmal nicht</div>`;
+  $('#prioList').innerHTML = PR.length ? PR.map((p,i)=>`<div class="inb" data-i="${i}"><p><b>${i+1}</b>${esc(p.t)}</p><div class="mb">${Object.entries(ML).map(([k,l])=>`<button type="button" data-m="${k}" class="${k} ${p.m===k?'on':''}">${l}</button>`).join('')}</div><div class="prow"><label><input type="checkbox" data-w ${p.w?'checked':''}> In Arbeit</label><button type="button" class="x" data-del aria-label="Löschen">×</button></div></div>`).join('') + (wip>3?`<div class="card" style="border-color:#CB0101"><b style="color:#CB0101">${wip} Aufgaben in Arbeit.</b> Höchstens drei. Was kann warten?</div>`:'') : `<div class="empty">Noch keine Aufgaben. Trag oben ein, was bis Weihnachten auf dich wartet.</div>`;
+}
+function addPrio(){ const v=$('#prioIn').value.trim(); if(!v) return; PR.push({t:v}); save(); $('#prioIn').value=''; renderPrio(); }
+$('#prioAdd').onclick = addPrio; $('#prioIn').addEventListener('keydown', e=>{ if(e.key==='Enter') addPrio(); });
+$('#prioList').addEventListener('click', e => { const it=e.target.closest('.inb'); if(!it) return; const i=+it.dataset.i;
+  const b=e.target.closest('button[data-m]'); if(b){ PR[i].m = PR[i].m===b.dataset.m ? undefined : b.dataset.m; save(); renderPrio(); return; }
+  if(e.target.closest('[data-del]')){ PR.splice(i,1); save(); renderPrio(); } });
+$('#prioList').addEventListener('change', e => { const c=e.target.closest('[data-w]'); if(!c) return; const i=+c.closest('.inb').dataset.i; PR[i].w=c.checked; save(); renderPrio(); });
+renderPrio();
+
+/* ---------- Ansage ---------- */
+function ansageText(){ return ['a_g','a_r','a_o','a_w','a_t'].map(k=>(F[k]||'').trim()).filter(Boolean).join('\n\n'); }
+$('#ansageCopy').onclick = () => { const t=ansageText(); if(!t){ toast('Noch leer'); return; } copy(t); };
+
+/* ---------- Mail-Galerie ---------- */
+const GALERIE = [
+ {von:'Teamleitung', an:'Team (8 Personen)', betreff:'Kurze Frage', text:['Hallo zusammen,','wie ihr ja alle wisst, ist im Moment sehr viel los, und auch die Bereichsleitung hat in der letzten Runde noch einmal betont, wie wichtig die Fallzahlen zum Jahresende sind. Ich habe mir deshalb Gedanken gemacht, wie wir das am besten hinbekommen, auch mit Blick auf die Urlaube und die Weihnachtsfeier, zu der übrigens noch Zusagen fehlen.','Langer Rede kurzer Sinn: Könnt ihr mir eure offenen Fälle schicken?','Viele Grüße'], loes:'Die eigentliche Bitte steht ganz unten, ohne Frist und ohne Format. Drei Themen in einer Mail. Der Betreff sagt nichts.'},
+ {von:'Sachgebietsleitung', an:'Herr B.', betreff:'WICHTIG!!! Fristen', text:['Herr B.,','wie bereits MEHRFACH mitgeteilt, sind die Fristen EINZUHALTEN. Ich erwarte, dass das ab sofort funktioniert. Andernfalls werde ich das an anderer Stelle thematisieren müssen.'], loes:'Kritisches Eltern-Ich: Großbuchstaben, Drohung, kein konkreter Auftrag. Was genau soll Herr B. bis wann anders machen? Kritik gehört ins Gespräch, nicht in die Mail.'},
+ {von:'Teamleitung', an:'Team', betreff:'Diverses', text:['Hallo,','1. Die Druckerpatronen sind bestellt. 2. Bitte denkt an die Zeiterfassung. 3. Ab Januar ändert sich das Verfahren bei den Widersprüchen, Details siehe Anhang (34 Seiten). 4. Wer hat den Schlüssel vom Archiv?','Danke'], loes:'Vier Themen, eines davon wichtig und versteckt (Punkt 3). Wer nur den Betreff liest, verpasst es. Ein Thema pro Mail.'},
+ {von:'Bereichsleitung', an:'Teamleitung', betreff:'AW: AW: AW: WG: AW: Termin', text:['Siehe unten. Bitte kümmern.'], loes:'Kein Kontext, kein Ziel, keine Frist. Die Person muss die ganze Kette lesen und raten, was gemeint ist.'},
+ {von:'Teamleitung', an:'Frau D.', betreff:'Kleine Bitte, wenn es passt', text:['Liebe Frau D.,','entschuldigen Sie bitte, dass ich Sie schon wieder störe, ich weiß ja, dass Sie gerade sehr viel zu tun haben. Wäre es eventuell irgendwann möglich, dass Sie vielleicht mal schauen, ob der Bescheid noch rausgehen könnte? Nur wenn es zeitlich irgendwie passt, sonst ist es auch nicht schlimm.','Danke und sorry nochmal!'], loes:'Angepasstes Kind: Entschuldigung, Weichmacher, kein Auftrag. Frau D. weiß nicht, dass die Frist morgen abläuft.'},
+ {von:'Teamleitung', an:'Herr K. · CC: 12 Personen', betreff:'Bitte um Erledigung', text:['Bitte um Erledigung.','Anhang: Vorgang_final_neu2.pdf'], loes:'Was, bis wann, warum? Und warum lesen zwölf Menschen in CC mit? CC nur für die, die etwas tun oder wissen müssen.'}
+];
+$('#galerie').innerHTML = GALERIE.map((m,i)=>`<div class="mail"><div class="mh"><b>Mail ${i+1}</b> · <b>Von:</b> ${esc(m.von)} · <b>An:</b> ${esc(m.an)}<br><b>Betreff:</b> ${esc(m.betreff)}</div>${m.text.map(p=>`<p>${esc(p)}</p>`).join('')}<details><summary>Unsere Einschätzung</summary><div class="loes">${esc(m.loes)}</div></details></div>`).join('');
+
+const AMAILS = [
+ {a:'Sei perfekt', text:['Hallo zusammen,','im Anhang findet ihr die überarbeitete Fassung (Version 7) der Vertretungsregelung inklusive der Anlagen A bis D, einer Übersicht über die Änderungen gegenüber Version 6 sowie meiner Begründung zu den einzelnen Punkten. Ich habe zusätzlich die Rechtsgrundlagen geprüft und an drei Stellen Formulierungen präzisiert …','(vier Absätze später) … Es wäre schön, wenn ihr bis morgen zustimmt.']},
+ {a:'Beeil dich', text:['Zahlen asap. Danke']},
+ {a:'Mach es allen recht', text:['Hallo Frau M.,','nur wenn es Ihnen gerade passt, und wirklich kein Stress: Hätten Sie vielleicht irgendwann einen kurzen Blick auf den Entwurf? Sorry, dass ich störe, ich weiß, Sie haben selbst so viel. Danke tausendmal!']},
+ {a:'Sei stark', text:['Bericht kommt Freitag. Gruß']},
+ {a:'Streng dich an', text:['Hallo,','ich habe wirklich alles versucht und mehrere Abende daran gesessen, aber trotz aller Bemühungen ist es mir noch nicht gelungen, die Zahlen vollständig abzustimmen. Ich bleibe aber dran, auch wenn es schwierig ist.']}
+];
+$('#amails').innerHTML = AMAILS.map((m,i)=>`<div class="mail"><div class="mh"><b>Antreiber-Mail ${String.fromCharCode(65+i)}</b></div>${m.text.map(p=>`<p>${esc(p)}</p>`).join('')}<details><summary>Auflösen</summary><div class="loes"><b>${m.a}</b></div></details></div>`).join('');
+
+/* ---------- Anfragekarten ---------- */
+const ANFRAGEN = [
+ ['Mail der Bereichsleitung, 19:48 Uhr','„Kannst du mir bis morgen früh noch eine Übersicht zu den Fallzahlen machen? Danke!“'],
+ ['Eine Kollegin aus dem Nachbarteam','„Du kennst dich doch mit dem neuen Verfahren aus. Kannst du nächste Woche mal eben eine Schulung für mein Team machen?“'],
+ ['Ein Mitarbeiter, Freitag 15:30 Uhr','„Kannst du da kurz drüberschauen? Muss heute noch raus.“ Es sind 40 Seiten.'],
+ ['Der Personalrat','„Wir bräuchten dich in der AG Gefährdungsbeurteilung. Jeden zweiten Dienstag, ganztägig.“'],
+ ['Ein Bürger, dritter Anruf heute','„Ich will jetzt sofort mit der Leitung sprechen. Sonst gehe ich zur Presse.“'],
+ ['Das Orga-Team der Weihnachtsfeier','„Du hältst doch wieder die Rede und organisierst das Wichteln, oder?“']
+];
+let aIdx = -1;
+function nextAnfrage(){ let n; do { n=Math.floor(Math.random()*ANFRAGEN.length); } while(n===aIdx && ANFRAGEN.length>1); aIdx=n; const [w,t]=ANFRAGEN[n]; $('#anfrage').innerHTML = `<span class="eyebrow">Anfragekarte ${n+1}</span><h3>${esc(w)}</h3><p style="margin:0;color:#EDE5FA;font-size:17px">${esc(t)}</p>`; }
+$('#anfrageBtn').onclick = nextAnfrage; nextAnfrage();
+
+/* ---------- Delegation Poker ---------- */
+const STUFEN = [['Ansagen','Ich entscheide und sage es euch.'],['Überzeugen','Ich entscheide und erkläre, warum.'],['Befragen','Ich hole eure Meinung ein, dann entscheide ich.'],['Einigen','Wir entscheiden gemeinsam.'],['Beraten','Ich berate, ihr entscheidet.'],['Erkundigen','Ihr entscheidet, ich frage danach nach.'],['Delegieren','Ihr entscheidet, ich muss es nicht wissen.']];
+const DBSP = ['Wer zwischen den Jahren Urlaub nimmt und wer da ist.','Welche Fortbildung jemand im nächsten Jahr besucht.','Neue Regeln für die gemeinsame Ablage.','Zwei Mitarbeitende tauschen untereinander Dienste oder Sprechstunden.','Wie die wöchentliche Teambesprechung abläuft.','Wer welche Anfragen übernimmt.'];
+$('#dBsp').innerHTML = `<ul class="clean">${DBSP.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+$('#dCards').innerHTML = STUFEN.map(([t,d],i)=>`<button type="button" data-d="${i}"><b>${i+1}</b><strong>${t}</strong><span>${d}</span></button>`).join('');
+$('#dCards').addEventListener('click', e => { const b=e.target.closest('[data-d]'); if(!b) return; const i=+b.dataset.d; $('#dBigN').textContent=i+1; $('#dBigT').textContent=STUFEN[i][0]; $('#dBig').classList.add('on'); });
+$('#dBig').onclick = () => $('#dBig').classList.remove('on');
+
+/* ---------- Zitatkarten ---------- */
+const ZITATE = [
+ ['Mich fragt ja eh keiner.','Bindung, Selbstwert · SCARF: Status, Autonomie','Mach es allen recht','Du hast den Eindruck, deine Meinung zählt hier nicht. Ich will sie hören: Was würdest du vorschlagen?'],
+ ['Das war schon immer so.','Orientierung und Kontrolle · SCARF: Gewissheit','Sei perfekt','Was hat sich bisher bewährt? Was davon sollten wir auf jeden Fall behalten?'],
+ ['Warum muss immer ich das machen?','Selbstwert, Fairness','Mach es allen recht oder Streng dich an','Du hast das Gefühl, mehr zu tragen als andere. Lass uns gemeinsam auf die Verteilung schauen.'],
+ ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz · SCARF: Autonomie','','Das ärgert dich, weil ihr nicht beteiligt wart. Was müsstest du wissen, damit es für dich Sinn ergibt? Und wo können wir noch mitgestalten?'],
+ ['Ich mach hier nur noch Dienst nach Vorschrift.','Lust und Unlust, Kohärenz','Sei stark','Das klingt, als hättest du die Freude an der Arbeit verloren. Was ist passiert? Lass uns in Ruhe darüber reden.'],
+ ['Die anderen dürfen das ja auch.','Fairness · SCARF: Fairness, Status','','Dir ist wichtig, dass es gerecht zugeht. Erklär mir, was du siehst. Dann sage ich dir, wie ich es sehe.'],
+ ['Das steht nicht in meiner Stellenbeschreibung.','Orientierung und Kontrolle, Selbstwertschutz','Sei stark','Du willst wissen, wofür du zuständig bist und wofür nicht. Lass uns das klären. Was macht dir an der Aufgabe Sorgen?'],
+ ['Ich habe das jetzt schon dreimal gesagt.','Selbstwert: gesehen werden','Sei perfekt','Du fühlst dich nicht gehört. Das tut mir leid. Sag es mir bitte noch einmal, ich höre jetzt genau zu.'],
+ ['Wenn das so weitergeht, bin ich bald krank.','Lust und Unlust, Orientierung und Kontrolle','Sei stark oder Streng dich an','Das nehme ich ernst. Lass uns heute noch zehn Minuten in Ruhe sprechen: Was belastet dich am meisten?'],
+ ['Ist ja egal, was ich denke.','Bindung, Selbstwert','Mach es allen recht','Mir ist es nicht egal. Was denkst du?']
+];
+$('#zitate').innerHTML = ZITATE.map(([q,b,a,ant])=>`<div class="zit"><q>${esc(q)}</q><details><summary>Unsere Idee</summary><div class="loes"><b>Bedürfnis:</b> ${esc(b)}${a?`<br><b>Antreiber:</b> vielleicht ${esc(a)}`:''}<br><b>Antwort:</b> „${esc(ant)}“</div></details></div>`).join('');
+
+/* ---------- Emotionale Sätze ---------- */
+const EMO = [
+ ['Ich mach das nicht mehr mit!','Ich merke, dass du an deiner Grenze bist. Was ist gerade das Schlimmste für dich? Lass uns schauen, was du jetzt brauchst.'],
+ ['Das ist so ungerecht, immer trifft es uns.','Du ärgerst dich, weil ihr wieder einspringen müsst. Dir ist wichtig, dass es fair verteilt ist. Was wäre aus deiner Sicht fair?'],
+ ['Ich habe Angst, dass ich das nicht schaffe.','Danke, dass du das sagst. Du machst dir Sorgen wegen der Menge. Was würde dir am meisten helfen?'],
+ ['Du hast mir gar nichts zu sagen!','Ich merke, du bist richtig wütend. Lass uns das nicht hier im Flur klären. Hast du in einer Stunde Zeit?'],
+ ['Warum erfahre ich das als Letzte?','Du ärgerst dich, weil du außen vor warst. Das verstehe ich. Ich sage dir jetzt, was ich weiß.'],
+ ['Mir reicht\'s, ich lass mich versetzen.','Das klingt, als wäre gerade viel zusammengekommen. Bevor du entscheidest: Erzähl mir, was los ist.'],
+ ['(Die Mitarbeiterin fängt im Gespräch an zu weinen.)','Kurz Ruhe geben, Taschentuch, Wasser. „Lass dir Zeit. Wir können auch eine Pause machen.“ Nicht sofort trösten oder lösen.'],
+ ['Das ist doch lächerlich, was du da verlangst.','Du hältst das für überzogen. Was genau stört dich daran? Ich will verstehen, was du siehst.']
+];
+$('#emosaetze').innerHTML = EMO.map(([q,a],i)=>`<div class="emo"><span class="eyebrow">Satz ${i+1}</span><q>${esc(q)}</q><details><summary>Eine mögliche Antwort</summary><div class="loes">${esc(a)}</div></details></div>`).join('');
+
+/* ---------- Fälle Kollegiale Beratung ---------- */
+const KBF = [
+ ['Die Kollegin mit den vielen Anliegen','Frau S. ist sehr engagiert und vertritt im Team viele Anliegen, oft auch die von anderen. Die Teamrunden drehen sich zunehmend um ihre Themen. Andere ziehen sich zurück und sagen nichts mehr. Wenn die Teamleitung eine Entscheidung trifft, die Frau S. nicht passt, kommt am nächsten Tag eine lange Mail mit Kopie an mehrere Stellen.','Wie bekomme ich die Teamrunden wieder für alle geöffnet, ohne Frau S. vor den Kopf zu stoßen?'],
+ ['Das Team im Jahresendstress','Zwei Mitarbeitende fallen länger aus. Die anderen fangen auf, die Stimmung ist gereizt, kleine Fehler häufen sich. In der Teamrunde sagt jemand: „Wir können nicht mehr.“ Die Teamleitung selbst arbeitet abends nach.','Wie komme ich mit dem Team gut bis zum Jahresende, ohne dass jemand umfällt?'],
+ ['Der Kollege im Rückzug','Herr P. war jahrelang einer der Engagiertesten. Seit einigen Monaten ist er still, macht genau das, was verlangt wird, und antwortet in Mails nur noch knapp. Auf die Frage „Alles in Ordnung?“ sagt er: „Passt schon.“','Wie spreche ich das an, ohne ihn zu bedrängen?'],
+ ['Zwei Standorte, ein Team','Das Team arbeitet an zwei Standorten. Informationen kommen nicht überall an, am zweiten Standort fühlt man sich „vergessen“. Absprachen laufen über Flurfunk, Mails gehen mal an alle, mal nicht.','Wie sorge ich dafür, dass alle gleich gut informiert sind?']
+];
+$('#kbfaelle').innerHTML = KBF.map(([t,s,f],i)=>`<div class="card kbfall"><span class="eyebrow">Fall ${String.fromCharCode(65+i)}</span><h3>${esc(t)}</h3><p>${esc(s)}</p><p style="margin:0"><b>Die Frage:</b> ${esc(f)}</p></div>`).join('');
+
+/* ---------- Killerphrasen ---------- */
+const KILLER = [
+ ['Das haben wir schon immer so gemacht.','Was hat sich daran bewährt? Und was hat sich seitdem verändert?'],
+ ['Das klappt bei uns nicht.','Was genau würde nicht klappen?'],
+ ['Dafür haben wir keine Zeit.','Wofür nehmen wir uns gerade die Zeit, und ist das wichtiger?'],
+ ['Dafür sind wir nicht zuständig.','Wer ist zuständig, und wie bringen wir es dorthin?'],
+ ['Das sehen die da oben eh anders.','Angenommen, wir hätten die Zustimmung: Was würden wir dann tun?'],
+ ['Da kann ja jeder kommen.','Was bräuchtest du, um dem Vorschlag eine Chance zu geben?'],
+ ['Das ist doch alles Theorie.','Was wäre für dich ein erster praktischer Schritt?'],
+ ['Das haben wir schon mal versucht.','Was haben wir damals gelernt? Was wäre heute anders?']
+];
+$('#killer').innerHTML = KILLER.map(([k,c])=>`<div class="zit"><q>${esc(k)}</q><details><summary>Ein möglicher Konter</summary><div class="loes">„${esc(c)}“</div></details></div>`).join('');
+
+/* ---------- Hack News ---------- */
+const HACKS = [
+ ['Alle 2 Minuten eine Störung','Wer mit Microsoft 365 arbeitet, wird im Schnitt alle zwei Minuten durch ein Meeting, eine Mail oder eine Nachricht unterbrochen. Das sind 275 Unterbrechungen am Tag. Dazu kommen pro Tag 117 Mails und 153 Teams-Nachrichten.','Microsoft Work Trend Index 2025','https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday'],
+ ['47 Sekunden','Gloria Mark misst seit über 20 Jahren, wie lange wir bei einem Bildschirm bleiben. 2003 waren es zweieinhalb Minuten, 2020 nur noch 47 Sekunden. Die Hälfte der Unterbrechungen machen wir selbst.','Gloria Mark, University of California Irvine','https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024'],
+ ['Der Dringlichkeitsirrtum','Wer eine Mail bekommt, glaubt, die Absenderin erwarte eine schnellere Antwort, als sie es tut. Das stresst, vor allem nach Feierabend. Ein kurzer Satz zur erwarteten Antwortzeit löst das.','Giurge und Bohns 2021, acht Experimente','https://news.cornell.edu/node/322477'],
+ ['Meetingfreie Tage','Eine Untersuchung in 76 Unternehmen fand nach Einführung meetingfreier Tage deutlich mehr Produktivität, mehr Kooperation und mehr Zufriedenheit.','Laker u. a., MIT Sloan Management Review 2022','https://sloanreview.mit.edu/article/the-surprising-impact-of-meeting-free-days/'],
+ ['Wer nachfragt, wird gemocht','Menschen, die mehr Fragen stellen, vor allem Nachfragen, werden von ihrem Gegenüber mehr gemocht. Die meisten erwarten das nicht.','Huang u. a., Harvard 2017','https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking'],
+ ['Nur 2 Prozent','Eine Studie mit 932 Gesprächen fand: Nur rund zwei Prozent endeten dann, wenn beide es wollten. Wir merken kaum, wann das Gegenüber fertig ist.','Mastroianni u. a., PNAS 2021','https://news.harvard.edu/gazette/story/2021/03/researchers-find-conversations-dont-end-when-people-want-them-to/'],
+ ['Feedback ist gefragter, als wir denken','Nur 2,6 Prozent der Leute sagten einer Person, dass sie etwas im Gesicht hatte. Fünf Experimente zeigen: Wir unterschätzen, wie sehr andere ein konstruktives Feedback wollen.','Abi-Esber u. a. 2022','https://pubmed.ncbi.nlm.nih.gov/35324242/'],
+ ['Melden lohnt sich','Menschen unterschätzen deutlich, wie sehr es andere schätzen, wenn man sich einfach bei ihnen meldet. Je überraschender, desto größer die Freude.','Liu u. a. 2022','https://pubmed.ncbi.nlm.nih.gov/35816566/']
+];
+$('#hacks').innerHTML = HACKS.map(([t,x,q,u],i)=>`<div class="card hack"><span class="eyebrow">Hack News ${i+1}</span><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="hint" style="margin:0">Quelle: <a href="${u}" target="_blank" rel="noopener">${esc(q)}</a></p></div>`).join('');
+
+/* ---------- Satzstarter ---------- */
+const SENT = [
+ ['Mails mit Auftrag',['Ich brauche von dir bis … ','Kurz zum Hintergrund: …','Bitte gib mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
+ ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es dir zusagen.','Das passt gerade nicht. Was ich dir anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
+ ['Feedback geben',['Ich habe eine Rückmeldung zu …, magst du sie hören?','Mir ist aufgefallen, dass …','Das hat zur Folge, dass …','Ich wünsche mir, dass …']],
+ ['Gefühle auffangen',['Ich sehe, dass dich das gerade sehr beschäftigt.','Du ärgerst dich, weil …','Was brauchst du gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
+ ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Kannst du damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit du mitgehen kannst?']],
+ ['Aus dem Drama-Dreieck aussteigen',['Was brauchst du, um das selbst zu lösen?','Was ist passiert, und was machen wir jetzt?','Was davon ist wirklich meine Aufgabe?']],
+ ['Konflikte',['Danke für deine Nachricht. Ich melde mich morgen bis 10 Uhr bei dir.','Lass uns das kurz persönlich besprechen. Passt dir …?','Mir ist wichtig, dass wir das gemeinsam klären.']]
+];
+$('#sentences').innerHTML = SENT.map(([t,arr])=>`<div class="card"><h3>${esc(t)}</h3>${arr.map(s=>`<div class="sent"><q>${esc(s)}</q><button class="btn ghost small" data-copy="${esc(s)}" aria-label="Kopieren">Kopieren</button></div>`).join('')}</div>`).join('');
+document.addEventListener('click', e => { const b=e.target.closest('[data-copy]'); if(b) copy(b.dataset.copy); });
+
+/* ---------- Prompts ---------- */
+const PROMPTS = [
+ ['Eine Mail prüfen lassen','Du bist ein erfahrener Coach für Führungskommunikation. Prüfe meine Mail unten:\n1. Steht die Bitte im ersten Satz? Mit Frist?\n2. Aus welchem Ich-Zustand der Transaktionsanalyse ist sie geschrieben?\n3. Schreib sie neu nach GROW: Ziel zuerst, nötiger Hintergrund, Optionen, wer macht was bis wann.\nHalte sie kurz und freundlich. Hier ist die Mail:\n[Mail ohne Namen einfügen]'],
+ ['Ein freundliches Nein formulieren','Hilf mir, eine Anfrage freundlich, aber klar abzulehnen. Nutze den Aufbau Ja-Nein-Ja nach William Ury: Erst was mir wichtig ist, dann ein klares Nein ohne lange Rechtfertigung, dann ein Angebot. Gib mir zwei Varianten, eine für ein Gespräch und eine als Mail.\nDie Anfrage: [Situation allgemein beschreiben]'],
+ ['Ein schwieriges Gespräch üben','Lass uns ein Gespräch üben. Du spielst eine Mitarbeiterin oder einen Mitarbeiter, ich bin die Führungskraft.\nSituation: [Situation allgemein beschreiben]\nReagiere realistisch, auch emotional, aber nicht übertrieben. Antworte immer nur mit einem Satz oder zwei. Wenn ich „Stopp“ schreibe, gib mir Feedback: Was hat gewirkt, was nicht, und welcher Satz hätte besser gepasst?'],
+ ['Eine wütende Mail beantworten','Ich habe eine verärgerte Mail bekommen. Hilf mir, nicht sofort zu reagieren. Fasse zuerst zusammen, worum es in der Sache geht und welches Bedürfnis vermutlich dahintersteckt. Schlag mir dann eine kurze Antwort vor, die nichts klärt, sondern ein persönliches Gespräch anbietet.\nDie Mail: [ohne Namen einfügen]']
+];
+$('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${esc(t)}</h3><pre>${esc(p)}</pre><button class="btn small" data-copy="${esc(p)}">Prompt kopieren</button></div>`).join('');
+
+/* ---------- Mein Plan ---------- */
+function planText(){ const f=k=>(F[k]||'').trim()||'…';
+ const pr = PR.length ? PR.map(p=>`- ${p.t}${p.m?' ('+ML[p.m]+')':''}${p.w?' · in Arbeit':''}`).join('\n') : '…';
+ return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nBis Weihnachten lasse ich liegen:\n${f('nt')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nMeine Prioritäten:\n${pr}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
+$('#planCopy').onclick = () => copy(planText());
+$('#planPrint').onclick = () => { $('#print-area').innerHTML = planText().split('\n\n').map(b=>{ const [h,...r]=b.split('\n'); return `<h3>${esc(h)}</h3>${r.map(x=>`<p>${esc(x)}</p>`).join('')}`; }).join(''); document.body.classList.add('printing'); window.print(); setTimeout(()=>document.body.classList.remove('printing'),500); };
+
+/* ---------- Folien ---------- */
+(function(){const N=FOLIEN,src=i=>"folien/"+String(i+1).padStart(2,"0")+".jpg";let cur=0;
+const g=$('#folGrid');g.innerHTML=Array.from({length:N},(_,i)=>`<button type="button" data-f="${i}"><img loading="lazy" src="${src(i)}" alt="Folie ${i+1}"><span>Folie ${i+1}</span></button>`).join('');
+const v=$('#folView'),im=$('#folImg'),c=$('#folCount');
+function go(n){cur=Math.max(0,Math.min(N-1,n));im.src=src(cur);im.alt="Folie "+(cur+1);c.textContent=String(cur+1);[cur+1,cur-1].forEach(k=>{if(k>=0&&k<N){new Image().src=src(k)}});}
+function open(n){v.classList.add("on");document.body.style.overflow="hidden";go(n);}
+function close(){v.classList.remove("on");document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen?.();}
+g.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)open(+b.dataset.f);});
+$('#folStart').onclick=()=>open(0);
+$('#folPrev').onclick=e=>{e.stopPropagation();go(cur-1)};
+$('#folNext').onclick=e=>{e.stopPropagation();go(cur+1)};
+$('#folClose').onclick=close;
+$('#folFs').onclick=e=>{e.stopPropagation();const fe=document.fullscreenElement||document.webkitFullscreenElement;if(!fe){(v.requestFullscreen||v.webkitRequestFullscreen||function(){}).call(v);}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}};
+im.onclick=e=>{const r=im.getBoundingClientRect();go(e.clientX>r.left+r.width/3?cur+1:cur-1);};
+addEventListener("keydown",e=>{if(!v.classList.contains("on"))return;if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();go(cur+1)}else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==="Escape"){close()}});
+let tx=null;v.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});v.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?cur+1:cur-1);tx=null;});
+})();
+
+route();
+
+</script>
+<footer style="max-width:760px;margin:40px auto 24px;padding:0 16px;font:13px/1.6 Arial,sans-serif;color:#666;text-align:center"><b>Erstellt von Susanne Tours</b> · <a href="https://susannetours.com" target="_blank" rel="noopener">susannetours.com</a><br>Susanne Tours · Externe Vertragspartnerin der Haufe Akademie<br><img src="bilder/haufe-logo.png" alt="Haufe Akademie" style="height:18px;margin:8px 0 4px"><br>Diesen Begleitraum hat Susanne Tours selbst erstellt und betreibt ihn eigenverantwortlich.<br><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></footer>
+</body>
+</html>
