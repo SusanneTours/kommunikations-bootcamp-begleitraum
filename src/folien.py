@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'folien'
-URL = 'https://kommunikations-bootcamp-begleitraum.netlify.app/'
+URL = 'https://kommunikations-bootcamp-begleitraum.netlify.app/#'
 B = lambda n: (ROOT / 'bilder' / n).as_uri()
 LOGO, LOGOW = B('haufe-logo.png'), B('haufe-logo-weiss.png')
 FOCUS = {'ablauf':50,'augenhoehe':72,'beduerfnisse':50,'danach':58,'druck':68,'ergebnisse':62,'fragen':58,'grow':72,
