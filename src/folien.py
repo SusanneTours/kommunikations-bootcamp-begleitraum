@@ -60,14 +60,18 @@ def agenda(tag, img, rows, pausen):
     <div class="purple" style="position:absolute;left:560px;top:0;right:0;bottom:0;padding:90px 90px;font-size:25px">{lis}
     <div style="position:absolute;bottom:44px;left:90px;font-size:19px;opacity:.85">{pausen}</div></div>''', white_icon=True, foot=False)
 
-def task(t, img, text, qrpath=None, zeit=None):
-    q = f'<div style="margin-top:24px;display:flex;gap:22px;align-items:center"><img src="{qr(qrpath)}" style="width:200px;height:200px;border-radius:8px;background:#fff;padding:8px"><span style="font-size:20px;opacity:.9">Scannen und<br>direkt loslegen</span></div>' if qrpath else ''
+def task(t, img, text, qrpath=None, zeit=None, phases=None):
+    small = bool(phases)
+    qs = 170 if small else 200
+    q = f'<div style="margin-top:{18 if small else 24}px;display:flex;gap:22px;align-items:center"><img src="{qr(qrpath)}" style="width:{qs}px;height:{qs}px;border-radius:8px;background:#fff;padding:8px"><span style="font-size:20px;opacity:.9">Scannen und<br>direkt loslegen</span></div>' if qrpath else ''
     z = f'<p style="margin-top:18px;font-size:22px;opacity:.9">{e(zeit)}</p>' if zeit else ''
     body = ''.join(f'<p style="margin:0 0 14px">{x}</p>' for x in text)
+    if phases:
+        body += ''.join(f'<div style="display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.12);border-radius:10px;padding:14px 18px;margin-bottom:10px"><div style="width:42px;height:42px;border-radius:50%;background:#fff;color:#6F01F5;font-size:22px;font-weight:700;display:grid;place-items:center;flex:none">{i}</div><div style="font-size:22px;line-height:1.35"><b>{h}</b><br>{x}</div></div>' for i, (h, x) in enumerate(phases, 1))
     return page(f'''<div class="ph" style="left:760px;background-image:url({B(img)});background-position:{FOCUS[img[:-4]]}% 25%"></div>
-    <div class="purple" style="position:absolute;left:0;top:0;bottom:0;width:760px;padding:64px 56px 50px">
-      <div style="font-size:48px;line-height:1.12;margin-bottom:28px">{e(t)}</div>
-      <div style="font-size:27px;line-height:1.42">{body}</div>{z}{q}</div>''', white_icon=True).replace('class="foot"', 'class="foot" style="color:#E6DDF5"')
+    <div class="purple" style="position:absolute;left:0;top:0;bottom:0;width:760px;padding:{"44px 48px 40px" if small else "64px 56px 50px"}">
+      <div style="font-size:{40 if small else 48}px;line-height:1.12;margin-bottom:{20 if small else 28}px">{e(t)}</div>
+      <div style="font-size:{25 if small else 27}px;line-height:1.42">{body}</div>{z}{q}</div>''', white_icon=True).replace('class="foot"', 'class="foot" style="color:#E6DDF5"')
 
 def chapter(n, t):
     return page(f'''<div class="purple" style="position:absolute;left:30px;top:30px;right:30px;bottom:86px;border-radius:4px">
@@ -128,7 +132,7 @@ SLIDES = [
  task('Aus Karten werden Fragen', 'fragen.jpg', ['Sortiert die Karten an der Pinnwand.', 'Formuliert für jede Gruppe die Spannung dahinter:', '<b>„Wie können wir … und gleichzeitig …?“</b>', 'Danach drei Punkte pro Person: Was kostet uns am meisten Kraft?'], None, 'Zeit: 30 Minuten in Gruppen'),
  pause('Kaffeepause', '11:15 bis 11:30 Uhr', 'saetze.jpg'),
  chapter(2, 'Prioritäten setzen'),
- task('Unsere heimlichen Regeln', 'druck.jpg', ['Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?', 'Allein: eine Regel pro Karte.<br>„Bei uns kommt zuerst dran, was …“', 'In der Gruppe: Nehmt die drei stärksten.<br><b>Wem nützt sie? Wem schadet sie?<br>Wessen Anliegen gehen unter?</b>', 'Behalten, ändern oder abschaffen?'], 'prioritaeten', 'Zeit: 25 Minuten'),
+ task('Unsere heimlichen Regeln', 'druck.jpg', ['Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?'], 'prioritaeten', 'Zeit: 25 Minuten', phases=[('Allein · 3 Minuten', 'Eine Regel pro Karte:<br>„Bei uns kommt zuerst dran, was&nbsp;…“'), ('In der Gruppe · 12 Minuten', 'Sortiert und benennt eure Regeln. Für die drei stärksten: Wem nützt sie? Wem schadet sie? Wessen Anliegen gehen unter?'), ('Alle · 10 Minuten', 'Jede Gruppe stellt eine Regel vor: behalten, ändern oder abschaffen?')]),
  hack(1, 'Alle 2 Minuten eine Störung', 'Wer mit Microsoft 365 arbeitet, wird im Schnitt alle zwei Minuten unterbrochen. 275-mal am Tag. Dazu kommen täglich 117 Mails und 153 Teams-Nachrichten.', 'Microsoft Work Trend Index 2025', 'korridor.jpg'),
  hack(2, '47 Sekunden', 'So lange bleiben wir im Schnitt bei einem Bildschirm. 2003 waren es noch zweieinhalb Minuten. Die Hälfte der Unterbrechungen machen wir selbst.', 'Gloria Mark, University of California Irvine', 'startplan.jpg'),
  content('Vier Fächer', cards([('Muss', 'Ohne das geht heute etwas kaputt.'), ('Soll', 'Wichtig, geht aber auch morgen.'), ('Kann', 'Wenn Zeit bleibt, oder jemand anderes.'), ('Diesmal nicht', 'Bewusst gestrichen. Und das auch sagen.')], cols=4) + quote('„Was passiert, wenn das eine Woche liegen bleibt?“')),
