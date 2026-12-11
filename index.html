@@ -625,21 +625,14 @@ details.more .b{padding:0 20px 16px}
   <div class="hero" style="background-image:url('bilder/korridor.jpg');--img:url('bilder/korridor.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 2</span><h2>Prioritäten klären</h2><p>Nicht alles, was laut ist, ist wichtig. Wer Prioritäten offen anspricht, nimmt allen Druck raus.</p></div></div>
   <div class="subnav" id="prnav"><button data-sub="heimlich" class="on">Unsere heimlichen Regeln</button><button data-sub="gespraech">Das Gespräch über Prioritäten</button></div>
   <div class="sub show" id="sub-heimlich">
-    <div class="task"><span class="eyebrow">Übung</span><b>Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?</b><p style="margin:.4em 0 0">Niemand hat sie eingeführt. Trotzdem entscheiden sie jeden Tag, was zuerst drankommt.</p></div>
-    <div class="steps5">
-      <div><span>1</span><div><b>Allein · 3 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Schreib die Regeln auf Karten, die bei dir wirklich gelten. Eine Regel pro Karte. „Bei uns kommt zuerst dran, was …“</p></div></div>
-      <div><span>2</span><div><b>In der Gruppe · 12 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Sortiert eure Karten und gebt jeder Regel einen Namen. Nehmt die drei stärksten und fragt: Wem nützt sie? Wem schadet sie? Wessen Anliegen gehen dabei unter?</p></div></div>
-      <div><span>3</span><div><b>Alle · 10 Minuten</b><p style="margin:2px 0 0;color:var(--ink-soft)">Jede Gruppe stellt eine Regel vor und sagt: behalten, ändern oder abschaffen?</p></div></div>
-    </div>
-    <details class="more"><summary>Falls ihr einen Anstoß braucht</summary><div class="b"><ul class="clean">
+    <div class="task"><span class="eyebrow">Zuruf am Flipchart</span><b>Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?</b><p style="margin:.4em 0 0">Niemand hat sie eingeführt. Trotzdem entscheiden sie jeden Tag, was zuerst drankommt. Ruft rein, was bei euch gilt. Danach schauen wir gemeinsam: Wem nützt die Regel? Wem schadet sie? Wessen Anliegen gehen dabei unter?</p></div>
+    <div class="card"><h3>Zum Beispiel</h3><ul class="clean">
       <li>Wer zuerst kommt, kommt zuerst dran.</li>
       <li>Steht „dringend“ im Betreff, springt es nach vorn.</li>
       <li>Fragt die Hausspitze nach, wird neu sortiert.</li>
       <li>Wer am häufigsten anruft, bekommt die Antwort.</li>
       <li>Was schnell geht, wird zuerst erledigt.</li>
-      <li>Was eine Frist hat, schlägt alles andere.</li>
-      <li>Wer mir nahesteht, bekommt mehr Zeit.</li>
-    </ul></div></details>
+    </ul></div>
     <div class="card dk"><h3>Wer profitiert?</h3><p style="margin:0;color:#EDE5FA">Jede heimliche Regel bevorzugt jemanden. Oft die, die laut, schnell oder weit oben sind. Wer leise ist, an einem anderen Standort arbeitet oder in Teilzeit, fällt leicht hinten runter.</p></div>
     <div class="card lav"><h3>Diese Regel würde ich ändern</h3><textarea data-bind="heimlich" placeholder="Bei uns gilt: … Ich würde daraus machen: …"></textarea></div>
     <div class="unsere-fotos" data-ort="heimlich"></div>
@@ -1293,7 +1286,7 @@ $('#killer').innerHTML = KILLER.map(([k,c])=>`<div class="zit"><q>${esc(k)}</q><
 /* ---------- Hack News ---------- */
 const HACKS = [
  ['Alle 2 Minuten eine Störung','Wer mit Microsoft 365 arbeitet, wird im Schnitt alle zwei Minuten durch ein Meeting, eine Mail oder eine Nachricht unterbrochen. Das sind 275 Unterbrechungen am Tag. Dazu kommen pro Tag 117 Mails und 153 Teams-Nachrichten.','Microsoft Work Trend Index 2025','https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday'],
- ['47 Sekunden','Gloria Mark misst seit über 20 Jahren, wie lange wir bei einem Bildschirm bleiben. 2003 waren es zweieinhalb Minuten, 2020 nur noch 47 Sekunden. Die Hälfte der Unterbrechungen machen wir selbst.','Gloria Mark, University of California Irvine','https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024'],
+ ['Gesagt ist nicht verstanden','Ein Forschungsteam um Donald Sull bat Tausende mittlere Führungskräfte, die fünf wichtigsten Prioritäten ihres Unternehmens zu nennen. Bei fünf Versuchen traf nur gut die Hälfte überhaupt eine davon. Prioritäten, die nicht ausgesprochen und nachgefragt werden, kommen nicht an.','Sull, Homkes und Sull, Harvard Business Review 2015','https://www.perdoo.com/resources/blog/your-strategy-is-failing-and-its-not-the-strategys-fault'],
  ['Der Dringlichkeitsirrtum','Wer eine Mail bekommt, glaubt, die Absenderin erwarte eine schnellere Antwort, als sie es tut. Das stresst, vor allem nach Feierabend. Ein kurzer Satz zur erwarteten Antwortzeit löst das.','Giurge und Bohns 2021, acht Experimente','https://news.cornell.edu/node/322477'],
  ['Meetingfreie Tage','Eine Untersuchung in 76 Unternehmen fand nach Einführung meetingfreier Tage deutlich mehr Produktivität, mehr Kooperation und mehr Zufriedenheit.','Laker u. a., MIT Sloan Management Review 2022','https://sloanreview.mit.edu/article/the-surprising-impact-of-meeting-free-days/'],
  ['Wer nachfragt, wird gemocht','Menschen, die mehr Fragen stellen, vor allem Nachfragen, werden von ihrem Gegenüber mehr gemocht. Die meisten erwarten das nicht.','Huang u. a., Harvard 2017','https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking'],
