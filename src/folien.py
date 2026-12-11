@@ -138,7 +138,7 @@ SLIDES = [
  title(), trainer(),
  agenda('Tag 1', 'perspektive.jpg', T1, 'Kaffee 11:15 und 15:45 Uhr · Mittag 12:30 bis 13:30 Uhr'),
  chapter(1, 'Unsere Spannungsfelder'),
- task('Drei Gespräche', 'erwartungen.jpg', ['Drei Runden, jedes Mal mit einer anderen Person, je 4 Minuten:', '1. Wer bist du, wofür bist du zuständig?<br>2. Wann klappt Kommunikation in deinem Bereich richtig gut?<br>3. Was macht sie gerade schwer?', '<b>Schreib deine Antworten auf Frage 3 auf Karten. Eine pro Karte.</b>']),
+ task('Ankommen', 'erwartungen.jpg', ['Schreib auf Moderationskarten, eine Antwort pro Karte:', '1. Wer bist du, wofür bist du zuständig?<br>2. Wann klappt Kommunikation in deinem Bereich richtig gut?<br>3. Was macht sie gerade schwer?', '<b>Dann kommst du nach vorn, hängst deine Karten an die Pinnwand und stellst dich dabei vor.</b>']),
  treppe(),
  task('Hier steht mein Team', 'korridor.jpg', ['Tippe an:<br><b>Wo steht dein Team heute?<br>Wo soll es in einem Jahr stehen?</b>', 'Zu dritt:<br>Was braucht es für mehr Klarheit und Struktur?<br><b>Wo sind die Hürden?</b>', 'Eine Hürde pro Karte.'], 'spannungsfelder?sub=treppe', 'Zeit: 15 Minuten'),
  task('Aus Karten werden Fragen', 'fragen.jpg', ['Sortiert alle Karten an der Pinnwand.', 'Formuliert für jede Gruppe die Spannung dahinter:', '<b>„Wie können wir … und gleichzeitig …?“</b>', 'Danach drei Punkte pro Person: Was kostet uns am meisten Kraft?'], None, 'Zeit: 30 Minuten in Gruppen'),
