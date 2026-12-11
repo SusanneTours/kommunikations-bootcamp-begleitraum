@@ -538,8 +538,8 @@ details.more .b{padding:0 20px 16px}
   <div class="sub show" id="sub-t1">
   <table class="agenda">
     <tr><td>10:00</td><td><b>Ankommen im Gespräch</b><small>Vorstellung mit Karten an der Pinnwand</small></td></tr>
-    <tr><td>10:20</td><td><b>Wo steht dein Team?</b><small>Die Führungstreppe</small></td></tr>
-    <tr><td>10:35</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
+    <tr><td>10:20</td><td><b>Wo steht dein Team?</b><small>Die Führungstreppe und was im Weg steht</small></td></tr>
+    <tr><td>10:40</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
     <tr class="pause"><td>11:15</td><td>Kaffeepause bis 11:30 Uhr</td></tr>
     <tr><td>11:30</td><td><b>Prioritäten klären</b><small>Unsere heimlichen Regeln und das Gespräch über Prioritäten</small></td></tr>
     <tr class="pause"><td>12:30</td><td>Mittagspause bis 13:30 Uhr</td></tr>
@@ -575,7 +575,7 @@ details.more .b{padding:0 20px 16px}
 <!-- 1 SPANNUNGSFELDER -->
 <section class="page" id="p-spannungsfelder">
   <div class="hero" style="background-image:url('bilder/perspektive.jpg');--img:url('bilder/perspektive.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 1</span><h2>Unsere Spannungsfelder</h2><p>Was Kommunikation schwer macht, ist selten eine Person. Meist ist es ein Zielkonflikt, in dem alle stecken.</p></div></div>
-  <div class="subnav" id="spnav"><button data-sub="gespraeche" class="on">Ankommen</button><button data-sub="treppe">Wo steht dein Team?</button><button data-sub="fragen">Aus Karten werden Fragen</button></div>
+  <div class="subnav" id="spnav"><button data-sub="gespraeche" class="on">Ankommen</button><button data-sub="treppe">Wo steht dein Team?</button><button data-sub="huerden">Was steht im Weg?</button><button data-sub="fragen">Aus Karten werden Fragen</button></div>
   <div class="sub show" id="sub-gespraeche">
   <div class="task"><span class="eyebrow">Übung</span><b>Ankommen</b><p style="margin:.4em 0 0">Schreib deine Antworten auf Moderationskarten, eine Antwort pro Karte. Dann kommst du nach vorn, hängst deine Karten an die Pinnwand und stellst dich dabei vor.</p></div>
   <div class="steps5">
@@ -585,16 +585,25 @@ details.more .b{padding:0 20px 16px}
   </div>
   </div>
   <div class="sub" id="sub-treppe">
-  <div class="task"><span class="eyebrow">Übung</span><b>Wo steht dein Team?</b><p style="margin:.4em 0 0">Ohne Klarheit über Zuständigkeiten und Abläufe wird jede Kommunikation schwer. Schau mit der Treppe auf dein eigenes Team.</p></div>
+  <div class="task"><span class="eyebrow">Übung · 5 Minuten</span><b>Wo steht dein Team?</b><p style="margin:.4em 0 0">Ohne Klarheit über Zuständigkeiten und Abläufe wird jede Kommunikation schwer. Die Treppe zeigt fünf Stufen, wie ein Team geführt werden kann. Keine Stufe ist falsch. Es geht darum, ehrlich hinzuschauen.</p></div>
   <div class="steps5">
-    <div><span>1</span><div><b>Lies die fünf Stufen.</b></div></div>
-    <div><span>2</span><div><b>Tippe an: Wo steht dein Team heute? Wo soll es in einem Jahr stehen?</b><q>Deine Auswahl ist anonym.</q></div></div>
-    <div><span>3</span><div><b>Wir schauen gemeinsam auf das Ergebnis der Gruppe.</b></div></div>
-    <div><span>4</span><div><b>Zu dritt: Was braucht es für mehr Klarheit und Struktur? Wo sind die Hürden?</b><q>Eine Hürde pro Karte. Die Karten kommen zu unseren Spannungsfeldern.</q></div></div>
+    <div><span>1</span><div><b>Lies die fünf Stufen in Ruhe durch.</b><q>Die Beispiele helfen dir, dein Team einzuordnen.</q></div></div>
+    <div><span>2</span><div><b>Tippe an: Hier steht mein Team heute.</b><q>Nimm die Stufe, die deinen Alltag am besten beschreibt, nicht die, die du dir wünschst.</q></div></div>
+    <div><span>3</span><div><b>Tippe an: Hier wollen wir in einem Jahr stehen.</b><q>Was ist realistisch und passt zu deinem Team?</q></div></div>
+    <div><span>4</span><div><b>Danach schauen wir uns gemeinsam das Ergebnis der Gruppe an.</b><q>Deine Auswahl ist anonym. Du kannst sie ändern, indem du eine andere Stufe antippst, oder zurücknehmen, indem du sie noch einmal antippst.</q></div></div>
   </div>
   <div class="treppe" id="treppe"></div>
   <div class="card"><h3>Das Ergebnis der Gruppe</h3><p class="hint" id="tStand" style="margin:0 0 12px">Wird geladen …</p><div id="tErgebnis"></div><button class="btn ghost small" type="button" id="tLaden">Aktualisieren</button></div>
   <div class="card dk"><h3>Warum bleiben wir oft auf Stufe 2 und 3?</h3><p style="margin:0;color:#EDE5FA">Dort fühlt sich Führung gut an. Du wirst gebraucht, weißt, was zu tun ist, und bist sichtbar produktiv. Der Schritt nach oben heißt: das Wie abgeben und über Ziele führen. Das fühlt sich zuerst nach weniger Kontrolle an.</p></div>
+  <p class="hint">Stufenmodell nach feinherb, für die Verwaltung angepasst.</p>
+  </div>
+  <div class="sub" id="sub-huerden">
+  <div class="task"><span class="eyebrow">Übung · 15 Minuten</span><b>Was steht im Weg?</b><p style="margin:.4em 0 0">Du weißt jetzt, wo dein Team steht und wo es hin soll. Jetzt geht es um die Frage: <b>Was braucht dein Team, um eine Stufe höher zu kommen?</b></p></div>
+  <div class="steps5">
+    <div><span>1</span><div><b>Allein · 3 Minuten</b><q>Denk an Zuständigkeiten, Vertretungen, Abläufe und Absprachen. Was fehlt? Was bremst?</q></div></div>
+    <div><span>2</span><div><b>Zu dritt · 10 Minuten</b><q>Erzählt euch reihum: Wo steht mein Team, wo soll es hin, was steht im Weg? Schreibt eure Hürden auf, eine Hürde pro Karte, in Stichworten.</q></div></div>
+    <div><span>3</span><div><b>Alle · 2 Minuten</b><q>Hängt eure Karten zu den anderen an die Pinnwand. Damit arbeiten wir bei den Spannungsfeldern weiter.</q></div></div>
+  </div>
   <details class="more"><summary>Beispiele für Hürden, falls euch nichts einfällt</summary><div class="b"><ul class="clean">
     <li><b>Alle müssen alles können.</b> Jede Person springt überall ein. Am Ende weiß keiner genau, wer wofür zuständig ist. Das führt zu Unklarheit und Konflikten.</li>
     <li>Zuständigkeiten hängen an einzelnen Personen. Fällt jemand aus, steht der Bereich.</li>
@@ -602,7 +611,6 @@ details.more .b{padding:0 20px 16px}
     <li>Aufgaben werden immer wieder neu verteilt, je nachdem, wer gerade Zeit hat.</li>
     <li>Was im Team besprochen wurde, ist nicht festgehalten.</li>
   </ul></div></details>
-  <p class="hint">Stufenmodell nach feinherb, für die Verwaltung angepasst.</p>
   </div>
   <div class="sub" id="sub-fragen">
   <div class="task"><span class="eyebrow">Übung</span><b>Aus Karten werden Fragen</b><p style="margin:.4em 0 0">Sortiert die Karten. Formuliert für jede Gruppe von Karten die Spannung dahinter als Frage: <b>„Wie können wir … und gleichzeitig …?“</b></p></div>
@@ -1105,7 +1113,7 @@ details.more .b{padding:0 20px 16px}
 const ERGEBNISSE = [
   // { titel: "Unsere Stressampel", bild: "fotos/stress.jpg", orte: ["stress"] },
 ];
-const FOLIEN = 76; // Anzahl der Folienbilder in folien/
+const FOLIEN = 77; // Anzahl der Folienbilder in folien/
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
 const KEY = 'kommunikations-bootcamp-begleitraum-v1';
