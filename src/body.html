@@ -99,7 +99,8 @@
   <div class="sub show" id="sub-t1">
   <table class="agenda">
     <tr><td>10:00</td><td><b>Ankommen im Gespräch</b><small>Drei kurze Gespräche, drei Fragen</small></td></tr>
-    <tr><td>10:20</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
+    <tr><td>10:20</td><td><b>Wo steht dein Team?</b><small>Die Führungstreppe</small></td></tr>
+    <tr><td>10:35</td><td><b>Unsere Spannungsfelder</b><small>Was macht Kommunikation gerade schwer?</small></td></tr>
     <tr class="pause"><td>11:15</td><td>Kaffeepause bis 11:30 Uhr</td></tr>
     <tr><td>11:30</td><td><b>Prioritäten klären</b><small>Unsere heimlichen Regeln und das Gespräch über Prioritäten</small></td></tr>
     <tr class="pause"><td>12:30</td><td>Mittagspause bis 13:30 Uhr</td></tr>
@@ -135,15 +136,40 @@
 <!-- 1 SPANNUNGSFELDER -->
 <section class="page" id="p-spannungsfelder">
   <div class="hero" style="background-image:url('bilder/perspektive.jpg');--img:url('bilder/perspektive.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 1</span><h2>Unsere Spannungsfelder</h2><p>Was Kommunikation schwer macht, ist selten eine Person. Meist ist es ein Zielkonflikt, in dem alle stecken.</p></div></div>
+  <div class="subnav" id="spnav"><button data-sub="gespraeche" class="on">Drei Gespräche</button><button data-sub="treppe">Wo steht dein Team?</button><button data-sub="fragen">Aus Karten werden Fragen</button></div>
+  <div class="sub show" id="sub-gespraeche">
   <div class="task"><span class="eyebrow">Übung</span><b>Drei Gespräche</b><p style="margin:.4em 0 0">Drei Runden mit wechselnden Partnern, je 4 Minuten. Schreib die Antworten aus Runde 3 auf Karten, eine pro Karte.</p></div>
   <div class="steps5">
     <div><span>1</span><div><b>Wer bist du, wofür bist du zuständig?</b></div></div>
     <div><span>2</span><div><b>Wann klappt Kommunikation in deinem Bereich richtig gut?</b></div></div>
     <div><span>3</span><div><b>Was macht sie gerade schwer?</b></div></div>
   </div>
+  </div>
+  <div class="sub" id="sub-treppe">
+  <div class="task"><span class="eyebrow">Übung</span><b>Wo steht dein Team?</b><p style="margin:.4em 0 0">Ohne Klarheit über Zuständigkeiten und Abläufe wird jede Kommunikation schwer. Schau mit der Treppe auf dein eigenes Team.</p></div>
+  <div class="steps5">
+    <div><span>1</span><div><b>Lies die fünf Stufen.</b></div></div>
+    <div><span>2</span><div><b>Tippe an: Wo steht dein Team heute? Wo soll es in einem Jahr stehen?</b><q>Deine Auswahl ist anonym.</q></div></div>
+    <div><span>3</span><div><b>Wir schauen gemeinsam auf das Ergebnis der Gruppe.</b></div></div>
+    <div><span>4</span><div><b>Zu dritt: Was braucht es für mehr Klarheit und Struktur? Wo sind die Hürden?</b><q>Eine Hürde pro Karte. Die Karten kommen zu unseren Spannungsfeldern.</q></div></div>
+  </div>
+  <div class="treppe" id="treppe"></div>
+  <div class="card"><h3>Das Ergebnis der Gruppe</h3><p class="hint" id="tStand" style="margin:0 0 12px">Wird geladen …</p><div id="tErgebnis"></div><button class="btn ghost small" type="button" id="tLaden">Aktualisieren</button></div>
+  <div class="card dk"><h3>Warum bleiben wir oft auf Stufe 2 und 3?</h3><p style="margin:0;color:#EDE5FA">Dort fühlt sich Führung gut an. Du wirst gebraucht, weißt, was zu tun ist, und bist sichtbar produktiv. Der Schritt nach oben heißt: das Wie abgeben und über Ziele führen. Das fühlt sich zuerst nach weniger Kontrolle an.</p></div>
+  <details class="more"><summary>Beispiele für Hürden, falls euch nichts einfällt</summary><div class="b"><ul class="clean">
+    <li><b>Alle müssen alles können.</b> Jede Person springt überall ein. Am Ende weiß keiner genau, wer wofür zuständig ist. Das führt zu Unklarheit und Konflikten.</li>
+    <li>Zuständigkeiten hängen an einzelnen Personen. Fällt jemand aus, steht der Bereich.</li>
+    <li>Vertretungen sind nicht geregelt.</li>
+    <li>Aufgaben werden immer wieder neu verteilt, je nachdem, wer gerade Zeit hat.</li>
+    <li>Was im Team besprochen wurde, ist nicht festgehalten.</li>
+  </ul></div></details>
+  <p class="hint">Stufenmodell nach feinherb, für die Verwaltung angepasst.</p>
+  </div>
+  <div class="sub" id="sub-fragen">
   <div class="task"><span class="eyebrow">Übung</span><b>Aus Karten werden Fragen</b><p style="margin:.4em 0 0">Sortiert die Karten. Formuliert für jede Gruppe von Karten die Spannung dahinter als Frage: <b>„Wie können wir … und gleichzeitig …?“</b></p></div>
   <div class="card"><h3>So kann das klingen</h3><ul class="clean"><li>Wie können wir für alle ansprechbar sein und gleichzeitig in Ruhe arbeiten?</li><li>Wie beziehen wir alle ein und entscheiden trotzdem schnell?</li><li>Wie gehen wir auf Befindlichkeiten ein und bleiben trotzdem klar?</li><li>Wie halten wir alle Standorte auf dem gleichen Stand, ohne alle mit Mails zu fluten?</li></ul></div>
   <div class="card dk"><h3>Warum als Frage?</h3><p style="margin:0;color:#EDE5FA">Beide Seiten sind richtig. Wer nur eine Seite stärkt, bekommt auf der anderen ein Problem. Es geht nicht um entweder oder, sondern darum, beides gut auszubalancieren.</p></div>
+  </div>
   <div class="unsere-fotos" data-ort="spannungsfelder"></div>
 </section>
 
@@ -560,6 +586,7 @@
     <li>Delegation Poker: Jurgen Appelo, Management 3.0. Lean Coffee: Jim Benson und Jeremy Lightsmith.</li>
     <li>Konsent: Soziokratie. Einzelentscheid mit Rat: Advice Process, beschrieben von Frederic Laloux. Widerstand messen: Systemisches Konsensieren nach Erich Visotschnig und Siegfried Schrotta.</li>
     <li>Als wer spreche ich? Personale Dimensionen nach Nowak (2015). Die Frage nach den heimlichen Prioritätsregeln geht auf einen Impuls von Dr. Anna Mucha zurück.</li>
+    <li>Führungstreppe: Stufenmodell nach feinherb (Sascha), für die Verwaltung angepasst.</li>
     <li>BLUF: Bottom Line Up Front.</li>
     <li>Hack News: Quellen direkt bei jeder Meldung unter <a href="#hacknews">Hack News</a>.</li>
   </ul></div>
@@ -610,12 +637,13 @@
     <p>Im Begleitraum kannst du Inhalte eintragen, zum Beispiel deine Antworten im Antreibertest, deine Sortierung im Posteingang und deinen Plan.</p>
     <ul class="clean">
       <li>Diese Eingaben werden <b>ausschließlich im lokalen Speicher deines Browsers</b> (localStorage) auf deinem eigenen Gerät gespeichert.</li>
-      <li>Sie werden <b>nicht an einen Server übertragen</b>. Es gibt keine Datenbank. Ich und die Haufe Akademie haben keinen Zugriff darauf.</li>
+      <li>Sie werden <b>nicht an einen Server übertragen</b>. Ich und die Haufe Akademie haben keinen Zugriff darauf. Einzige Ausnahme ist die Abstimmung zur Führungstreppe (siehe unten).</li>
       <li>Auch das PDF deines Plans und die Funktion „Kopieren“ arbeiten nur lokal in deinem Browser.</li>
       <li>Die Speicherung dient allein dazu, dass du an deinen Eingaben weiterarbeiten kannst. Sie ist für diese von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligung ist dafür nicht nötig.</li>
       <li><b>Löschen:</b> Im Antreibertest und im Posteingang gibt es einen Knopf zum Löschen. Alle Eingaben löschst du, indem du in deinem Browser die Website-Daten für diese Seite löschst. Im privaten Modus deines Browsers wird nichts dauerhaft gespeichert.</li>
     </ul>
-    <p>Bitte trag keine sensiblen Daten über andere Personen ein. Kürzel oder Rollen reichen.</p></div>
+    <p>Bitte trag keine sensiblen Daten über andere Personen ein. Kürzel oder Rollen reichen.</p>
+    <p><b>Abstimmung zur Führungstreppe:</b> Wenn du hier eine Stufe antippst, wird deine Auswahl (zwei Zahlen von 1 bis 5) zusammen mit einer zufälligen Gerätekennung an Netlify übertragen und dort in einem Speicher in Frankfurt (EU) abgelegt. Name, E-Mail oder andere Angaben zu deiner Person werden nicht erfasst. Die Kennung dient nur dazu, dass du deine Auswahl ändern kannst, ohne doppelt gezählt zu werden. Alle sehen nur die Summe der Gruppe. Ich lösche die Abstimmung nach dem Seminar. Rechtsgrundlage ist mein berechtigtes Interesse an einer anonymen Gruppenabfrage im Seminar (Art. 6 Abs. 1 lit. f DSGVO).</p></div>
   <div class="card"><h3>4. Keine Cookies, kein Tracking, keine externen Dienste</h3>
     <p>Der Begleitraum setzt keine Cookies und nutzt keine Analyse- oder Trackingwerkzeuge. Schriften, Bilder und Folien werden direkt von Netlify geladen, nicht von Drittanbietern wie Google. Ein Cookie-Banner ist deshalb nicht erforderlich.</p>
     <p>Links zu anderen Websites öffnen sich erst, wenn du sie anklickst. Dort gelten die Datenschutzhinweise der jeweiligen Anbieter.</p></div>

@@ -242,3 +242,40 @@ let tx=null;v.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:
 })();
 
 route();
+
+/* ---------- Führungstreppe: anonyme Abstimmung ---------- */
+(function(){
+  const STUFEN = [
+    ['Ich arbeite mit', 'Ich arbeite fachlich voll mit und kümmere mich nebenbei um Organisatorisches. Oft bin ich die erfahrenste Fachkraft im Team.'],
+    ['Alle fragen mich', 'Ich bin für alles die Anlaufstelle. Ohne mich läuft wenig, ich entscheide viel selbst und bin zeitlich am Limit.'],
+    ['Ich regle die Abläufe', 'Zuständigkeiten, Vertretungen und Abläufe sind geklärt. Ich steuere das Tagesgeschäft und lege fest, was wie gemacht wird.'],
+    ['Wir arbeiten nach Zielen', 'Das Team erledigt das Tagesgeschäft selbstständig, auch das Wie. Ich vereinbare Ziele und entwickle den Bereich weiter.'],
+    ['Wir wissen, wofür', 'Das Team organisiert sich weitgehend selbst. Ich sorge für Sinn, Zusammenhalt und den Blick aufs Ganze.']
+  ];
+  const box = $('#treppe'); if (!box) return;
+  S.treppe = S.treppe || {};
+  if (!S.treppe.id) { S.treppe.id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join(''); save(); }
+  function draw(){
+    box.innerHTML = [4,3,2,1,0].map(i => `<div class="st"><span class="nr">${i+1}</span><div><b>${esc(STUFEN[i][0])}</b><p>${esc(STUFEN[i][1])}</p>
+      <div class="wahl"><button type="button" data-t="heute" data-s="${i+1}" class="${S.treppe.heute===i+1?'on':''}">Hier steht mein Team heute</button><button type="button" class="z ${S.treppe.ziel===i+1?'on':''}" data-t="ziel" data-s="${i+1}">Hier wollen wir in einem Jahr stehen</button></div></div></div>`).join('');
+  }
+  function show(d){
+    const max = Math.max(1, ...d.heute, ...d.ziel);
+    $('#tStand').textContent = d.stimmen ? `${d.stimmen} ${d.stimmen===1?'Person hat':'Personen haben'} heute abgestimmt.` : 'Heute hat noch niemand abgestimmt.';
+    $('#tErgebnis').innerHTML = `<div class="tleg"><span><i></i>Heute</span><span><i class="z"></i>In einem Jahr</span></div><div class="terg">` + [4,3,2,1,0].map(i => `<div class="r"><span>${i+1} · ${esc(STUFEN[i][0])}</span><div class="bars"><div class="bl"><div class="bar"><i style="width:${d.heute[i]/max*100}%"></i></div><em>${d.heute[i]}</em></div><div class="bl"><div class="bar z"><i style="width:${d.ziel[i]/max*100}%"></i></div><em>${d.ziel[i]}</em></div></div></div>`).join('') + '</div>';
+  }
+  async function load(){
+    try { const r = await fetch('/api/treppe', {cache:'no-store'}); if (r.ok) show(await r.json()); else $('#tStand').textContent = 'Ergebnis gerade nicht erreichbar.'; }
+    catch(e){ $('#tStand').textContent = 'Ergebnis gerade nicht erreichbar.'; }
+  }
+  async function send(){
+    try { const r = await fetch('/api/treppe', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({id:S.treppe.id, heute:S.treppe.heute||null, ziel:S.treppe.ziel||null})});
+      if (r.ok) { show(await r.json()); toast('Gespeichert'); } else toast('Hat nicht geklappt. Bitte noch einmal.'); }
+    catch(e){ toast('Keine Verbindung. Bitte noch einmal.'); }
+  }
+  box.addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return;
+    const t = b.dataset.t, v = +b.dataset.s; S.treppe[t] = S.treppe[t] === v ? null : v; save(); draw(); send(); });
+  $('#tLaden').addEventListener('click', load);
+  draw(); load();
+  setInterval(() => { if ($('#sub-treppe').classList.contains('show') && $('#p-spannungsfelder').classList.contains('show') && !document.hidden) load(); }, 8000);
+})();

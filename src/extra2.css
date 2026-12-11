@@ -105,3 +105,25 @@
 .hack{border-left:6px solid var(--violet)}
 .ebenen{display:flex;justify-content:center;margin:0 0 16px}
 .ebenen svg{width:100%;max-width:300px;height:auto}
+/* Führungstreppe */
+.treppe{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.treppe .st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+.treppe .st:nth-child(1){margin-left:32%}.treppe .st:nth-child(2){margin-left:24%}.treppe .st:nth-child(3){margin-left:16%}.treppe .st:nth-child(4){margin-left:8%}
+.treppe .nr{flex:none;width:40px;height:40px;border-radius:10px;background:var(--violet);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.treppe .st b{display:block;font-size:17px}.treppe .st p{margin:2px 0 10px;color:var(--ink-soft);font-size:15px}
+.treppe .wahl{display:flex;gap:8px;flex-wrap:wrap}
+.treppe .wahl button{border:1.5px solid var(--violet);background:#fff;color:var(--violet);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.treppe .wahl button.on{background:var(--violet);color:#fff}
+.treppe .wahl button.z.on{background:var(--dark);border-color:var(--dark)}
+@media(max-width:640px){.treppe .st:nth-child(n){margin-left:0}}
+.terg{display:grid;gap:10px;margin:0 0 14px}
+.terg .r{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.terg .r>span{font-weight:700;font-size:14px}
+.terg .bars{display:grid;gap:4px}
+.terg .bar{height:20px;border-radius:6px;background:var(--lav);position:relative;overflow:hidden}
+.terg .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--violet);border-radius:6px}
+.terg .bar.z i{background:var(--dark)}
+.terg .bl{display:flex;gap:8px;align-items:center}.terg .bl .bar{flex:1}.terg .bl em{font-style:normal;font-size:14px;font-weight:700;width:22px;text-align:right}
+.tleg{display:flex;gap:16px;font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+.tleg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--violet);margin-right:6px;vertical-align:-1px}.tleg i.z{background:var(--dark)}
+@media(max-width:640px){.terg .r{grid-template-columns:1fr}}

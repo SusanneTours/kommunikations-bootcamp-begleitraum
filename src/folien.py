@@ -120,7 +120,17 @@ def end():
     <div style="font-size:104px">Danke!</div><div style="font-size:34px;margin-top:18px">Kommt gut durch die Feiertage.</div>
     <div style="font-size:24px;margin-top:40px;opacity:.9">Susanne Tours · susannetours.com</div></div>''', white_icon=True, foot=False)
 
-T1 = [('10:00','Ankommen im Gespräch'),('10:20','Unsere Spannungsfelder'),('11:30','Prioritäten klären'),('13:30','Die Prioritäten-Ansage'),('14:30','Mails, die ankommen'),('15:15','Deine Antreiber'),('16:00','Grenzen setzen'),('17:00','Regeln für Erreichbarkeit'),('17:20','Tagesabschluss'),('17:45','Ende')]
+TREPPE = [('Ich arbeite mit', 'Fachlich voll dabei, Organisatorisches nebenbei'), ('Alle fragen mich', 'Anlaufstelle für alles, zeitlich am Limit'), ('Ich regle die Abläufe', 'Zuständigkeiten, Vertretungen und Abläufe sind klar'), ('Wir arbeiten nach Zielen', 'Das Team regelt das Wie selbst'), ('Wir wissen, wofür', 'Sinn, Zusammenhalt, der Blick aufs Ganze')]
+def treppe():
+    cols = ''
+    for i, (h, x) in enumerate(TREPPE):
+        hgt = 300 + i * 95
+        bg = [LAV, '#E2CCFF', '#BA81FF', '#9746FA', VI][i]
+        fg = DK if i < 2 else '#fff'
+        cols += f'<div style="flex:1;height:{hgt}px;background:{bg};color:{fg};border-radius:12px 12px 0 0;padding:26px 24px"><div style="font-size:54px;font-weight:700;line-height:1">{i+1}</div><div style="font-size:27px;font-weight:700;margin:14px 0 10px;line-height:1.15">{e(h)}</div><div style="font-size:21px;line-height:1.35">{e(x)}</div></div>'
+    return page(f'<h1 class="t">Wo steht dein Team?</h1><div style="position:absolute;left:30px;right:30px;bottom:60px;display:flex;gap:14px;align-items:flex-end">{cols}</div><div style="position:absolute;right:32px;bottom:18px;font-size:14px;color:#5B4F72">nach feinherb</div>')
+
+T1 = [('10:00','Ankommen im Gespräch'),('10:20','Wo steht dein Team?'),('10:35','Unsere Spannungsfelder'),('11:30','Prioritäten klären'),('13:30','Die Prioritäten-Ansage'),('14:30','Mails, die ankommen'),('15:15','Deine Antreiber'),('16:00','Grenzen setzen'),('17:00','Regeln für Erreichbarkeit'),('17:20','Tagesabschluss'),('17:45','Ende')]
 T2 = [('09:00','Rückblick'),('09:20','Meetings, die tragen'),('10:30','Gemeinsam entscheiden'),('11:20','Wer entscheidet was?'),('11:45','Fragen, die weiterbringen'),('13:30','Feedback und Überzeugen'),('14:20','Befindlichkeiten und Gefühle'),('15:15','Troika-Beratung'),('15:45','Mein Plan'),('16:00','Ende')]
 LAV, DK, VI, RED = '#F3E7FF', '#190333', '#6F01F5', '#CB0101'
 
@@ -129,7 +139,9 @@ SLIDES = [
  agenda('Tag 1', 'perspektive.jpg', T1, 'Kaffee 11:15 und 15:45 Uhr · Mittag 12:30 bis 13:30 Uhr'),
  chapter(1, 'Unsere Spannungsfelder'),
  task('Drei Gespräche', 'erwartungen.jpg', ['Drei Runden, jedes Mal mit einer anderen Person, je 4 Minuten:', '1. Wer bist du, wofür bist du zuständig?<br>2. Wann klappt Kommunikation in deinem Bereich richtig gut?<br>3. Was macht sie gerade schwer?', '<b>Schreib deine Antworten auf Frage 3 auf Karten. Eine pro Karte.</b>']),
- task('Aus Karten werden Fragen', 'fragen.jpg', ['Sortiert die Karten an der Pinnwand.', 'Formuliert für jede Gruppe die Spannung dahinter:', '<b>„Wie können wir … und gleichzeitig …?“</b>', 'Danach drei Punkte pro Person: Was kostet uns am meisten Kraft?'], None, 'Zeit: 30 Minuten in Gruppen'),
+ treppe(),
+ task('Hier steht mein Team', 'korridor.jpg', ['Tippe an:<br><b>Wo steht dein Team heute?<br>Wo soll es in einem Jahr stehen?</b>', 'Zu dritt:<br>Was braucht es für mehr Klarheit und Struktur?<br><b>Wo sind die Hürden?</b>', 'Eine Hürde pro Karte.'], 'spannungsfelder?sub=treppe', 'Zeit: 15 Minuten'),
+ task('Aus Karten werden Fragen', 'fragen.jpg', ['Sortiert alle Karten an der Pinnwand.', 'Formuliert für jede Gruppe die Spannung dahinter:', '<b>„Wie können wir … und gleichzeitig …?“</b>', 'Danach drei Punkte pro Person: Was kostet uns am meisten Kraft?'], None, 'Zeit: 30 Minuten in Gruppen'),
  pause('Kaffeepause', '11:15 bis 11:30 Uhr', 'saetze.jpg'),
  chapter(2, 'Prioritäten klären'),
  task('Unsere heimlichen Regeln', 'druck.jpg', ['Nach welchen Regeln priorisiert ihr eigentlich jetzt schon?'], 'prioritaeten', 'Zeit: 25 Minuten', phases=[('Allein · 3 Minuten', 'Eine Regel pro Karte:<br>„Bei uns kommt zuerst dran, was&nbsp;…“'), ('In der Gruppe · 12 Minuten', 'Sortiert und benennt eure Regeln. Für die drei stärksten: Wem nützt sie? Wem schadet sie? Wessen Anliegen gehen unter?'), ('Alle · 10 Minuten', 'Jede Gruppe stellt eine Regel vor: behalten, ändern oder abschaffen?')]),
