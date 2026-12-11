@@ -10,12 +10,14 @@ async function counts(s, day) {
   const { blobs } = await s.list({ prefix: day + "/" });
   const heute = [0, 0, 0, 0, 0], ziel = [0, 0, 0, 0, 0];
   const all = await Promise.all(blobs.map(b => s.get(b.key, { type: "json" })));
+  let stimmen = 0;
   for (const v of all) {
-    if (!v) continue;
+    if (!v || (!v.heute && !v.ziel)) continue;
+    stimmen++;
     if (v.heute >= 1 && v.heute <= 5) heute[v.heute - 1]++;
     if (v.ziel >= 1 && v.ziel <= 5) ziel[v.ziel - 1]++;
   }
-  return { tag: day, stimmen: blobs.length, heute, ziel };
+  return { tag: day, stimmen, heute, ziel };
 }
 
 export default async (req) => {
