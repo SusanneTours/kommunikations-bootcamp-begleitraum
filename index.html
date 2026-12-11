@@ -1348,17 +1348,17 @@ route();
 /* ---------- Führungstreppe: anonyme Abstimmung ---------- */
 (function(){
   const STUFEN = [
-    ['Ich arbeite mit', 'Ich arbeite fachlich voll mit und kümmere mich nebenbei um Organisatorisches. Oft bin ich die erfahrenste Fachkraft im Team.'],
-    ['Alle fragen mich', 'Ich bin für alles die Anlaufstelle. Ohne mich läuft wenig, ich entscheide viel selbst und bin zeitlich am Limit.'],
-    ['Ich regle die Abläufe', 'Zuständigkeiten, Vertretungen und Abläufe sind geklärt. Ich steuere das Tagesgeschäft und lege fest, was wie gemacht wird.'],
-    ['Wir arbeiten nach Zielen', 'Das Team erledigt das Tagesgeschäft selbstständig, auch das Wie. Ich vereinbare Ziele und entwickle den Bereich weiter.'],
-    ['Wir wissen, wofür', 'Das Team organisiert sich weitgehend selbst. Ich sorge für Sinn, Zusammenhalt und den Blick aufs Ganze.']
+    ['Ich arbeite mit', 'Ich arbeite fachlich voll mit. Führung läuft nebenbei. Oft bin ich die beste Fachkraft im Team.', 'Ich bearbeite selbst Vorgänge wie alle anderen.'],
+    ['Alle fragen mich', 'Ich bin für alles die Anlaufstelle. Ohne mich läuft wenig. Ich entscheide fast alles selbst und bin am Limit.', 'Jede Rückfrage landet auf meinem Tisch.'],
+    ['Ich regle die Abläufe', 'Zuständigkeiten, Vertretungen und Abläufe sind geklärt. Ich lege fest, was getan wird und wie.', 'Es gibt einen Vertretungsplan und klare Wege für jeden Vorgang.'],
+    ['Wir arbeiten nach Zielen', 'Ich sage, was erreicht werden soll. Wie, entscheidet das Team selbst. Ich habe Zeit, den Bereich weiterzuentwickeln.', '„Anträge sind in zwei Wochen bearbeitet.“ Wie, regelt das Team.'],
+    ['Wir wissen, wofür', 'Das Team organisiert sich weitgehend selbst. Ich sorge für Sinn, Zusammenhalt und den Blick aufs Ganze.', 'Das Team weiß, wofür es da ist, und verteilt Aufgaben selbst.']
   ];
   const box = $('#treppe'); if (!box) return;
   S.treppe = S.treppe || {};
   if (!S.treppe.id) { S.treppe.id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join(''); save(); }
   function draw(){
-    box.innerHTML = [4,3,2,1,0].map(i => `<div class="st"><span class="nr">${i+1}</span><div><b>${esc(STUFEN[i][0])}</b><p>${esc(STUFEN[i][1])}</p>
+    box.innerHTML = [4,3,2,1,0].map(i => `<div class="st"><span class="nr">${i+1}</span><div><b>${esc(STUFEN[i][0])}</b><p>${esc(STUFEN[i][1])}<br><i>z. B. ${esc(STUFEN[i][2])}</i></p>
       <div class="wahl"><button type="button" data-t="heute" data-s="${i+1}" class="${S.treppe.heute===i+1?'on':''}">Hier steht mein Team heute</button><button type="button" class="z ${S.treppe.ziel===i+1?'on':''}" data-t="ziel" data-s="${i+1}">Hier wollen wir in einem Jahr stehen</button></div></div></div>`).join('');
   }
   function show(d){

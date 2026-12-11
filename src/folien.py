@@ -120,14 +120,20 @@ def end():
     <div style="font-size:104px">Danke!</div><div style="font-size:34px;margin-top:18px">Kommt gut durch die Feiertage.</div>
     <div style="font-size:24px;margin-top:40px;opacity:.9">Susanne Tours · susannetours.com</div></div>''', white_icon=True, foot=False)
 
-TREPPE = [('Ich arbeite mit', 'Fachlich voll dabei, Organisatorisches nebenbei'), ('Alle fragen mich', 'Anlaufstelle für alles, zeitlich am Limit'), ('Ich regle die Abläufe', 'Zuständigkeiten, Vertretungen und Abläufe sind klar'), ('Wir arbeiten nach Zielen', 'Das Team regelt das Wie selbst'), ('Wir wissen, wofür', 'Sinn, Zusammenhalt, der Blick aufs Ganze')]
+TREPPE = [
+ ('Ich arbeite mit', 'Ich arbeite fachlich voll mit. Führung läuft nebenbei. Oft bin ich die beste Fachkraft im Team.', 'Ich bearbeite selbst Vorgänge wie alle anderen.'),
+ ('Alle fragen mich', 'Ich bin für alles die Anlaufstelle. Ohne mich läuft wenig. Ich entscheide fast alles selbst und bin am Limit.', 'Jede Rückfrage landet auf meinem Tisch.'),
+ ('Ich regle die Abläufe', 'Zuständigkeiten, Vertretungen und Abläufe sind geklärt. Ich lege fest, was getan wird und wie.', 'Es gibt einen Vertretungsplan und klare Wege für jeden Vorgang.'),
+ ('Wir arbeiten nach Zielen', 'Ich sage, was erreicht werden soll. Wie, entscheidet das Team selbst. Ich habe Zeit, den Bereich weiterzuentwickeln.', '„Anträge sind in zwei Wochen bearbeitet.“ Wie, regelt das Team.'),
+ ('Wir wissen, wofür', 'Das Team organisiert sich weitgehend selbst. Ich sorge für Sinn, Zusammenhalt und den Blick aufs Ganze.', 'Das Team weiß, wofür es da ist, und verteilt Aufgaben selbst.'),
+]
 def treppe():
     cols = ''
-    for i, (h, x) in enumerate(TREPPE):
-        hgt = 300 + i * 95
+    for i, (h, x, bsp) in enumerate(TREPPE):
+        hgt = 470 + i * 60
         bg = [LAV, '#E2CCFF', '#BA81FF', '#9746FA', VI][i]
         fg = DK if i < 2 else '#fff'
-        cols += f'<div style="flex:1;height:{hgt}px;background:{bg};color:{fg};border-radius:12px 12px 0 0;padding:26px 24px"><div style="font-size:54px;font-weight:700;line-height:1">{i+1}</div><div style="font-size:27px;font-weight:700;margin:14px 0 10px;line-height:1.15">{e(h)}</div><div style="font-size:21px;line-height:1.35">{e(x)}</div></div>'
+        cols += f'<div style="flex:1;height:{hgt}px;background:{bg};color:{fg};border-radius:12px 12px 0 0;padding:22px 22px"><div style="font-size:44px;font-weight:700;line-height:1">{i+1}</div><div style="font-size:25px;font-weight:700;margin:10px 0 10px;line-height:1.15">{e(h)}</div><div style="font-size:19px;line-height:1.35">{e(x)}</div><div style="font-size:17px;line-height:1.35;margin-top:12px;padding-top:10px;border-top:1px solid {"#19033333" if i < 2 else "#ffffff66"};font-style:italic">z. B. {e(bsp)}</div></div>'
     return page(f'<h1 class="t">Wo steht dein Team?</h1><div style="position:absolute;left:30px;right:30px;bottom:60px;display:flex;gap:14px;align-items:flex-end">{cols}</div><div style="position:absolute;right:32px;bottom:18px;font-size:14px;color:#5B4F72">nach feinherb</div>')
 
 T1 = [('10:00','Ankommen im Gespräch'),('10:20','Wo steht dein Team?'),('10:35','Unsere Spannungsfelder'),('11:30','Prioritäten klären'),('13:30','Die Prioritäten-Ansage'),('14:30','Mails, die ankommen'),('15:15','Deine Antreiber'),('16:00','Grenzen setzen'),('17:00','Regeln für Erreichbarkeit'),('17:20','Tagesabschluss'),('17:45','Ende')]
