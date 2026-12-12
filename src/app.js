@@ -43,7 +43,7 @@ document.addEventListener('click', e => { const z = e.target.closest('[data-zoom
 document.addEventListener('keydown', e => { if (e.key==='Escape') { $('#lightbox').classList.remove('on'); $('#dBig').classList.remove('on'); } });
 (function(){
   const fig = f => `<figure><img loading="lazy" src="${f.bild}" alt="${esc(f.titel)}" data-zoom="${f.bild}"><figcaption>${esc(f.titel)}</figcaption></figure>`;
-  $('#gallery').innerHTML = ERGEBNISSE.length ? `<div class="gallery">${ERGEBNISSE.map(fig).join('')}</div>` : `<div class="empty">Nach dem Training findest du hier die Fotos unserer Flipcharts und Pinnwände.</div>`;
+  $('#gallery').innerHTML = ERGEBNISSE.length ? `<div class="gallery">${ERGEBNISSE.map(fig).join('')}</div>` : `<div class="empty">Nach dem Training finden Sie hier die Fotos unserer Flipcharts und Pinnwände.</div>`;
   $$('.unsere-fotos[data-ort]').forEach(el => {
     const fs = ERGEBNISSE.filter(f => (f.orte||[]).includes(el.dataset.ort));
     if (fs.length) el.innerHTML = `<div class="fcbox"><span class="eyebrow">Unsere Ergebnisse</span><div class="gallery">${fs.map(fig).join('')}</div></div>`;
@@ -57,11 +57,11 @@ $$('[data-bind]').forEach(el => { el.value = F[el.dataset.bind] || ''; el.addEve
 /* ---------- Antreibertest (nach Kälin & Müri) ---------- */
 const ITEMS = ["Wenn ich eine Arbeit mache, dann mache ich sie gründlich.","Ich fühle mich verantwortlich, dass diejenigen, die mit mir zu tun haben, sich wohlfühlen.","Ich bin ständig auf Trab.","Wenn ich raste, roste ich.","Anderen gegenüber zeige ich meine Schwächen nicht gerne.","Häufig gebrauche ich den Satz: „Es ist schwierig, etwas so genau zu sagen.“","Ich sage oft mehr, als eigentlich nötig wäre.","Ich habe Mühe, Leute zu akzeptieren, die nicht genau sind.","Es fällt mir schwer, Gefühle zu zeigen.","„Nur nicht lockerlassen“, ist meine Devise.","Wenn ich eine Meinung äußere, begründe ich sie.","Wenn ich einen Wunsch habe, erfülle ich ihn mir schnell.","Ich liefere einen Bericht erst ab, wenn ich ihn mehrere Male überarbeitet habe.","Leute, die „herumtrödeln“, regen mich auf.","Es ist für mich wichtig, von anderen akzeptiert zu werden.","Ich habe eher eine harte Schale, aber einen weichen Kern.","Ich versuche oft herauszufinden, was andere von mir erwarten, um mich danach zu richten.","Leute, die unbekümmert in den Tag hineinleben, kann ich nur schwer verstehen.","Bei Diskussionen unterbreche ich die anderen oft.","Ich löse meine Probleme selbst.","Aufgaben erledige ich möglichst rasch.","Im Umgang mit anderen bin ich auf Distanz bedacht.","Ich sollte viele Aufgaben noch besser erledigen.","Ich kümmere mich persönlich auch um nebensächliche Dinge.","Erfolge fallen nicht vom Himmel, ich muss sie hart erarbeiten.","Für dumme Fehler habe ich wenig Verständnis.","Ich schätze es, wenn andere meine Fragen rasch und bündig beantworten.","Es ist mir wichtig, von anderen zu erfahren, ob ich meine Sache gut gemacht habe.","Wenn ich eine Aufgabe einmal begonnen habe, führe ich sie auch zu Ende.","Ich stelle meine Wünsche und Bedürfnisse zugunsten der Bedürfnisse anderer Personen zurück.","Ich bin anderen gegenüber oft hart, um von ihnen nicht verletzt zu werden.","Ich trommle oft ungeduldig mit den Fingern auf den Tisch (ich bin ungeduldig).","Beim Erklären von Sachverhalten verwende ich gerne die klare Aufzählung: Erstens …, zweitens …, drittens …","Ich glaube, dass die meisten Dinge nicht so einfach sind, wie viele meinen.","Es ist mir unangenehm, andere Leute zu kritisieren.","Bei Diskussionen nicke ich häufig mit dem Kopf.","Ich strenge mich an, um meine Ziele zu erreichen.","Mein Gesichtsausdruck ist eher ernst.","Ich bin nervös.","So schnell kann mich nichts erschüttern.","Meine Probleme gehen die anderen nichts an.","Ich sage oft: „Tempo, Tempo, das muss rascher gehen!“","Ich sage oft: „genau“, „exakt“, „logisch“, „klar“ u. Ä.","Ich sage oft: „Das verstehe ich nicht …“","Ich sage gerne: „Könnten Sie es nicht einmal versuchen?“, und sage nicht gerne: „Versuchen Sie es einmal.“","Ich bin diplomatisch.","Ich versuche, die an mich gestellten Erwartungen zu übertreffen.","Ich mache manchmal zwei Tätigkeiten gleichzeitig.","„Die Zähne zusammenbeißen“, heißt meine Devise.","Trotz enormer Anstrengungen will mir vieles einfach nicht gelingen."];
 const ANT = [
- {k:'perfekt', t:'Sei perfekt', q:[1,8,11,13,23,24,33,38,43,47], staerke:'Gründlich, zuverlässig, genau. Auf deine Arbeit ist Verlass.', falle:'Nichts ist gut genug. Du gibst ungern ab, überarbeitest endlos und wirst ungeduldig mit Fehlern anderer.', mail:'Lang, mit Anhängen, die Bitte steht ganz unten.', erl:'Gut genug ist gut genug. Fehler gehören dazu.'},
- {k:'schnell', t:'Beeil dich', q:[3,12,14,19,21,27,32,39,42,48], staerke:'Schnell, effizient, viel geschafft. Du kommst zur Sache.', falle:'Hektik, Unterbrechen, Flüchtigkeitsfehler. Du machst das Lauteste zuerst und hast keine Pausen.', mail:'Zwei Zeilen, kein Kontext, „asap“.', erl:'Ich darf mir Zeit nehmen. Manches darf länger dauern.'},
- {k:'anstrengen', t:'Streng dich an', q:[4,6,10,18,25,29,34,37,44,50], staerke:'Ausdauernd, beharrlich, gibst nicht auf.', falle:'Alles muss mühsam sein. Du suchst den schweren Weg und kommst schwer zum Ende.', mail:'„Ich habe wirklich alles versucht, aber …“', erl:'Ich darf es mir leicht machen. Fertig ist auch gut.'},
- {k:'recht', t:'Mach es allen recht', q:[2,7,15,17,28,30,35,36,45,46], staerke:'Verbindend, rücksichtsvoll, gut im Team.', falle:'Du sagst Ja, obwohl der Tisch voll ist. Kritik fällt dir schwer, eigene Bedürfnisse kommen zuletzt.', mail:'„Nur wenn es dir passt, kein Stress, sorry für die Störung …“', erl:'Ich darf Nein sagen und bleibe trotzdem okay.'},
- {k:'stark', t:'Sei stark', q:[5,9,16,20,22,26,31,40,41,49], staerke:'Belastbar, ruhig in der Krise, löst Probleme selbst.', falle:'Du fragst nicht um Hilfe, zeigst keine Gefühle und gehst über deine Grenzen.', mail:'Knapp, sachlich, keine Bitte um Hilfe, obwohl es brennt.', erl:'Ich darf um Hilfe bitten. Gefühle zeigen ist Stärke.'}
+ {k:'perfekt', t:'Sei perfekt', q:[1,8,11,13,23,24,33,38,43,47], staerke:'Gründlich, zuverlässig, genau. Auf Ihre Arbeit ist Verlass.', falle:'Nichts ist gut genug. Sie geben ungern ab, überarbeiten endlos und werden ungeduldig mit Fehlern anderer.', mail:'Lang, mit Anhängen, die Bitte steht ganz unten.', erl:'Gut genug ist gut genug. Fehler gehören dazu.'},
+ {k:'schnell', t:'Beeil dich', q:[3,12,14,19,21,27,32,39,42,48], staerke:'Schnell, effizient, viel geschafft. Sie kommen zur Sache.', falle:'Hektik, Unterbrechen, Flüchtigkeitsfehler. Sie machen das Lauteste zuerst und haben keine Pausen.', mail:'Zwei Zeilen, kein Kontext, „asap“.', erl:'Ich darf mir Zeit nehmen. Manches darf länger dauern.'},
+ {k:'anstrengen', t:'Streng dich an', q:[4,6,10,18,25,29,34,37,44,50], staerke:'Ausdauernd, beharrlich, Sie geben nicht auf.', falle:'Alles muss mühsam sein. Sie suchen den schweren Weg und kommen schwer zum Ende.', mail:'„Ich habe wirklich alles versucht, aber …“', erl:'Ich darf es mir leicht machen. Fertig ist auch gut.'},
+ {k:'recht', t:'Mach es allen recht', q:[2,7,15,17,28,30,35,36,45,46], staerke:'Verbindend, rücksichtsvoll, gut im Team.', falle:'Sie sagen Ja, obwohl der Tisch voll ist. Kritik fällt Ihnen schwer, eigene Bedürfnisse kommen zuletzt.', mail:'„Nur wenn es Ihnen passt, kein Stress, sorry für die Störung …“', erl:'Ich darf Nein sagen und bleibe trotzdem okay.'},
+ {k:'stark', t:'Sei stark', q:[5,9,16,20,22,26,31,40,41,49], staerke:'Belastbar, ruhig in der Krise, löst Probleme selbst.', falle:'Sie fragen nicht um Hilfe, zeigen keine Gefühle und gehen über Ihre Grenzen.', mail:'Knapp, sachlich, keine Bitte um Hilfe, obwohl es brennt.', erl:'Ich darf um Hilfe bitten. Gefühle zeigen ist Stärke.'}
 ];
 const AN = S.ant || (S.ant = {});
 function renderATest(){
@@ -74,12 +74,12 @@ $('#aReset').onclick = () => { if(!confirm('Alle Antworten im Test löschen?')) 
 $('#aShow').onclick = () => { showSub($('#antnav'),'ergebnis'); window.scrollTo(0,0); };
 function renderAResult(){
   const n=Object.keys(AN).length;
-  if(n<50){ $('#aResult').innerHTML = `<div class="empty">Noch ${50-n} Aussagen offen. Beantworte alle 50, dann siehst du hier dein Ergebnis.<br><br><button class="btn small" type="button" onclick="showSub($('#antnav'),'test')">Zum Test</button></div>`; return; }
+  if(n<50){ $('#aResult').innerHTML = `<div class="empty">Noch ${50-n} Aussagen offen. Beantworten Sie alle 50, dann sehen Sie hier Ihr Ergebnis.<br><br><button class="btn small" type="button" onclick="showSub($('#antnav'),'test')">Zum Test</button></div>`; return; }
   const sc = ANT.map(a=>({...a, s:a.q.reduce((x,i)=>x+(AN[i]||0),0)})); const max=Math.max(...sc.map(a=>a.s));
   const sorted=[...sc].sort((a,b)=>b.s-a.s);
-  $('#aResult').innerHTML = `<div class="card"><h3>Deine Antreiber</h3>${sc.map(a=>`<div class="abar ${a.s===max?'top':''}"><span>${a.t}</span><i><em style="width:${(a.s-10)/40*100}%"></em></i><span>${a.s}</span></div>`).join('')}<p class="hint" style="margin-top:10px">Pro Antreiber sind 10 bis 50 Punkte möglich. Der Strich zeigt 30 Punkte. Bis 30 Punkte: eher förderlich. Ab 30: kann unter Druck bremsen. Ab 40: ein Warnsignal, gut auf dich zu achten.</p></div>`
-   + sorted.slice(0,2).map(a=>akarte(a, a===sorted[0]?'Dein stärkster Antreiber':'Dein zweiter Antreiber')).join('')
-   + `<div class="card lav"><p style="margin:0">Ein Test ist ein Spiegel, kein Urteil. Antreiber haben dich weit gebracht. Es geht darum, sie zu kennen, damit sie dich unter Druck nicht steuern.</p></div>`;
+  $('#aResult').innerHTML = `<div class="card"><h3>Ihre Antreiber</h3>${sc.map(a=>`<div class="abar ${a.s===max?'top':''}"><span>${a.t}</span><i><em style="width:${(a.s-10)/40*100}%"></em></i><span>${a.s}</span></div>`).join('')}<p class="hint" style="margin-top:10px">Pro Antreiber sind 10 bis 50 Punkte möglich. Der Strich zeigt 30 Punkte. Bis 30 Punkte: eher förderlich. Ab 30: kann unter Druck bremsen. Ab 40: ein Warnsignal, gut auf sich zu achten.</p></div>`
+   + sorted.slice(0,2).map(a=>akarte(a, a===sorted[0]?'Ihr stärkster Antreiber':'Ihr zweiter Antreiber')).join('')
+   + `<div class="card lav"><p style="margin:0">Ein Test ist ein Spiegel, kein Urteil. Antreiber haben Sie weit gebracht. Es geht darum, sie zu kennen, damit sie Sie unter Druck nicht steuern.</p></div>`;
 }
 const akarte = (a, eb) => `<div class="card akarte"><span class="eyebrow">${eb}</span><h3>${a.t}${a.s!=null?` · ${a.s} Punkte`:''}</h3><div class="row"><b>Stärke</b><span>${a.staerke}</span></div><div class="row"><b>Stressfalle</b><span>${a.falle}</span></div><div class="row"><b>Typische Mail</b><span>${a.mail}</span></div><div class="erl">Erlauber: „${a.erl}“</div></div>`;
 $('#aFive').innerHTML = ANT.map(a=>akarte({...a,s:null},'Antreiber')).join('');
@@ -91,9 +91,9 @@ $('#ansageCopy').onclick = () => { const t=ansageText(); if(!t){ toast('Noch lee
 
 /* ---------- Mail-Galerie ---------- */
 const GALERIE = [
- {von:'Teamleitung', an:'Team (8 Personen)', betreff:'Kurze Frage', text:['Hallo zusammen,','wie ihr ja alle wisst, ist im Moment sehr viel los, und auch die Bereichsleitung hat in der letzten Runde noch einmal betont, wie wichtig die Fallzahlen zum Jahresende sind. Ich habe mir deshalb Gedanken gemacht, wie wir das am besten hinbekommen, auch mit Blick auf die Urlaube und die Weihnachtsfeier, zu der übrigens noch Zusagen fehlen.','Langer Rede kurzer Sinn: Könnt ihr mir eure offenen Fälle schicken?','Viele Grüße'], loes:'Die eigentliche Bitte steht ganz unten, ohne Frist und ohne Format. Drei Themen in einer Mail. Der Betreff sagt nichts.'},
+ {von:'Teamleitung', an:'Team (8 Personen)', betreff:'Kurze Frage', text:['Hallo zusammen,','wie Sie ja alle wissen, ist im Moment sehr viel los, und auch die Bereichsleitung hat in der letzten Runde noch einmal betont, wie wichtig die Fallzahlen zum Jahresende sind. Ich habe mir deshalb Gedanken gemacht, wie wir das am besten hinbekommen, auch mit Blick auf die Urlaube und die Weihnachtsfeier, zu der übrigens noch Zusagen fehlen.','Langer Rede kurzer Sinn: Können Sie mir Ihre offenen Fälle schicken?','Viele Grüße'], loes:'Die eigentliche Bitte steht ganz unten, ohne Frist und ohne Format. Drei Themen in einer Mail. Der Betreff sagt nichts.'},
  {von:'Sachgebietsleitung', an:'Herr B.', betreff:'WICHTIG!!! Fristen', text:['Herr B.,','wie bereits MEHRFACH mitgeteilt, sind die Fristen EINZUHALTEN. Ich erwarte, dass das ab sofort funktioniert. Andernfalls werde ich das an anderer Stelle thematisieren müssen.'], loes:'Kritisches Eltern-Ich: Großbuchstaben, Drohung, kein konkreter Auftrag. Was genau soll Herr B. bis wann anders machen? Kritik gehört ins Gespräch, nicht in die Mail.'},
- {von:'Teamleitung', an:'Team', betreff:'Diverses', text:['Hallo,','1. Die Druckerpatronen sind bestellt. 2. Bitte denkt an die Zeiterfassung. 3. Ab Januar ändert sich das Verfahren bei den Widersprüchen, Details siehe Anhang (34 Seiten). 4. Wer hat den Schlüssel vom Archiv?','Danke'], loes:'Vier Themen, eines davon wichtig und versteckt (Punkt 3). Wer nur den Betreff liest, verpasst es. Ein Thema pro Mail.'},
+ {von:'Teamleitung', an:'Team', betreff:'Diverses', text:['Hallo,','1. Die Druckerpatronen sind bestellt. 2. Bitte denken Sie an die Zeiterfassung. 3. Ab Januar ändert sich das Verfahren bei den Widersprüchen, Details siehe Anhang (34 Seiten). 4. Wer hat den Schlüssel vom Archiv?','Danke'], loes:'Vier Themen, eines davon wichtig und versteckt (Punkt 3). Wer nur den Betreff liest, verpasst es. Ein Thema pro Mail.'},
  {von:'Bereichsleitung', an:'Teamleitung', betreff:'AW: AW: AW: WG: AW: Termin', text:['Siehe unten. Bitte kümmern.'], loes:'Kein Kontext, kein Ziel, keine Frist. Die Person muss die ganze Kette lesen und raten, was gemeint ist.'},
  {von:'Teamleitung', an:'Frau D.', betreff:'Kleine Bitte, wenn es passt', text:['Liebe Frau D.,','entschuldigen Sie bitte, dass ich Sie schon wieder störe, ich weiß ja, dass Sie gerade sehr viel zu tun haben. Wäre es eventuell irgendwann möglich, dass Sie vielleicht mal schauen, ob der Bescheid noch rausgehen könnte? Nur wenn es zeitlich irgendwie passt, sonst ist es auch nicht schlimm.','Danke und sorry nochmal!'], loes:'Angepasstes Kind: Entschuldigung, Weichmacher, kein Auftrag. Frau D. weiß nicht, dass die Frist morgen abläuft.'},
  {von:'Teamleitung', an:'Herr K. · CC: 12 Personen', betreff:'Bitte um Erledigung', text:['Bitte um Erledigung.','Anhang: Vorgang_final_neu2.pdf'], loes:'Was, bis wann, warum? Und warum lesen zwölf Menschen in CC mit? CC nur für die, die etwas tun oder wissen müssen.'}
@@ -101,7 +101,7 @@ const GALERIE = [
 $('#galerie').innerHTML = GALERIE.map((m,i)=>`<div class="mail"><div class="mh"><b>Mail ${i+1}</b> · <b>Von:</b> ${esc(m.von)} · <b>An:</b> ${esc(m.an)}<br><b>Betreff:</b> ${esc(m.betreff)}</div>${m.text.map(p=>`<p>${esc(p)}</p>`).join('')}<details><summary>Unsere Einschätzung</summary><div class="loes">${esc(m.loes)}</div></details></div>`).join('');
 
 const AMAILS = [
- {a:'Sei perfekt', text:['Hallo zusammen,','im Anhang findet ihr die überarbeitete Fassung (Version 7) der Vertretungsregelung inklusive der Anlagen A bis D, einer Übersicht über die Änderungen gegenüber Version 6 sowie meiner Begründung zu den einzelnen Punkten. Ich habe zusätzlich die Rechtsgrundlagen geprüft und an drei Stellen Formulierungen präzisiert …','(vier Absätze später) … Es wäre schön, wenn ihr bis morgen zustimmt.']},
+ {a:'Sei perfekt', text:['Hallo zusammen,','im Anhang finden Sie die überarbeitete Fassung (Version 7) der Vertretungsregelung inklusive der Anlagen A bis D, einer Übersicht über die Änderungen gegenüber Version 6 sowie meiner Begründung zu den einzelnen Punkten. Ich habe zusätzlich die Rechtsgrundlagen geprüft und an drei Stellen Formulierungen präzisiert …','(vier Absätze später) … Es wäre schön, wenn Sie bis morgen zustimmen.']},
  {a:'Beeil dich', text:['Zahlen asap. Danke']},
  {a:'Mach es allen recht', text:['Hallo Frau M.,','nur wenn es Ihnen gerade passt, und wirklich kein Stress: Hätten Sie vielleicht irgendwann einen kurzen Blick auf den Entwurf? Sorry, dass ich störe, ich weiß, Sie haben selbst so viel. Danke tausendmal!']},
  {a:'Sei stark', text:['Bericht kommt Freitag. Gruß']},
@@ -111,19 +111,19 @@ $('#amails').innerHTML = AMAILS.map((m,i)=>`<div class="mail"><div class="mh"><b
 
 /* ---------- Anfragekarten ---------- */
 const ANFRAGEN = [
- ['Mail der Bereichsleitung, 19:48 Uhr','„Kannst du mir bis morgen früh noch eine Übersicht zu den Fallzahlen machen? Danke!“'],
- ['Eine Kollegin aus dem Nachbarteam','„Du kennst dich doch mit dem neuen Verfahren aus. Kannst du nächste Woche mal eben eine Schulung für mein Team machen?“'],
- ['Ein Mitarbeiter, Freitag 15:30 Uhr','„Kannst du da kurz drüberschauen? Muss heute noch raus.“ Es sind 40 Seiten.'],
- ['Der Personalrat','„Wir bräuchten dich in der AG Gefährdungsbeurteilung. Jeden zweiten Dienstag, ganztägig.“'],
+ ['Mail der Bereichsleitung, 19:48 Uhr','„Können Sie mir bis morgen früh noch eine Übersicht zu den Fallzahlen machen? Danke!“'],
+ ['Eine Kollegin aus dem Nachbarteam','„Sie kennen sich doch mit dem neuen Verfahren aus. Können Sie nächste Woche mal eben eine Schulung für mein Team machen?“'],
+ ['Ein Mitarbeiter, Freitag 15:30 Uhr','„Können Sie da kurz drüberschauen? Muss heute noch raus.“ Es sind 40 Seiten.'],
+ ['Der Personalrat','„Wir bräuchten Sie in der AG Gefährdungsbeurteilung. Jeden zweiten Dienstag, ganztägig.“'],
  ['Ein Bürger, dritter Anruf heute','„Ich will jetzt sofort mit der Leitung sprechen. Sonst gehe ich zur Presse.“'],
- ['Das Orga-Team der Weihnachtsfeier','„Du hältst doch wieder die Rede und organisierst das Wichteln, oder?“']
+ ['Das Orga-Team der Weihnachtsfeier','„Sie halten doch wieder die Rede und organisieren das Wichteln, oder?“']
 ];
 let aIdx = -1;
 function nextAnfrage(){ let n; do { n=Math.floor(Math.random()*ANFRAGEN.length); } while(n===aIdx && ANFRAGEN.length>1); aIdx=n; const [w,t]=ANFRAGEN[n]; $('#anfrage').innerHTML = `<span class="eyebrow">Anfragekarte ${n+1}</span><h3>${esc(w)}</h3><p style="margin:0;color:#EDE5FA;font-size:17px">${esc(t)}</p>`; }
 $('#anfrageBtn').onclick = nextAnfrage; nextAnfrage();
 
 /* ---------- Delegation Poker ---------- */
-const STUFEN = [['Ansagen','Ich entscheide und sage es euch.'],['Überzeugen','Ich entscheide und erkläre, warum.'],['Befragen','Ich hole eure Meinung ein, dann entscheide ich.'],['Einigen','Wir entscheiden gemeinsam.'],['Beraten','Ich berate, ihr entscheidet.'],['Erkundigen','Ihr entscheidet, ich frage danach nach.'],['Delegieren','Ihr entscheidet, ich muss es nicht wissen.']];
+const STUFEN = [['Ansagen','Ich entscheide und sage es Ihnen.'],['Überzeugen','Ich entscheide und erkläre, warum.'],['Befragen','Ich hole Ihre Meinung ein, dann entscheide ich.'],['Einigen','Wir entscheiden gemeinsam.'],['Beraten','Ich berate, Sie entscheiden.'],['Erkundigen','Sie entscheiden, ich frage danach nach.'],['Delegieren','Sie entscheiden, ich muss es nicht wissen.']];
 const DBSP = ['Wer zwischen den Jahren Urlaub nimmt und wer da ist.','Welche Fortbildung jemand im nächsten Jahr besucht.','Neue Regeln für die gemeinsame Ablage.','Zwei Mitarbeitende tauschen untereinander Dienste oder Sprechstunden.','Wie die wöchentliche Teambesprechung abläuft.','Wer welche Anfragen übernimmt.'];
 $('#dBsp').innerHTML = `<ul class="clean">${DBSP.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 $('#dCards').innerHTML = STUFEN.map(([t,d],i)=>`<button type="button" data-d="${i}"><b>${i+1}</b><strong>${t}</strong><span>${d}</span></button>`).join('');
@@ -132,29 +132,29 @@ $('#dBig').onclick = () => $('#dBig').classList.remove('on');
 
 /* ---------- Zitatkarten ---------- */
 const ZITATE = [
- ['Mich fragt ja eh keiner.','Bindung, Selbstwert · SCARF: Status, Autonomie','Mach es allen recht','Du hast den Eindruck, deine Meinung zählt hier nicht. Ich will sie hören: Was würdest du vorschlagen?'],
+ ['Mich fragt ja eh keiner.','Bindung, Selbstwert · SCARF: Status, Autonomie','Mach es allen recht','Sie haben den Eindruck, Ihre Meinung zählt hier nicht. Ich will sie hören: Was würden Sie vorschlagen?'],
  ['Das war schon immer so.','Orientierung und Kontrolle · SCARF: Gewissheit','Sei perfekt','Was hat sich bisher bewährt? Was davon sollten wir auf jeden Fall behalten?'],
- ['Warum muss immer ich das machen?','Selbstwert, Fairness','Mach es allen recht oder Streng dich an','Du hast das Gefühl, mehr zu tragen als andere. Lass uns gemeinsam auf die Verteilung schauen.'],
- ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz · SCARF: Autonomie','','Das ärgert dich, weil ihr nicht beteiligt wart. Was müsstest du wissen, damit es für dich Sinn ergibt? Und wo können wir noch mitgestalten?'],
- ['Ich mach hier nur noch Dienst nach Vorschrift.','Lust und Unlust, Kohärenz','Sei stark','Das klingt, als hättest du die Freude an der Arbeit verloren. Was ist passiert? Lass uns in Ruhe darüber reden.'],
- ['Die anderen dürfen das ja auch.','Fairness · SCARF: Fairness, Status','','Dir ist wichtig, dass es gerecht zugeht. Erklär mir, was du siehst. Dann sage ich dir, wie ich es sehe.'],
- ['Das steht nicht in meiner Stellenbeschreibung.','Orientierung und Kontrolle, Selbstwertschutz','Sei stark','Du willst wissen, wofür du zuständig bist und wofür nicht. Lass uns das klären. Was macht dir an der Aufgabe Sorgen?'],
- ['Ich habe das jetzt schon dreimal gesagt.','Selbstwert: gesehen werden','Sei perfekt','Du fühlst dich nicht gehört. Das tut mir leid. Sag es mir bitte noch einmal, ich höre jetzt genau zu.'],
- ['Wenn das so weitergeht, bin ich bald krank.','Lust und Unlust, Orientierung und Kontrolle','Sei stark oder Streng dich an','Das nehme ich ernst. Lass uns heute noch zehn Minuten in Ruhe sprechen: Was belastet dich am meisten?'],
- ['Ist ja egal, was ich denke.','Bindung, Selbstwert','Mach es allen recht','Mir ist es nicht egal. Was denkst du?']
+ ['Warum muss immer ich das machen?','Selbstwert, Fairness','Mach es allen recht oder Streng dich an','Sie haben das Gefühl, mehr zu tragen als andere. Lassen Sie uns gemeinsam auf die Verteilung schauen.'],
+ ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz · SCARF: Autonomie','','Das ärgert Sie, weil Sie nicht beteiligt waren. Was müssten Sie wissen, damit es für Sie Sinn ergibt? Und wo können wir noch mitgestalten?'],
+ ['Ich mach hier nur noch Dienst nach Vorschrift.','Lust und Unlust, Kohärenz','Sei stark','Das klingt, als hätten Sie die Freude an der Arbeit verloren. Was ist passiert? Lassen Sie uns in Ruhe darüber reden.'],
+ ['Die anderen dürfen das ja auch.','Fairness · SCARF: Fairness, Status','','Ihnen ist wichtig, dass es gerecht zugeht. Erklären Sie mir, was Sie sehen. Dann sage ich Ihnen, wie ich es sehe.'],
+ ['Das steht nicht in meiner Stellenbeschreibung.','Orientierung und Kontrolle, Selbstwertschutz','Sei stark','Sie wollen wissen, wofür Sie zuständig sind und wofür nicht. Lassen Sie uns das klären. Was macht Ihnen an der Aufgabe Sorgen?'],
+ ['Ich habe das jetzt schon dreimal gesagt.','Selbstwert: gesehen werden','Sei perfekt','Sie fühlen sich nicht gehört. Das tut mir leid. Sagen Sie es mir bitte noch einmal, ich höre jetzt genau zu.'],
+ ['Wenn das so weitergeht, bin ich bald krank.','Lust und Unlust, Orientierung und Kontrolle','Sei stark oder Streng dich an','Das nehme ich ernst. Lassen Sie uns heute noch zehn Minuten in Ruhe sprechen: Was belastet Sie am meisten?'],
+ ['Ist ja egal, was ich denke.','Bindung, Selbstwert','Mach es allen recht','Mir ist es nicht egal. Was denken Sie?']
 ];
 $('#zitate').innerHTML = ZITATE.map(([q,b,a,ant])=>`<div class="zit"><q>${esc(q)}</q><details><summary>Unsere Idee</summary><div class="loes"><b>Bedürfnis:</b> ${esc(b)}${a?`<br><b>Antreiber:</b> vielleicht ${esc(a)}`:''}<br><b>Antwort:</b> „${esc(ant)}“</div></details></div>`).join('');
 
 /* ---------- Emotionale Sätze ---------- */
 const EMO = [
- ['Ich mach das nicht mehr mit!','Ich merke, dass du an deiner Grenze bist. Was ist gerade das Schlimmste für dich? Lass uns schauen, was du jetzt brauchst.'],
- ['Das ist so ungerecht, immer trifft es uns.','Du ärgerst dich, weil ihr wieder einspringen müsst. Dir ist wichtig, dass es fair verteilt ist. Was wäre aus deiner Sicht fair?'],
- ['Ich habe Angst, dass ich das nicht schaffe.','Danke, dass du das sagst. Du machst dir Sorgen wegen der Menge. Was würde dir am meisten helfen?'],
- ['Du hast mir gar nichts zu sagen!','Ich merke, du bist richtig wütend. Lass uns das nicht hier im Flur klären. Hast du in einer Stunde Zeit?'],
- ['Warum erfahre ich das als Letzte?','Du ärgerst dich, weil du außen vor warst. Das verstehe ich. Ich sage dir jetzt, was ich weiß.'],
- ['Mir reicht\'s, ich lass mich versetzen.','Das klingt, als wäre gerade viel zusammengekommen. Bevor du entscheidest: Erzähl mir, was los ist.'],
- ['(Die Mitarbeiterin fängt im Gespräch an zu weinen.)','Kurz Ruhe geben, Taschentuch, Wasser. „Lass dir Zeit. Wir können auch eine Pause machen.“ Nicht sofort trösten oder lösen.'],
- ['Das ist doch lächerlich, was du da verlangst.','Du hältst das für überzogen. Was genau stört dich daran? Ich will verstehen, was du siehst.']
+ ['Ich mach das nicht mehr mit!','Ich merke, dass Sie an Ihrer Grenze sind. Was ist gerade das Schlimmste für Sie? Lassen Sie uns schauen, was Sie jetzt brauchen.'],
+ ['Das ist so ungerecht, immer trifft es uns.','Sie ärgern sich, weil Sie wieder einspringen müssen. Ihnen ist wichtig, dass es fair verteilt ist. Was wäre aus Ihrer Sicht fair?'],
+ ['Ich habe Angst, dass ich das nicht schaffe.','Danke, dass Sie das sagen. Sie machen sich Sorgen wegen der Menge. Was würde Ihnen am meisten helfen?'],
+ ['Sie haben mir gar nichts zu sagen!','Ich merke, Sie sind richtig wütend. Lassen Sie uns das nicht hier im Flur klären. Haben Sie in einer Stunde Zeit?'],
+ ['Warum erfahre ich das als Letzte?','Sie ärgern sich, weil Sie außen vor waren. Das verstehe ich. Ich sage Ihnen jetzt, was ich weiß.'],
+ ['Mir reicht\'s, ich lass mich versetzen.','Das klingt, als wäre gerade viel zusammengekommen. Bevor Sie entscheiden: Erzählen Sie mir, was los ist.'],
+ ['(Die Mitarbeiterin fängt im Gespräch an zu weinen.)','Kurz Ruhe geben, Taschentuch, Wasser. „Lassen Sie sich Zeit. Wir können auch eine Pause machen.“ Nicht sofort trösten oder lösen.'],
+ ['Das ist doch lächerlich, was Sie da verlangen.','Sie halten das für überzogen. Was genau stört Sie daran? Ich will verstehen, was Sie sehen.']
 ];
 $('#emosaetze').innerHTML = EMO.map(([q,a],i)=>`<div class="emo"><span class="eyebrow">Satz ${i+1}</span><q>${esc(q)}</q><details><summary>Eine mögliche Antwort</summary><div class="loes">${esc(a)}</div></details></div>`).join('');
 
@@ -174,8 +174,8 @@ const KILLER = [
  ['Dafür haben wir keine Zeit.','Wofür nehmen wir uns gerade die Zeit, und ist das wichtiger?'],
  ['Dafür sind wir nicht zuständig.','Wer ist zuständig, und wie bringen wir es dorthin?'],
  ['Das sehen die da oben eh anders.','Angenommen, wir hätten die Zustimmung: Was würden wir dann tun?'],
- ['Da kann ja jeder kommen.','Was bräuchtest du, um dem Vorschlag eine Chance zu geben?'],
- ['Das ist doch alles Theorie.','Was wäre für dich ein erster praktischer Schritt?'],
+ ['Da kann ja jeder kommen.','Was bräuchten Sie, um dem Vorschlag eine Chance zu geben?'],
+ ['Das ist doch alles Theorie.','Was wäre für Sie ein erster praktischer Schritt?'],
  ['Das haben wir schon mal versucht.','Was haben wir damals gelernt? Was wäre heute anders?']
 ];
 $('#killer').innerHTML = KILLER.map(([k,c])=>`<div class="zit"><q>${esc(k)}</q><details><summary>Ein möglicher Konter</summary><div class="loes">„${esc(c)}“</div></details></div>`).join('');
@@ -195,15 +195,15 @@ $('#hacks').innerHTML = HACKS.map(([t,x,q,u],i)=>`<div class="card hack"><span c
 
 /* ---------- Satzstarter ---------- */
 const SENT = [
- ['Mails mit Auftrag',['Ich brauche von dir bis … ','Kurz zum Hintergrund: …','Bitte gib mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
- ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es dir zusagen.','Das passt gerade nicht. Was ich dir anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
- ['Prioritäten klären',['Was passiert, wenn das eine Woche liegen bleibt?','Wenn ich das übernehme, bleibt … liegen. Was ist dir wichtiger?','Bis wann brauchst du es wirklich?','Zuerst kommt …, weil … Das andere hat Zeit bis …']],
- ['Als wer ich spreche',['Als Mensch verstehe ich gut, dass …','Als deine Führungskraft entscheide ich …','Ich sage das jetzt in meiner Rolle als …','Was ich persönlich denke, ist das eine. In meiner Rolle bin ich verantwortlich für …']],
- ['Feedback geben',['Ich habe eine Rückmeldung zu …, magst du sie hören?','Mir ist aufgefallen, dass …','Das hat zur Folge, dass …','Ich wünsche mir, dass …']],
- ['Gefühle auffangen',['Ich sehe, dass dich das gerade sehr beschäftigt.','Du ärgerst dich, weil …','Was brauchst du gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
- ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Kannst du damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit du mitgehen kannst?']],
- ['Aus dem Drama-Dreieck aussteigen',['Was brauchst du, um das selbst zu lösen?','Was ist passiert, und was machen wir jetzt?','Was davon ist wirklich meine Aufgabe?']],
- ['Konflikte',['Danke für deine Nachricht. Ich melde mich morgen bis 10 Uhr bei dir.','Lass uns das kurz persönlich besprechen. Passt dir …?','Mir ist wichtig, dass wir das gemeinsam klären.']]
+ ['Mails mit Auftrag',['Ich brauche von Ihnen bis … ','Kurz zum Hintergrund: …','Bitte geben Sie mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
+ ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es Ihnen zusagen.','Das passt gerade nicht. Was ich Ihnen anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
+ ['Prioritäten klären',['Was passiert, wenn das eine Woche liegen bleibt?','Wenn ich das übernehme, bleibt … liegen. Was ist Ihnen wichtiger?','Bis wann brauchen Sie es wirklich?','Zuerst kommt …, weil … Das andere hat Zeit bis …']],
+ ['Als wer ich spreche',['Als Mensch verstehe ich gut, dass …','Als Ihre Führungskraft entscheide ich …','Ich sage das jetzt in meiner Rolle als …','Was ich persönlich denke, ist das eine. In meiner Rolle bin ich verantwortlich für …']],
+ ['Feedback geben',['Ich habe eine Rückmeldung zu …, möchten Sie sie hören?','Mir ist aufgefallen, dass …','Das hat zur Folge, dass …','Ich wünsche mir, dass …']],
+ ['Gefühle auffangen',['Ich sehe, dass Sie das gerade sehr beschäftigt.','Sie ärgern sich, weil …','Was brauchen Sie gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
+ ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Können Sie damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit Sie mitgehen können?']],
+ ['Aus dem Drama-Dreieck aussteigen',['Was brauchen Sie, um das selbst zu lösen?','Was ist passiert, und was machen wir jetzt?','Was davon ist wirklich meine Aufgabe?']],
+ ['Konflikte',['Danke für Ihre Nachricht. Ich melde mich morgen bis 10 Uhr bei Ihnen.','Lassen Sie uns das kurz persönlich besprechen. Passt Ihnen …?','Mir ist wichtig, dass wir das gemeinsam klären.']]
 ];
 $('#sentences').innerHTML = SENT.map(([t,arr])=>`<div class="card"><h3>${esc(t)}</h3>${arr.map(s=>`<div class="sent"><q>${esc(s)}</q><button class="btn ghost small" data-copy="${esc(s)}" aria-label="Kopieren">Kopieren</button></div>`).join('')}</div>`).join('');
 document.addEventListener('click', e => { const b=e.target.closest('[data-copy]'); if(b) copy(b.dataset.copy); });
