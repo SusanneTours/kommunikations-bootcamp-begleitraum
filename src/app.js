@@ -114,7 +114,7 @@ const ANFRAGEN = [
  ['Mail der Bereichsleitung, 19:48 Uhr','„Können Sie mir bis morgen früh noch eine Übersicht zu den Fallzahlen machen? Danke!“'],
  ['Eine Kollegin aus dem Nachbarteam','„Sie kennen sich doch mit dem neuen Verfahren aus. Können Sie nächste Woche mal eben eine Schulung für mein Team machen?“'],
  ['Ein Mitarbeiter, Freitag 15:30 Uhr','„Können Sie da kurz drüberschauen? Muss heute noch raus.“ Es sind 40 Seiten.'],
- ['Der Personalrat','„Wir bräuchten Sie in der AG Gefährdungsbeurteilung. Jeden zweiten Dienstag, ganztägig.“'],
+ ['Der Betriebsrat','„Wir bräuchten Sie in der AG Gefährdungsbeurteilung. Jeden zweiten Dienstag, ganztägig.“'],
  ['Ein Bürger, dritter Anruf heute','„Ich will jetzt sofort mit der Leitung sprechen. Sonst gehe ich zur Presse.“'],
  ['Das Orga-Team der Weihnachtsfeier','„Sie halten doch wieder die Rede und organisieren das Wichteln, oder?“']
 ];
