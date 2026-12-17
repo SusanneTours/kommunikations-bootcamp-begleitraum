@@ -917,7 +917,7 @@ details.more .b{padding:0 20px 16px}
 <!-- 12 GEFÜHLE -->
 <section class="page" id="p-gefuehle">
   <div class="hero" style="background-image:url('bilder/saetze.jpg');--img:url('bilder/saetze.jpg')"><div class="in"><span class="eyebrow">Tag 2 · Baustein 12</span><h2>Befindlichkeiten und Gefühle</h2><p>Hinter einer Befindlichkeit steckt fast immer ein Bedürfnis. Wer das Bedürfnis anspricht, kommt weiter.</p></div></div>
-  <div class="subnav" id="gfnav"><button data-sub="uebersetzen" class="on">Übersetzen</button><button data-sub="beduerfnisse">Die Bedürfnisse</button><button data-sub="vier">Vier Schritte</button><button data-sub="drama">Drama-Dreieck</button><button data-sub="nacht">Eine Nacht drüber</button></div>
+  <div class="subnav" id="gfnav"><button data-sub="uebersetzen" class="on">Übersetzen</button><button data-sub="beduerfnisse">Die Bedürfnisse</button><button data-sub="vier">Vier Schritte</button><button data-sub="drama">Drama-Dreieck</button><button data-sub="nacht">Eine Nacht drüber</button><button data-sub="schluss">Wann ist Schluss?</button></div>
   <div class="sub show" id="sub-uebersetzen">
     <div class="task"><span class="eyebrow">Übung</span><b>Was steckt dahinter?</b><p style="margin:.4em 0 0">Sammeln Sie Sätze, die Sie im Team wirklich hören. Welches Bedürfnis ist verletzt? Welcher Antreiber spricht vielleicht mit? Formulieren Sie eine Antwort aus dem Erwachsenen-Ich. Diese Beispiele helfen, falls Sie mehr brauchen.</p></div>
     <div id="zitate"></div>
@@ -967,6 +967,13 @@ details.more .b{padding:0 20px 16px}
       <div><span>4</span><div><b>Persönlich klären</b><q>Lassen Sie uns das kurz am Telefon besprechen. Passt Ihnen 10:30 Uhr?</q></div></div>
     </div>
     <div class="card dk"><h3>Konflikte klären wir nie per Mail</h3><p style="margin:0;color:#EDE5FA">Per Mail gehen nur der Termin und danach die Vereinbarung. Wer andere in CC setzt, erhöht den Druck.</p></div>
+  </div>
+  <div class="sub" id="sub-schluss">
+    <div class="task"><span class="eyebrow">Übung</span><b>Wann ist Schluss?</b><p style="margin:.4em 0 0">Manche Gespräche kippen. Woran merken Sie das, bevor es zu spät ist?</p><ol class="clean" style="margin:.6em 0 0"><li><b>Allein · 3 Minuten:</b> Denken Sie an ein Gespräch, das gekippt ist. Woran hätten Sie es früher merken können? Ein Signal pro Karte.</li><li><b>In der Gruppe · 8 Minuten:</b> Sortieren Sie: Was merke ich bei mir? Was merke ich beim Gegenüber? Was passiert im Gespräch? Welche Signale heißen: Jetzt unterbrechen?</li><li><b>In der Gruppe · 6 Minuten:</b> Je ein Satz: So steige ich ein. So unterbreche ich. So nehme ich es wieder auf, damit es nicht zwischen uns bleibt.</li><li><b>Alle · 3 Minuten:</b> Alle Karten an die Pinnwand. Welche Sätze nehmen Sie mit?</li></ol></div>
+    <div class="card"><h3>Einsteigen</h3><p style="margin:0">„Ich möchte mit Ihnen über … sprechen. Mir ist wichtig, dass wir eine Lösung finden.“</p></div>
+    <div class="card"><h3>Unterbrechen</h3><p style="margin:0">„Ich merke, wir drehen uns im Kreis. Ich möchte hier unterbrechen und morgen um 10 Uhr weitersprechen.“</p></div>
+    <div class="card"><h3>Wieder aufnehmen</h3><p style="margin:0">„Ich habe noch einmal über unser Gespräch nachgedacht. Mir ist wichtig, dass es nicht zwischen uns steht.“</p></div>
+    <div class="card lav"><p style="margin:0">Unterbrechen ist kein Abbruch, wenn Sie sagen, wann es weitergeht.</p></div>
   </div>
 </section>
 
@@ -1116,7 +1123,7 @@ details.more .b{padding:0 20px 16px}
 const ERGEBNISSE = [
   // { titel: "Unsere Stressampel", bild: "fotos/stress.jpg", orte: ["stress"] },
 ];
-const FOLIEN = 78; // Anzahl der Folienbilder in folien/
+const FOLIEN = 80; // Anzahl der Folienbilder in folien/
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
 const KEY = 'kommunikations-bootcamp-begleitraum-v1';
@@ -1313,6 +1320,7 @@ const SENT = [
  ['Gefühle auffangen',['Ich sehe, dass Sie das gerade sehr beschäftigt.','Sie ärgern sich, weil …','Was brauchen Sie gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
  ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Können Sie damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit Sie mitgehen können?']],
  ['Aus dem Drama-Dreieck aussteigen',['Was brauchen Sie, um das selbst zu lösen?','Was ist passiert, und was machen wir jetzt?','Was davon ist wirklich meine Aufgabe?']],
+ ['Einsteigen, unterbrechen, wieder aufnehmen',['Ich möchte mit Ihnen über … sprechen. Mir ist wichtig, dass wir eine Lösung finden.','Ich merke, wir drehen uns im Kreis. Ich möchte hier unterbrechen und morgen um 10 Uhr weitersprechen.','Ich habe noch einmal über unser Gespräch nachgedacht. Mir ist wichtig, dass es nicht zwischen uns steht.']],
  ['Konflikte',['Danke für Ihre Nachricht. Ich melde mich morgen bis 10 Uhr bei Ihnen.','Lassen Sie uns das kurz persönlich besprechen. Passt Ihnen …?','Mir ist wichtig, dass wir das gemeinsam klären.']]
 ];
 $('#sentences').innerHTML = SENT.map(([t,arr])=>`<div class="card"><h3>${esc(t)}</h3>${arr.map(s=>`<div class="sent"><q>${esc(s)}</q><button class="btn ghost small" data-copy="${esc(s)}" aria-label="Kopieren">Kopieren</button></div>`).join('')}</div>`).join('');

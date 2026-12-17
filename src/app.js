@@ -200,6 +200,7 @@ const SENT = [
  ['Gefühle auffangen',['Ich sehe, dass Sie das gerade sehr beschäftigt.','Sie ärgern sich, weil …','Was brauchen Sie gerade?','Wollen wir das jetzt klären oder morgen in Ruhe?']],
  ['Gemeinsam entscheiden',['Wie wir heute entscheiden: …','Ist das ein schwerwiegender Einwand oder eine Vorliebe?','Können Sie damit leben, dass wir es so ausprobieren?','Was müsste sich ändern, damit Sie mitgehen können?']],
  ['Aus dem Drama-Dreieck aussteigen',['Was brauchen Sie, um das selbst zu lösen?','Was ist passiert, und was machen wir jetzt?','Was davon ist wirklich meine Aufgabe?']],
+ ['Einsteigen, unterbrechen, wieder aufnehmen',['Ich möchte mit Ihnen über … sprechen. Mir ist wichtig, dass wir eine Lösung finden.','Ich merke, wir drehen uns im Kreis. Ich möchte hier unterbrechen und morgen um 10 Uhr weitersprechen.','Ich habe noch einmal über unser Gespräch nachgedacht. Mir ist wichtig, dass es nicht zwischen uns steht.']],
  ['Konflikte',['Danke für Ihre Nachricht. Ich melde mich morgen bis 10 Uhr bei Ihnen.','Lassen Sie uns das kurz persönlich besprechen. Passt Ihnen …?','Mir ist wichtig, dass wir das gemeinsam klären.']]
 ];
 $('#sentences').innerHTML = SENT.map(([t,arr])=>`<div class="card"><h3>${esc(t)}</h3>${arr.map(s=>`<div class="sent"><q>${esc(s)}</q><button class="btn ghost small" data-copy="${esc(s)}" aria-label="Kopieren">Kopieren</button></div>`).join('')}</div>`).join('');
