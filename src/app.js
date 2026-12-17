@@ -85,9 +85,6 @@ const akarte = (a, eb) => `<div class="card akarte"><span class="eyebrow">${eb}<
 $('#aFive').innerHTML = ANT.map(a=>akarte({...a,s:null},'Antreiber')).join('');
 renderATest();
 
-/* ---------- Ansage ---------- */
-function ansageText(){ return ['a_g','a_r','a_o','a_w','a_t'].map(k=>(F[k]||'').trim()).filter(Boolean).join('\n\n'); }
-$('#ansageCopy').onclick = () => { const t=ansageText(); if(!t){ toast('Noch leer'); return; } copy(t); };
 
 /* ---------- Mail-Galerie ---------- */
 const GALERIE = [
@@ -219,7 +216,7 @@ $('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${e
 
 /* ---------- Mein Plan ---------- */
 function planText(){ const f=k=>(F[k]||'').trim()||'…';
- return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nMein Satz für das nächste Gespräch über Prioritäten:\n${f('prio_satz')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMeine Ansage ans Team:\n${ansageText()||'…'}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
+ return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nMein Satz für das nächste Gespräch über Prioritäten:\n${f('prio_satz')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
 $('#planCopy').onclick = () => copy(planText());
 $('#planPrint').onclick = () => { $('#print-area').innerHTML = planText().split('\n\n').map(b=>{ const [h,...r]=b.split('\n'); return `<h3>${esc(h)}</h3>${r.map(x=>`<p>${esc(x)}</p>`).join('')}`; }).join(''); document.body.classList.add('printing'); window.print(); setTimeout(()=>document.body.classList.remove('printing'),500); };
 
