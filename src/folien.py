@@ -96,10 +96,10 @@ def hack(n, head, text, quelle, img):
       <div style="font-size:29px;line-height:1.45;color:#EDE5FA">{e(text)}</div>
       <div style="position:absolute;left:70px;bottom:46px;font-size:18px;color:#BFAEDD">Quelle: {e(quelle)}</div></div>''', white_icon=True, foot=False)
 
-def need(n, t, satz, img, items):
+def need(n, t, satz, img, items, kicker=None):
     rows_ = ''.join(f'<div style="margin-bottom:26px"><div style="font-size:21px;letter-spacing:.12em;text-transform:uppercase;color:#6F01F5;font-weight:700">{e(h)}</div><div style="font-size:28px;margin-top:6px;line-height:1.4;color:#190333">{e(x)}</div></div>' for h, x in items)
-    return page(f'''<div style="position:absolute;left:30px;right:640px;top:40px"><div style="font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#5B4F72;font-weight:700">Grundbedürfnis {n} von 5</div>
-    <div style="font-size:60px;line-height:1.1;margin:12px 0 10px;color:#190333">{e(t)}</div><div style="font-size:34px;color:#6F01F5;margin-bottom:40px">„{e(satz)}“</div>{rows_}</div>
+    return page(f'''<div style="position:absolute;left:30px;right:640px;top:40px"><div style="font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#5B4F72;font-weight:700">{e(kicker or f'Grundbedürfnis {n} von 5')}</div>
+    <div style="font-size:60px;line-height:1.1;margin:12px 0 10px;color:#190333">{e(t)}</div><div style="font-size:34px;color:#6F01F5;margin-bottom:40px">{e(satz) if kicker else "„" + e(satz) + "“"}</div>{rows_}</div>
     <div style="position:absolute;right:30px;top:40px;bottom:60px;width:580px;background:url({B(img)}) {FOCUS[img[:-4]]}% 25%/cover;border-radius:6px"></div>''')
 
 def content(t, inner, lead=None):
@@ -154,6 +154,7 @@ SLIDES = [
  agenda('Tag 1', 'perspektive.jpg', T1, 'Kaffee 11:15 und 15:15 Uhr · Mittag 12:30 bis 13:30 Uhr'),
  chapter(1, 'Unsere Spannungsfelder'),
  task('Ankommen', 'erwartungen.jpg', ['Schreiben Sie auf Moderationskarten, eine Antwort pro Karte:', '1. Wer sind Sie, wofür sind Sie zuständig?<br>2. Wann klappt Kommunikation in Ihrem Bereich richtig gut?<br>3. Was macht sie gerade schwer?', '<b>Dann kommen Sie nach vorn, hängen Ihre Karten an die Pinnwand und stellen sich dabei vor.</b>']),
+ need(0, 'Warum die Grundbedürfnisse?', 'Fünf psychologische Grundbedürfnisse nach Denis Mourlane', 'grow.jpg', [('Wenn Sie sich selbst führen', 'Sie verstehen, warum Sie getriggert sind. Dann reagieren Sie bewusst, statt sich treiben zu lassen.'), ('Wenn Sie andere führen', 'Hinter Ärger, Rückzug oder Widerstand steckt meist ein Bedürfnis, das zu kurz kommt. Wer es erkennt, kann es ansprechen, statt über das Verhalten zu streiten.'), ('Im Gespräch', 'Sie bleiben klar in der Sache und wertschätzend zum Menschen.')], kicker='Was wir alle brauchen'),
  need(1, 'Bindung', 'Ich gehöre dazu.', 'augenhoehe.jpg', [('Wenn es zu kurz kommt', 'Übergangen werden, ausgeschlossen sein, Kritik vor anderen. Wir ziehen uns zurück oder gehen in den Angriff.'), ('Was das für Ihre Gespräche heißt', 'Grenzen setzen, ohne die Beziehung aufzugeben. Und dafür sorgen, dass nach einem schwierigen Gespräch nichts zwischen uns bleibt.')]),
  need(2, 'Orientierung und Kontrolle', 'Ich verstehe, was passiert, und kann etwas tun.', 'fragen.jpg', [('Wenn es zu kurz kommt', 'Überraschungen, unklare Zuständigkeiten, Erwartungen, die niemand ausspricht.'), ('Was das für Ihre Gespräche heißt', 'Erwartungen klären. Sagen, worum es geht und wie es weitergeht. Ein klarer Einstieg gibt beiden Seiten Halt.')]),
  need(3, 'Selbstwert', 'Ich werde gesehen und geschätzt.', 'perspektive.jpg', [('Wenn es zu kurz kommt', 'Abwertung, Besserwissen, das Gesicht verlieren. Dann geht es ums Rechthaben, nicht mehr um die Sache.'), ('Was das für Ihre Gespräche heißt', 'Jemandem sagen, dass er falsch liegt, ohne ihn abzuwerten. Wertschätzend bleiben und sich trotzdem nicht alles gefallen lassen.')]),
