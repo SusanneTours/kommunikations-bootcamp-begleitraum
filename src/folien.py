@@ -146,7 +146,7 @@ def treppe():
     return page(f'<h1 class="t">Wo steht Ihr Team?</h1><div style="position:absolute;left:30px;right:30px;bottom:60px;display:flex;gap:14px;align-items:flex-end">{cols}</div><div style="position:absolute;right:32px;bottom:18px;font-size:14px;color:#5B4F72">nach feinherb</div>')
 
 T1 = [('10:00','Ankommen im Gespräch'),('10:20','Wo steht Ihr Team?'),('10:40','Unsere Spannungsfelder'),('11:30','Was wir alle brauchen'),('11:45','Prioritäten klären'),('13:30','Ihre Antreiber'),('13:45','Transaktionsanalyse: warum Gespräche gelingen oder kippen'),('14:05','Mails, die ankommen'),('15:30','Grenzen setzen'),('17:00','Regeln für Erreichbarkeit'),('17:20','Tagesabschluss'),('17:45','Ende')]
-T2 = [('09:00','Rückblick'),('09:15','Transaktionsanalyse: warum Gespräche gelingen oder kippen'),('10:00','Ihre Antreiber'),('10:15','Mails, die ankommen'),('11:15','Mails mit Ziel'),('12:00','Feedback: sagen, was nicht passt'),('13:30','Wie steige ich ein?'),('13:50','Grenzen setzen und vereinbaren'),('14:45','Wann ist Schluss?'),('15:05','Troika-Beratung'),('15:30','Mein Plan'),('16:00','Ende')]
+T2 = [('09:00','Rückblick'),('09:15','Ein Kommunikationsmodell, das zeigt, warum Gespräche gelingen oder kippen'),('10:00','Ihre Antreiber'),('10:15','Mails, die ankommen'),('11:15','Mails mit Ziel'),('12:00','Feedback: sagen, was nicht passt'),('13:30','Wie steige ich ein?'),('13:50','Grenzen setzen und vereinbaren'),('14:45','Wann ist Schluss?'),('15:05','Troika-Beratung'),('15:30','Mein Plan'),('16:00','Ende')]
 LAV, DK, VI, RED = '#F3E7FF', '#190333', '#6F01F5', '#CB0101'
 
 SLIDES = [
