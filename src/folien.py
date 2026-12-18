@@ -54,7 +54,7 @@ def trainer():
       <b style="font-size:26px">Schwerpunkte</b><br>Kommunikation und Konflikte<br>Führung unter Druck<br>Psychologische Sicherheit<br>Transaktionsanalyse</div>''')
 
 def agenda(tag, img, rows, pausen):
-    lis = ''.join(f'<div style="display:flex;gap:30px;margin:0 0 16px"><span style="width:120px;opacity:.8">{z} Uhr</span><b>{e(t)}</b></div>' for z, t in rows)
+    lis = ''.join(f'<div style="display:flex;gap:30px;margin:0 0 16px"><span style="width:120px;flex:none;white-space:nowrap;opacity:.8">{z} Uhr</span><b>{e(t)}</b></div>' for z, t in rows)
     return page(f'''<div class="ph" style="right:auto;width:560px;background-image:url({B(img)});background-position:{FOCUS[img[:-4]]}% 30%"></div>
     <div style="position:absolute;left:46px;top:380px;color:#fff;font-size:60px;text-shadow:0 2px 12px #0008">{tag}</div>
     <div class="purple" style="position:absolute;left:560px;top:0;right:0;bottom:0;padding:90px 90px;font-size:25px">{lis}
