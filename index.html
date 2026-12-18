@@ -697,7 +697,7 @@ details.more .b{padding:0 20px 16px}
 <!-- 4 MAILS -->
 <section class="page" id="p-mails">
   <div class="hero" style="background-image:url('bilder/skillwill.jpg');--img:url('bilder/skillwill.jpg')"><div class="in"><span class="eyebrow">Tag 1 · Baustein 5</span><h2>Mails, die ankommen</h2><p>Die meisten Mails werden überflogen. Was oben steht, kommt an. Der Rest oft nicht.</p></div></div>
-  <div class="subnav" id="mnav"><button data-sub="galerie" class="on">Mail-Galerie</button><button data-sub="bauplan">Der Bauplan</button></div>
+  <div class="subnav" id="mnav"><button data-sub="galerie" class="on">Mail-Galerie</button><button data-sub="bauplan">Der Bauplan</button><button data-sub="pingpong">Mail-Pingpong</button></div>
   <div class="sub show" id="sub-galerie">
     <div class="task"><span class="eyebrow">Übung</span><b>Als Empfänger lesen</b><p style="margin:.4em 0 0">Was kostet mich diese Mail? Was soll ich tun, bis wann? Aus welchem Ich-Zustand ist sie geschrieben?</p></div>
     <div id="galerie"></div>
@@ -718,7 +718,18 @@ details.more .b{padding:0 20px 16px}
     <div class="chips2"><span>[Bitte bis Fr]</span><span>[Entscheidung]</span><span>[Nur zur Info]</span><span>[Aufgabe]</span><span>[Dringend heute]</span></div>
     <h3 class="sec">Fünf Regeln für überfliegbare Mails</h3>
     <ol class="clean"><li>Die Bitte steht im ersten Satz, nicht im letzten.</li><li>Ein Thema pro Mail.</li><li>Wichtige Wörter an den Zeilenanfang, Fristen fett.</li><li>Sagen Sie, bis wann Sie eine Antwort brauchen. Und wann nicht.</li><li>CC nur für Menschen, die etwas tun oder wissen müssen.</li></ol>
-    <div class="unsere-fotos" data-ort="mails"></div>
+    <div class="sub" id="sub-pingpong">
+    <div class="task"><span class="eyebrow">Übung</span><b>Mail-Pingpong</b><p style="margin:.4em 0 0">Ein Mailverlauf, wie er in jedem Team vorkommt. Mit jeder Antwort rückt das Ziel weiter weg.</p><ol class="clean" style="margin:.6em 0 0"><li><b>Zu zweit · 10 Minuten:</b> Lesen Sie den Verlauf Mail für Mail. Halten Sie nach jeder Mail an: Welches Ziel verfolgt diese Mail? Aus welchem Ich ist sie geschrieben?</li><li><b>Zu dritt · 15 Minuten:</b> Was war das ursprüngliche Ziel? Welches Ziel können wir jetzt noch erreichen? Schreiben Sie die Antwort von Frau Berger nach GROW, das Ziel im ersten Satz.</li><li><b>Alle · 10 Minuten:</b> Lesen Sie Ihre Antworten vor. Woran merken Sie im eigenen Postfach, dass das Ziel verloren geht?</li></ol></div>
+    <div class="card"><span class="eyebrow">Mail 1 · Frau Berger an das Team</span><p style="margin:.4em 0 0">Hallo zusammen, am 12. März ist unser pädagogischer Tag. Bitte schicken Sie mir bis Freitag Ihre Themenwünsche, damit ich die Referentin buchen kann. Viele Grüße, Anna Berger</p></div>
+    <div class="card"><span class="eyebrow">Mail 2 · Herr Aydin an alle</span><p style="margin:.4em 0 0">Ich finde, wir sollten erst einmal klären, warum der letzte pädagogische Tag so wenig gebracht hat. Sonst machen wir wieder dasselbe.</p></div>
+    <div class="card"><span class="eyebrow">Mail 3 · Frau Lenz an alle</span><p style="margin:.4em 0 0">Das sehe ich anders. Der letzte Tag war gut, nur viel zu kurz. Und der März ist wegen der Prüfungen sowieso ein schlechter Termin.</p></div>
+    <div class="card"><span class="eyebrow">Mail 4 · Herr Aydin an alle</span><p style="margin:.4em 0 0">Dann sagen Sie doch gleich, dass Sie keine Lust haben. Ich hatte ja nur eine Frage.</p></div>
+    <div class="card"><span class="eyebrow">Mail 5 · Frau Weiß an alle</span><p style="margin:.4em 0 0">Können wir das bitte nicht per Mail diskutieren? Ich bekomme hier jede Antwort mit und komme nicht zum Arbeiten.</p></div>
+    <div class="card"><span class="eyebrow">Mail 6 · Herr Aydin an Frau Berger, alle in Kopie</span><p style="margin:.4em 0 0">Frau Berger, wie sehen Sie das denn?</p></div>
+    <div class="card lav"><h3>Im Pingpong immer wieder fragen</h3><p style="margin:0">Was war das ursprüngliche Ziel? Welches Ziel können wir jetzt noch erreichen? Gehört das noch in eine Mail, oder braucht es ein Gespräch?</p></div>
+    <div class="card lav"><h3>Die Antwort von Frau Berger</h3><textarea data-bind="pingpong" placeholder="Ziel im ersten Satz …"></textarea></div>
+  </div>
+  <div class="unsere-fotos" data-ort="mails"></div>
   </div>
 </section>
 
@@ -1126,7 +1137,7 @@ details.more .b{padding:0 20px 16px}
 const ERGEBNISSE = [
   // { titel: "Unsere Stressampel", bild: "fotos/stress.jpg", orte: ["stress"] },
 ];
-const FOLIEN = 87; // Anzahl der Folienbilder in folien/
+const FOLIEN = 88; // Anzahl der Folienbilder in folien/
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
 const KEY = 'kommunikations-bootcamp-begleitraum-v1';
