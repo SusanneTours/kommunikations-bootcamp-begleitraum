@@ -192,6 +192,15 @@ $('#hacks').innerHTML = HACKS.map(([t,x,q,u],i)=>`<div class="card hack"><span c
 
 /* ---------- Satzstarter ---------- */
 const SENT = [
+ ['In Mails: Ziel und Auftrag klar machen',['Ich schreibe Ihnen, weil …','Mein Ziel ist, dass wir bis … ','Von Ihnen brauche ich bis … ','Die Entscheidung liegt bei …, ich gebe Ihnen bis … Bescheid.']],
+ ['In Mails: Eingrenzen',['In dieser Mail geht es nur um … Zu … schreibe ich Ihnen gesondert.','Ich beantworte heute Punkt 1. Die anderen Punkte nehmen wir in die Teamrunde.','Dafür bin ich nicht zuständig. Ansprechpartnerin ist …','Bitte antworten Sie nur mir, nicht allen.']],
+ ['In Mails: Abgrenzen und Nein sagen',['Das kann ich bis … nicht übernehmen. Möglich ist …','Ich lese Mails zweimal am Tag. Sie hören bis … von mir.','Ich verstehe Ihren Ärger. In der Sache bleibt es bei …','Den Ton dieser Mail möchte ich so nicht stehen lassen. Lassen Sie uns dazu sprechen.']],
+ ['In Mails: Das Pingpong beenden',['Ich fasse zusammen, was wir bisher wissen: …','Unser Ziel war … Was wir jetzt noch erreichen können, ist …','Das klären wir besser im Gespräch. Passt Ihnen … um … Uhr?','Damit ist für mich alles geklärt. Ich melde mich, wenn sich etwas ändert.']],
+ ['Im Gespräch: Einsteigen',['Ich möchte mit Ihnen über … sprechen, weil …','Mir ist aufgefallen, dass …','Mir ist wichtig, dass …','Ich habe 15 Minuten. Mein Ziel ist, dass wir am Ende …']],
+ ['Im Gespräch: Erwartungen klar machen',['Ich erwarte von Ihnen, dass …, weil …','Konkret heißt das: …','Woran merken wir beide, dass es klappt?','Was brauchen Sie von mir, damit das gelingt?']],
+ ['Im Gespräch: Grenzen setzen',['Ich verstehe Ihren Standpunkt. Meine Entscheidung ist trotzdem …','Das ist nicht verhandelbar. Verhandelbar ist …','So möchte ich nicht miteinander sprechen. Lassen Sie uns sachlich bleiben.','Das liegt nicht in meiner Verantwortung. Entscheiden kann das …']],
+ ['Im Gespräch: Widersprechen, ohne abzuwerten',['Ich sehe das anders, und zwar weil …','Da habe ich andere Informationen: …','Was bringt Sie zu dieser Einschätzung?','Wir sehen das unterschiedlich. Was heißt das für unser weiteres Vorgehen?']],
+ ['Im Gespräch: Vereinbaren statt anordnen',['Was schlagen Sie vor?','Wir vereinbaren: … bis …','Wie halten wir nach, ob es klappt?','Fassen Sie bitte kurz zusammen, was wir vereinbart haben.']],
  ['Mails mit Auftrag',['Ich brauche von Ihnen bis … ','Kurz zum Hintergrund: …','Bitte geben Sie mir bis … Bescheid, ob …','Danke! Ich melde mich bis … mit …']],
  ['Nein sagen',['Mir ist wichtig, dass … Deshalb übernehme ich das nicht.','Bis morgen schaffe ich das nicht. Bis Freitag kann ich es Ihnen zusagen.','Das passt gerade nicht. Was ich Ihnen anbieten kann, ist …','Ich will nur zusagen, was ich auch halten kann.']],
  ['Prioritäten klären',['Was passiert, wenn das eine Woche liegen bleibt?','Wenn ich das übernehme, bleibt … liegen. Was ist Ihnen wichtiger?','Bis wann brauchen Sie es wirklich?','Zuerst kommt …, weil … Das andere hat Zeit bis …']],
