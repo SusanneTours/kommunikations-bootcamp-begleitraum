@@ -129,12 +129,12 @@ $('#dBig').onclick = () => $('#dBig').classList.remove('on');
 
 /* ---------- Zitatkarten ---------- */
 const ZITATE = [
- ['Mich fragt ja eh keiner.','Bindung, Selbstwert · SCARF: Status, Autonomie','Mach es allen recht','Sie haben den Eindruck, Ihre Meinung zählt hier nicht. Ich will sie hören: Was würden Sie vorschlagen?'],
- ['Das war schon immer so.','Orientierung und Kontrolle · SCARF: Gewissheit','Sei perfekt','Was hat sich bisher bewährt? Was davon sollten wir auf jeden Fall behalten?'],
- ['Warum muss immer ich das machen?','Selbstwert, Fairness','Mach es allen recht oder Streng dich an','Sie haben das Gefühl, mehr zu tragen als andere. Lassen Sie uns gemeinsam auf die Verteilung schauen.'],
- ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz · SCARF: Autonomie','','Das ärgert Sie, weil Sie nicht beteiligt waren. Was müssten Sie wissen, damit es für Sie Sinn ergibt? Und wo können wir noch mitgestalten?'],
+ ['Mich fragt ja eh keiner.','Bindung, Selbstwert, Orientierung und Kontrolle','Mach es allen recht','Sie haben den Eindruck, Ihre Meinung zählt hier nicht. Ich will sie hören: Was würden Sie vorschlagen?'],
+ ['Das war schon immer so.','Orientierung und Kontrolle','Sei perfekt','Was hat sich bisher bewährt? Was davon sollten wir auf jeden Fall behalten?'],
+ ['Warum muss immer ich das machen?','Selbstwert, Kohärenz','Mach es allen recht oder Streng dich an','Sie haben das Gefühl, mehr zu tragen als andere. Lassen Sie uns gemeinsam auf die Verteilung schauen.'],
+ ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz','','Das ärgert Sie, weil Sie nicht beteiligt waren. Was müssten Sie wissen, damit es für Sie Sinn ergibt? Und wo können wir noch mitgestalten?'],
  ['Ich mach hier nur noch Dienst nach Vorschrift.','Lust und Unlust, Kohärenz','Sei stark','Das klingt, als hätten Sie die Freude an der Arbeit verloren. Was ist passiert? Lassen Sie uns in Ruhe darüber reden.'],
- ['Die anderen dürfen das ja auch.','Fairness · SCARF: Fairness, Status','','Ihnen ist wichtig, dass es gerecht zugeht. Erklären Sie mir, was Sie sehen. Dann sage ich Ihnen, wie ich es sehe.'],
+ ['Die anderen dürfen das ja auch.','Kohärenz, Selbstwert','','Ihnen ist wichtig, dass es gerecht zugeht. Erklären Sie mir, was Sie sehen. Dann sage ich Ihnen, wie ich es sehe.'],
  ['Das steht nicht in meiner Stellenbeschreibung.','Orientierung und Kontrolle, Selbstwertschutz','Sei stark','Sie wollen wissen, wofür Sie zuständig sind und wofür nicht. Lassen Sie uns das klären. Was macht Ihnen an der Aufgabe Sorgen?'],
  ['Ich habe das jetzt schon dreimal gesagt.','Selbstwert: gesehen werden','Sei perfekt','Sie fühlen sich nicht gehört. Das tut mir leid. Sagen Sie es mir bitte noch einmal, ich höre jetzt genau zu.'],
  ['Wenn das so weitergeht, bin ich bald krank.','Lust und Unlust, Orientierung und Kontrolle','Sei stark oder Streng dich an','Das nehme ich ernst. Lassen Sie uns heute noch zehn Minuten in Ruhe sprechen: Was belastet Sie am meisten?'],

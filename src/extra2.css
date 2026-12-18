@@ -89,7 +89,6 @@
 .emo details summary{cursor:pointer;color:var(--violet-4);font-weight:700;font-size:14px;margin-top:8px}
 .emo .loes{color:#EDE5FA;font-size:14.5px;margin-top:6px}
 .prompt pre{white-space:pre-wrap;background:#F4F1F8;border-radius:10px;padding:12px 14px;font:14px/1.5 Consolas,monospace;margin:8px 0 10px}
-.scarf td:first-child{font-size:20px}
 .kbfall{border-left:6px solid var(--violet)}
 @media (max-width:860px){
   .mosc-sum{top:58px}

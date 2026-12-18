@@ -395,7 +395,6 @@ details.more .b{padding:0 20px 16px}
 .emo details summary{cursor:pointer;color:var(--violet-4);font-weight:700;font-size:14px;margin-top:8px}
 .emo .loes{color:#EDE5FA;font-size:14.5px;margin-top:6px}
 .prompt pre{white-space:pre-wrap;background:#F4F1F8;border-radius:10px;padding:12px 14px;font:14px/1.5 Consolas,monospace;margin:8px 0 10px}
-.scarf td:first-child{font-size:20px}
 .kbfall{border-left:6px solid var(--violet)}
 @media (max-width:860px){
   .mosc-sum{top:58px}
@@ -959,14 +958,6 @@ details.more .b{padding:0 20px 16px}
       <div class="need"><span class="k">Lustgewinn und Unlustvermeidung</span><span class="hear">Die Arbeit tut mir gut.</span><p>Wird verletzt durch Dauerbelastung, Dinge, die nur nerven, keine Erfolge.</p></div>
       <div class="need"><span class="k">Kohärenz</span><span class="hear">Es passt zusammen.</span><p>Wird verletzt, wenn Entscheidungen den eigenen Werten widersprechen oder keinen Sinn ergeben.</p></div>
     </div>
-    <h3 class="sec">Ergänzend: SCARF</h3>
-    <table class="agenda scarf">
-      <tr><td>S</td><td><b>Status</b><small>Wie stehe ich im Vergleich zu anderen da?</small></td></tr>
-      <tr><td>C</td><td><b>Certainty, Gewissheit</b><small>Weiß ich, was kommt?</small></td></tr>
-      <tr><td>A</td><td><b>Autonomie</b><small>Kann ich mitentscheiden?</small></td></tr>
-      <tr><td>R</td><td><b>Relatedness, Zugehörigkeit</b><small>Gehöre ich dazu?</small></td></tr>
-      <tr><td>F</td><td><b>Fairness</b><small>Geht es gerecht zu?</small></td></tr>
-    </table>
   </div>
   <div class="sub" id="sub-vier">
     <div class="steps5">
@@ -1067,7 +1058,7 @@ details.more .b{padding:0 20px 16px}
     <li>Antreibertest nach Karl Kälin und Peter Müri: Sich und andere führen. Fassung aus dem Praxishandbuch „Methoden für TrainerInnen“ von abif im Auftrag des AMS Österreich.</li>
     <li>Innere Antreiber: Taibi Kahler. Ich-Zustände: Eric Berne. Drama-Dreieck: Stephen Karpman.</li>
     <li>Ja-Nein-Ja: William Ury: Die Kunst, Nein zu sagen.</li>
-    <li>Fünf psychologische Grundbedürfnisse: Klaus Grawe, für Führung aufbereitet von Denis Mourlane. SCARF: David Rock (2008).</li>
+    <li>Fünf psychologische Grundbedürfnisse: Klaus Grawe, für Führung aufbereitet von Denis Mourlane.</li>
     <li>Delegation Poker: Jurgen Appelo, Management 3.0. Lean Coffee: Jim Benson und Jeremy Lightsmith.</li>
     <li>Konsent: Soziokratie. Einzelentscheid mit Rat: Advice Process, beschrieben von Frederic Laloux. Widerstand messen: Systemisches Konsensieren nach Erich Visotschnig und Siegfried Schrotta.</li>
     <li>Als wer spreche ich? Personale Dimensionen nach Nowak (2015). Die Frage nach den heimlichen Prioritätsregeln geht auf einen Impuls von Dr. Anna Mucha zurück.</li>
@@ -1277,12 +1268,12 @@ $('#dBig').onclick = () => $('#dBig').classList.remove('on');
 
 /* ---------- Zitatkarten ---------- */
 const ZITATE = [
- ['Mich fragt ja eh keiner.','Bindung, Selbstwert · SCARF: Status, Autonomie','Mach es allen recht','Sie haben den Eindruck, Ihre Meinung zählt hier nicht. Ich will sie hören: Was würden Sie vorschlagen?'],
- ['Das war schon immer so.','Orientierung und Kontrolle · SCARF: Gewissheit','Sei perfekt','Was hat sich bisher bewährt? Was davon sollten wir auf jeden Fall behalten?'],
- ['Warum muss immer ich das machen?','Selbstwert, Fairness','Mach es allen recht oder Streng dich an','Sie haben das Gefühl, mehr zu tragen als andere. Lassen Sie uns gemeinsam auf die Verteilung schauen.'],
- ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz · SCARF: Autonomie','','Das ärgert Sie, weil Sie nicht beteiligt waren. Was müssten Sie wissen, damit es für Sie Sinn ergibt? Und wo können wir noch mitgestalten?'],
+ ['Mich fragt ja eh keiner.','Bindung, Selbstwert, Orientierung und Kontrolle','Mach es allen recht','Sie haben den Eindruck, Ihre Meinung zählt hier nicht. Ich will sie hören: Was würden Sie vorschlagen?'],
+ ['Das war schon immer so.','Orientierung und Kontrolle','Sei perfekt','Was hat sich bisher bewährt? Was davon sollten wir auf jeden Fall behalten?'],
+ ['Warum muss immer ich das machen?','Selbstwert, Kohärenz','Mach es allen recht oder Streng dich an','Sie haben das Gefühl, mehr zu tragen als andere. Lassen Sie uns gemeinsam auf die Verteilung schauen.'],
+ ['Das haben die da oben entschieden. Uns hat keiner gefragt.','Orientierung und Kontrolle, Kohärenz','','Das ärgert Sie, weil Sie nicht beteiligt waren. Was müssten Sie wissen, damit es für Sie Sinn ergibt? Und wo können wir noch mitgestalten?'],
  ['Ich mach hier nur noch Dienst nach Vorschrift.','Lust und Unlust, Kohärenz','Sei stark','Das klingt, als hätten Sie die Freude an der Arbeit verloren. Was ist passiert? Lassen Sie uns in Ruhe darüber reden.'],
- ['Die anderen dürfen das ja auch.','Fairness · SCARF: Fairness, Status','','Ihnen ist wichtig, dass es gerecht zugeht. Erklären Sie mir, was Sie sehen. Dann sage ich Ihnen, wie ich es sehe.'],
+ ['Die anderen dürfen das ja auch.','Kohärenz, Selbstwert','','Ihnen ist wichtig, dass es gerecht zugeht. Erklären Sie mir, was Sie sehen. Dann sage ich Ihnen, wie ich es sehe.'],
  ['Das steht nicht in meiner Stellenbeschreibung.','Orientierung und Kontrolle, Selbstwertschutz','Sei stark','Sie wollen wissen, wofür Sie zuständig sind und wofür nicht. Lassen Sie uns das klären. Was macht Ihnen an der Aufgabe Sorgen?'],
  ['Ich habe das jetzt schon dreimal gesagt.','Selbstwert: gesehen werden','Sei perfekt','Sie fühlen sich nicht gehört. Das tut mir leid. Sagen Sie es mir bitte noch einmal, ich höre jetzt genau zu.'],
  ['Wenn das so weitergeht, bin ich bald krank.','Lust und Unlust, Orientierung und Kontrolle','Sei stark oder Streng dich an','Das nehme ich ernst. Lassen Sie uns heute noch zehn Minuten in Ruhe sprechen: Was belastet Sie am meisten?'],
