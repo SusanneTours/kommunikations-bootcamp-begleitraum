@@ -1,7 +1,141 @@
 /* ---------- Fotos für "Unsere Ergebnisse": Dateien in den Ordner fotos/ legen und hier eintragen ----------
    orte: stress, antreiber, prioritaeten, mails, grenzen, meetings, entscheiden, delegation, befindlichkeiten, drama, gefuehle, nacht, beratung */
 const ERGEBNISSE = [
-  // { titel: "Unsere Stressampel", bild: "fotos/stress.jpg", orte: ["stress"] },
+ {
+  "titel": "Motivation: weg von, hin zu",
+  "bild": "fotos/motivation.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Die Veränderungskurve",
+  "bild": "fotos/veraenderungskurve.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Ihre Erwartungen an die zwei Tage",
+  "bild": "fotos/erwartungen.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Gruppenarbeit: Was können wir tun?",
+  "bild": "fotos/gruppenarbeit.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Gruppe 1: Bindung",
+  "bild": "fotos/gruppe1-bindung.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Gruppe 2: Orientierung und Kontrolle",
+  "bild": "fotos/gruppe2-orientierung.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Gruppe 3: Selbstwertschutz und Selbstwerterhöhung",
+  "bild": "fotos/gruppe3-selbstwert.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Gruppe 4: Lustgewinn und Unlustvermeidung",
+  "bild": "fotos/gruppe4-lust.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Kohärenz: gemeinsam ergänzt",
+  "bild": "fotos/kohaerenz.jpg",
+  "orte": [
+   "spannungsfelder"
+  ]
+ },
+ {
+  "titel": "Rückblick auf Tag 1: Mindmap der ersten Gruppe",
+  "bild": "fotos/rueckblick-gruppe1.jpg",
+  "orte": [
+   "rueckblick"
+  ]
+ },
+ {
+  "titel": "Rückblick auf Tag 1: Mindmap der zweiten Gruppe",
+  "bild": "fotos/rueckblick-gruppe2.jpg",
+  "orte": [
+   "rueckblick"
+  ]
+ },
+ {
+  "titel": "Die Transaktionsanalyse",
+  "bild": "fotos/transaktionsanalyse.jpg",
+  "orte": [
+   "ich"
+  ]
+ },
+ {
+  "titel": "Antreiber in den Mails",
+  "bild": "fotos/mail-e-antreiber.jpg",
+  "orte": [
+   "mails",
+   "antreiber"
+  ]
+ },
+ {
+  "titel": "Mail E triggert: zwei Varianten",
+  "bild": "fotos/mail-e-triggert.jpg",
+  "orte": [
+   "mails"
+  ]
+ },
+ {
+  "titel": "GROW",
+  "bild": "fotos/grow.jpg",
+  "orte": [
+   "mails",
+   "feedback"
+  ]
+ },
+ {
+  "titel": "Ziel des Meetings",
+  "bild": "fotos/ziel-meeting.jpg",
+  "orte": [
+   "meetings"
+  ]
+ },
+ {
+  "titel": "Feedback: Wahrnehmung, Wirkung, Wunsch",
+  "bild": "fotos/feedback.jpg",
+  "orte": [
+   "feedback"
+  ]
+ },
+ {
+  "titel": "Fallbeispiel: Aufgaben als Kursleiter",
+  "bild": "fotos/fall-kursleitung.jpg",
+  "orte": [
+   "feedback"
+  ]
+ },
+ {
+  "titel": "Das Johari-Fenster",
+  "bild": "fotos/johari.jpg",
+  "orte": [
+   "feedback"
+  ]
+ }
 ];
 const FOLIEN = __FOLIEN__; // Anzahl der Folienbilder in folien/
 
