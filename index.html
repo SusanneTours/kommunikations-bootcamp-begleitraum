@@ -435,6 +435,8 @@ details.more .b{padding:0 20px 16px}
 
 .dllist{display:grid;gap:10px;margin:16px 0 40px}.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}.dl span{font-size:13px;color:#6F01F5;white-space:nowrap}
 
+.offline-hinweis{display:block;margin:12px auto 0;max-width:900px;padding:14px 18px;background:#FFF4E5;border:2px solid #F5A623;border-radius:12px;color:#190333;text-decoration:none;line-height:1.45}.offline-hinweis[hidden]{display:none}.offline-hinweis span{color:#6F01F5;font-weight:600;white-space:nowrap}@media print{.offline-hinweis{display:none!important}}
+
 </style>
 
 </head>
@@ -474,6 +476,7 @@ details.more .b{padding:0 20px 16px}
 
 <main>
 <div class="topbar"><button onclick="toggleNav()" aria-label="Menü öffnen">☰ Menü</button><span>Kommunikations-Bootcamp</span></div>
+<a id="offlineHinweis" class="offline-hinweis" href="#downloads" hidden></a>
 
 <!-- START -->
 <section class="page" id="p-start">
@@ -1070,7 +1073,7 @@ details.more .b{padding:0 20px 16px}
 
 <!-- DOWNLOADS -->
 <section class="page" id="p-downloads">
-  <div class="hero" style="background-image:url('bilder/start.jpg');--img:url('bilder/start.jpg')"><div class="in"><span class="eyebrow">Zum Mitnehmen</span><h2>Alles als PDF</h2><p>Dieser Begleitraum ist ein Jahr lang online. Laden Sie sich die Inhalte, Folien und Fotos bis dahin herunter.</p></div></div>
+  <div class="hero" style="background-image:url('bilder/start.jpg');--img:url('bilder/start.jpg')"><div class="in"><span class="eyebrow">Zum Mitnehmen</span><h2>Alles als PDF</h2><p>Dieser Begleitraum ist bis zum 18. Dezember 2027 online. Laden Sie sich die Inhalte, Folien und Fotos bis dahin herunter.</p></div></div>
   <div class="card lav"><p style="margin:0">Ihre eigenen Einträge, zum Beispiel in „Mein Plan“, speichert nur Ihr Handy. Drucken Sie sie über „Mein Plan“ aus oder speichern Sie sie dort als PDF.</p></div>
   <div class="dllist">
       <a class="dl" href="downloads/00%20Alle%20Folien.pdf" download><b>Alle Folien</b><span>PDF · 7.6 MB</span></a>
@@ -1611,6 +1614,18 @@ route();
   $('#tLaden').addEventListener('click', load);
   draw(); load();
   setInterval(() => { if ($('#sub-treppe').classList.contains('show') && $('#p-spannungsfelder').classList.contains('show') && !document.hidden) load(); }, 8000);
+})();
+
+/* ---------- Hinweis vor dem Abschalten ---------- */
+(function(){
+  const ab = new Date('2027-09-17T00:00:00'), off = new Date('2027-12-18T00:00:00'), now = new Date();
+  if (now < ab) return;
+  const tage = Math.max(0, Math.ceil((off - now) / 86400000));
+  const el = $('#offlineHinweis');
+  el.innerHTML = tage > 0
+    ? `<b>Dieser Begleitraum geht am 18. Dezember 2027 offline.</b> Noch ${tage} Tage: Speichern Sie die Inhalte jetzt als PDF. <span>Zu den PDFs →</span>`
+    : `<b>Dieser Begleitraum geht in Kürze offline.</b> Speichern Sie die Inhalte jetzt als PDF. <span>Zu den PDFs →</span>`;
+  el.hidden = false;
 })();
 
 </script>

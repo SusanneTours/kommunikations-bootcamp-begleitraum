@@ -128,3 +128,5 @@
 @media(max-width:640px){.terg .r{grid-template-columns:1fr}}
 
 .dllist{display:grid;gap:10px;margin:16px 0 40px}.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}.dl span{font-size:13px;color:#6F01F5;white-space:nowrap}
+
+.offline-hinweis{display:block;margin:12px auto 0;max-width:900px;padding:14px 18px;background:#FFF4E5;border:2px solid #F5A623;border-radius:12px;color:#190333;text-decoration:none;line-height:1.45}.offline-hinweis[hidden]{display:none}.offline-hinweis span{color:#6F01F5;font-weight:600;white-space:nowrap}@media print{.offline-hinweis{display:none!important}}

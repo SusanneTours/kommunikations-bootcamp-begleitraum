@@ -427,3 +427,15 @@ route();
   draw(); load();
   setInterval(() => { if ($('#sub-treppe').classList.contains('show') && $('#p-spannungsfelder').classList.contains('show') && !document.hidden) load(); }, 8000);
 })();
+
+/* ---------- Hinweis vor dem Abschalten ---------- */
+(function(){
+  const ab = new Date('2027-09-17T00:00:00'), off = new Date('2027-12-18T00:00:00'), now = new Date();
+  if (now < ab) return;
+  const tage = Math.max(0, Math.ceil((off - now) / 86400000));
+  const el = $('#offlineHinweis');
+  el.innerHTML = tage > 0
+    ? `<b>Dieser Begleitraum geht am 18. Dezember 2027 offline.</b> Noch ${tage} Tage: Speichern Sie die Inhalte jetzt als PDF. <span>Zu den PDFs →</span>`
+    : `<b>Dieser Begleitraum geht in Kürze offline.</b> Speichern Sie die Inhalte jetzt als PDF. <span>Zu den PDFs →</span>`;
+  el.hidden = false;
+})();
