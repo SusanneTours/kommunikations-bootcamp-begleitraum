@@ -473,7 +473,6 @@ details.more .b{padding:0 20px 16px}
   <a href="#hacknews"><span class="n">!</span>Hack News</a>
   <a href="#plan"><span class="n">✎</span>Mein Plan</a>
   <a href="#saetze"><span class="n">❝</span>Satzstarter</a>
-  <a href="#ki"><span class="n">✦</span>Üben mit KI</a>
   <a href="#downloads"><span class="n">↓</span>Alles als PDF</a>
   <a href="#ergebnisse"><span class="n">◫</span>Unsere Ergebnisse</a>
   <a href="#quellen"><span class="n">i</span>Quellen</a>
@@ -525,7 +524,6 @@ details.more .b{padding:0 20px 16px}
     <a class="ntile dk" href="#hacknews"><div class="n">!</div><b>Hack News</b><span>Neue Forschung zu Kommunikation</span></a>
     <a class="ntile dk" href="#plan"><div class="n">✎</div><b>Mein Plan</b><span>Prioritäten, Grenzen, nächster Schritt</span></a>
     <a class="ntile" href="#saetze"><div class="n">❝</div><b>Satzstarter</b><span>Zum Kopieren</span></a>
-    <a class="ntile" href="#ki"><div class="n">✦</div><b>Üben mit KI</b><span>Fertige Prompts</span></a>
   </nav>
 
   <div class="card lav" style="margin-top:22px"><h3>Ihre Eingaben bleiben bei Ihnen</h3><p>Was Sie hier eintragen, wird nur auf Ihrem Handy oder Rechner gespeichert. Nichts wird übertragen, auch ich sehe es nicht. Nutzen Sie für Mitarbeitende Kürzel statt Namen.</p></div>
@@ -1060,13 +1058,6 @@ details.more .b{padding:0 20px 16px}
   <div id="sentences"></div>
 </section>
 
-<!-- KI -->
-<section class="page" id="p-ki">
-  <div class="hero" style="background-image:url('bilder/wandel.jpg');--img:url('bilder/wandel.jpg')"><div class="in"><span class="eyebrow">Für Sie</span><h2>Üben mit KI</h2><p>Ein KI-Assistent kann Ihr Übungspartner sein. Für Mails und für schwierige Gespräche.</p></div></div>
-  <div class="card lav"><h3>Bevor Sie starten</h3><p style="margin:0">Nutzen Sie nur das KI-Werkzeug, das Ihre Organisation freigegeben hat. Tragen Sie keine Namen, Fallnummern oder persönlichen Daten ein. Beschreiben Sie die Situation allgemein.</p></div>
-  <div id="prompts"></div>
-</section>
-
 <!-- ERGEBNISSE -->
 <section class="page" id="p-ergebnisse">
   <div class="hero" style="background-image:url('bilder/druck.jpg');--img:url('bilder/druck.jpg')"><div class="in"><span class="eyebrow">Für Sie</span><h2>Unsere Ergebnisse</h2><p>Die Fotos unserer Flipcharts und Pinnwände.</p></div></div>
@@ -1542,15 +1533,6 @@ const SENT = [
 ];
 $('#sentences').innerHTML = SENT.map(([t,arr])=>`<div class="card"><h3>${esc(t)}</h3>${arr.map(s=>`<div class="sent"><q>${esc(s)}</q><button class="btn ghost small" data-copy="${esc(s)}" aria-label="Kopieren">Kopieren</button></div>`).join('')}</div>`).join('');
 document.addEventListener('click', e => { const b=e.target.closest('[data-copy]'); if(b) copy(b.dataset.copy); });
-
-/* ---------- Prompts ---------- */
-const PROMPTS = [
- ['Eine Mail prüfen lassen','Du bist ein erfahrener Coach für Führungskommunikation. Prüfe meine Mail unten:\n1. Steht die Bitte im ersten Satz? Mit Frist?\n2. Aus welchem Ich-Zustand der Transaktionsanalyse ist sie geschrieben?\n3. Schreib sie neu nach GROW: Ziel zuerst, nötiger Hintergrund, Optionen, wer macht was bis wann.\nHalte sie kurz und freundlich. Hier ist die Mail:\n[Mail ohne Namen einfügen]'],
- ['Ein freundliches Nein formulieren','Hilf mir, eine Anfrage freundlich, aber klar abzulehnen. Nutze den Aufbau Ja-Nein-Ja nach William Ury: Erst was mir wichtig ist, dann ein klares Nein ohne lange Rechtfertigung, dann ein Angebot. Gib mir zwei Varianten, eine für ein Gespräch und eine als Mail.\nDie Anfrage: [Situation allgemein beschreiben]'],
- ['Ein schwieriges Gespräch üben','Lass uns ein Gespräch üben. Du spielst eine Mitarbeiterin oder einen Mitarbeiter, ich bin die Führungskraft.\nSituation: [Situation allgemein beschreiben]\nReagiere realistisch, auch emotional, aber nicht übertrieben. Antworte immer nur mit einem Satz oder zwei. Wenn ich „Stopp“ schreibe, gib mir Feedback: Was hat gewirkt, was nicht, und welcher Satz hätte besser gepasst?'],
- ['Eine wütende Mail beantworten','Ich habe eine verärgerte Mail bekommen. Hilf mir, nicht sofort zu reagieren. Fasse zuerst zusammen, worum es in der Sache geht und welches Bedürfnis vermutlich dahintersteckt. Schlag mir dann eine kurze Antwort vor, die nichts klärt, sondern ein persönliches Gespräch anbietet.\nDie Mail: [ohne Namen einfügen]']
-];
-$('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${esc(t)}</h3><pre>${esc(p)}</pre><button class="btn small" data-copy="${esc(p)}">Prompt kopieren</button></div>`).join('');
 
 /* ---------- Mein Plan ---------- */
 function planText(){ const f=k=>(F[k]||'').trim()||'…';

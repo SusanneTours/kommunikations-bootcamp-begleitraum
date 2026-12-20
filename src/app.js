@@ -349,15 +349,6 @@ const SENT = [
 $('#sentences').innerHTML = SENT.map(([t,arr])=>`<div class="card"><h3>${esc(t)}</h3>${arr.map(s=>`<div class="sent"><q>${esc(s)}</q><button class="btn ghost small" data-copy="${esc(s)}" aria-label="Kopieren">Kopieren</button></div>`).join('')}</div>`).join('');
 document.addEventListener('click', e => { const b=e.target.closest('[data-copy]'); if(b) copy(b.dataset.copy); });
 
-/* ---------- Prompts ---------- */
-const PROMPTS = [
- ['Eine Mail prüfen lassen','Du bist ein erfahrener Coach für Führungskommunikation. Prüfe meine Mail unten:\n1. Steht die Bitte im ersten Satz? Mit Frist?\n2. Aus welchem Ich-Zustand der Transaktionsanalyse ist sie geschrieben?\n3. Schreib sie neu nach GROW: Ziel zuerst, nötiger Hintergrund, Optionen, wer macht was bis wann.\nHalte sie kurz und freundlich. Hier ist die Mail:\n[Mail ohne Namen einfügen]'],
- ['Ein freundliches Nein formulieren','Hilf mir, eine Anfrage freundlich, aber klar abzulehnen. Nutze den Aufbau Ja-Nein-Ja nach William Ury: Erst was mir wichtig ist, dann ein klares Nein ohne lange Rechtfertigung, dann ein Angebot. Gib mir zwei Varianten, eine für ein Gespräch und eine als Mail.\nDie Anfrage: [Situation allgemein beschreiben]'],
- ['Ein schwieriges Gespräch üben','Lass uns ein Gespräch üben. Du spielst eine Mitarbeiterin oder einen Mitarbeiter, ich bin die Führungskraft.\nSituation: [Situation allgemein beschreiben]\nReagiere realistisch, auch emotional, aber nicht übertrieben. Antworte immer nur mit einem Satz oder zwei. Wenn ich „Stopp“ schreibe, gib mir Feedback: Was hat gewirkt, was nicht, und welcher Satz hätte besser gepasst?'],
- ['Eine wütende Mail beantworten','Ich habe eine verärgerte Mail bekommen. Hilf mir, nicht sofort zu reagieren. Fasse zuerst zusammen, worum es in der Sache geht und welches Bedürfnis vermutlich dahintersteckt. Schlag mir dann eine kurze Antwort vor, die nichts klärt, sondern ein persönliches Gespräch anbietet.\nDie Mail: [ohne Namen einfügen]']
-];
-$('#prompts').innerHTML = PROMPTS.map(([t,p])=>`<div class="card prompt"><h3>${esc(t)}</h3><pre>${esc(p)}</pre><button class="btn small" data-copy="${esc(p)}">Prompt kopieren</button></div>`).join('');
-
 /* ---------- Mein Plan ---------- */
 function planText(){ const f=k=>(F[k]||'').trim()||'…';
  return `MEIN PLAN · Kommunikations-Bootcamp\n\nAb Montag tue ich:\n${f('p15')}\n\nMein Satz für das nächste Gespräch über Prioritäten:\n${f('prio_satz')}\n\nMein Vorhaben für Januar\nGoal: ${f('g')}\nReality: ${f('r')}\nOptions: ${f('o')}\nWay forward: ${f('w')}\n\nDiese heimliche Regel würde ich ändern:\n${f('heimlich')}\n\nMein Nein-Satz:\n${f('nein')}\n\nMeine Antwort auf zwei Ebenen:\n${f('ebenen')}\n\nTeamregeln, das tun wir immer:\n${f('r_immer')}\n\nTeamregeln, das tun wir nie:\n${f('r_nie')}\n\nMein Feedback\nBeobachtung: ${f('fb_b')}\nWirkung: ${f('fb_w')}\nWunsch: ${f('fb_u')}`; }
