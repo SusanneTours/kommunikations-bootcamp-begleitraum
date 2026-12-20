@@ -1,6 +1,6 @@
 [build]
   publish = "dist"
-  command = "rm -rf dist && mkdir dist && cp -r index.html bilder folien fotos dist/"
+  command = "rm -rf dist && mkdir dist && cp -r index.html bilder folien fotos downloads dist/"
 
 [functions]
   directory = "netlify/functions"
