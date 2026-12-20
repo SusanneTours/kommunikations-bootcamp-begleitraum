@@ -58,7 +58,7 @@ with sync_playwright() as p:
         pg.pdf(path=os.path.join(OUT, name + '.pdf'), format='A4', print_background=True,
                margin={'top': '14mm', 'bottom': '14mm', 'left': '12mm', 'right': '12mm'},
                display_header_footer=True, header_template='<span></span>',
-               footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#888">Kommunikations-Bootcamp · Erstellt von Susanne Tours · Externe Vertragspartnerin der Haufe Akademie</div>')
+               footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#888;display:flex;align-items:center;justify-content:center;gap:6px"><span>Kommunikations-Bootcamp · Erstellt von Susanne Tours · Externe Vertragspartnerin der Haufe Akademie</span><img src="data:image/png;base64,'+__import__('base64').b64encode(open('bilder/haufe-logo.png','rb').read()).decode()+'" style="height:9px"></div>')
     b.close()
 
 # Alle Folien in einem PDF
