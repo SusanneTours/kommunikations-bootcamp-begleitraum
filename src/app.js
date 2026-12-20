@@ -2,13 +2,6 @@
    orte: stress, antreiber, prioritaeten, mails, grenzen, meetings, entscheiden, delegation, befindlichkeiten, drama, gefuehle, nacht, beratung */
 const ERGEBNISSE = [
  {
-  "titel": "Ankommen: unsere Vorstellungsrunde",
-  "bild": "fotos/vorstellung.jpg",
-  "orte": [
-   "spannungsfelder"
-  ]
- },
- {
   "titel": "Ihre Erwartungen an die zwei Tage",
   "bild": "fotos/erwartungen.jpg",
   "orte": [
